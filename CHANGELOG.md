@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.1 (2026-11-30)
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Dependencies
+* chore(deps): bump python from 3.12-alpine to 3.15-alpine by @dependabot[bot] in https://github.com/The-AgenticFlow/workspace-runtime/pull/21
+* chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 by @dependabot[bot] in https://github.com/The-AgenticFlow/workspace-runtime/pull/22
+* chore(deps): bump googleapis/release-please-action from 4.4.1 to 5.0.0 by @dependabot[bot] in https://github.com/The-AgenticFlow/workspace-runtime/pull/23
+* chore(deps): bump docker/setup-buildx-action from 3.12.0 to 4.4.1 by @dependabot[bot] in https://github.com/The-AgenticFlow/workspace-runtime/pull/24
+* chore(deps): bump actions/upload-artifact from 4.6.2 to 7.0.2 by @dependabot[bot] in https://github.com/The-AgenticFlow/workspace-runtime/pull/25
+* chore(deps): bump debian from `a72b443` to `8aa5a7b` by @dependabot[bot] in https://github.com/The-AgenticFlow/workspace-runtime/pull/28
+
+
+**Full Changelog**: https://github.com/The-AgenticFlow/workspace-runtime/compare/v0.4.0...v0.4.1
+
 ## 0.4.0 (2026-11-23)
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
