@@ -1,5 +1,5 @@
 ---
-name: ticket-triage
+name: nexus-triage
 description: Skill for analyzing and prioritizing incoming tickets
 ---
 

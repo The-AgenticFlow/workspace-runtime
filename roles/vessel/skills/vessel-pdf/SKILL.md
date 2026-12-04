@@ -1,5 +1,5 @@
 ---
-name: pdf
+name: vessel-pdf
 description: Generating formal, secure reports for deployment cycles and infrastructure mapping.
 ---
 

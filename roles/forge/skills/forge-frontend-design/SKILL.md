@@ -1,5 +1,5 @@
 ---
-name: frontend-design
+name: forge-frontend-design
 description: Create distinctive, production-grade frontend interfaces with high design quality. Focuses on premium aesthetics and avoiding "AI slop".
 ---
 

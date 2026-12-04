@@ -1,5 +1,5 @@
 ---
-name: brand-guidelines
+name: lore-brand-guidelines
 description: Maintains project-specific visual and tonal identity for AgentFlow documentation.
 ---
 

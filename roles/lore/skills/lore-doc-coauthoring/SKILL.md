@@ -1,5 +1,5 @@
 ---
-name: doc-coauthoring
+name: lore-doc-coauthoring
 description: Advanced workflow for iterative documentation refinement and reader testing.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: web-artifacts-builder
+name: forge-web-artifacts-builder
 description: Guide for creating elaborate, multi-component React artifacts using Tailwind CSS and shadcn/ui.
 ---
 

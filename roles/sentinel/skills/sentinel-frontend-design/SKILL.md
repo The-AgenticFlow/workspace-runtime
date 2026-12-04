@@ -1,5 +1,5 @@
 ---
-name: frontend-design
+name: sentinel-frontend-design
 description: Reference for evaluating UI quality and aesthetic consistency in frontend reviews.
 ---
 

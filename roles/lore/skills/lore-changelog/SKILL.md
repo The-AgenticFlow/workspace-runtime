@@ -1,5 +1,5 @@
 ---
-name: changelog
+name: lore-changelog
 description: Skill for maintaining CHANGELOG.md
 ---
 

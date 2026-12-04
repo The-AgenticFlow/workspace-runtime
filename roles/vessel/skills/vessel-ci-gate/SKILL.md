@@ -1,5 +1,5 @@
 ---
-name: ci-gate
+name: vessel-ci-gate
 description: Skill for checking CI status and validating merge readiness
 ---
 

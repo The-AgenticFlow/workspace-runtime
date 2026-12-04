@@ -1,5 +1,5 @@
 ---
-name: pdf
+name: lore-pdf
 description: Advanced PDF processing, including creation, analysis, text extraction, and watermarking.
 ---
 

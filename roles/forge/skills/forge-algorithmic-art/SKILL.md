@@ -1,5 +1,5 @@
 ---
-name: algorithmic-art
+name: forge-algorithmic-art
 description: Create generative, code-based art and visualizations using P5.JS and algorithmic principles.
 ---
 

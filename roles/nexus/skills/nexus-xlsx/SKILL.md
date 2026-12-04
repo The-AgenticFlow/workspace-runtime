@@ -1,5 +1,5 @@
 ---
-name: xlsx
+name: nexus-xlsx
 description: Analysis of project metrics, timelines, and budgets using Excel automation.
 ---
 

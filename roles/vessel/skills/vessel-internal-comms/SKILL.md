@@ -1,5 +1,5 @@
 ---
-name: internal-comms
+name: vessel-internal-comms
 description: Tailored guidelines for deployment reports, incident logs, and release notes.
 ---
 

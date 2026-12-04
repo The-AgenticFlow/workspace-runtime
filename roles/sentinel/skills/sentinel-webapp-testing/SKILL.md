@@ -1,5 +1,5 @@
 ---
-name: webapp-testing
+name: sentinel-webapp-testing
 description: Toolkit for interacting with and testing local web applications using Playwright.
 ---
 

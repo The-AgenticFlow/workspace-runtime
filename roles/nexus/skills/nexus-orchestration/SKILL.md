@@ -1,5 +1,5 @@
 ---
-name: orchestration
+name: nexus-orchestration
 description: Core orchestration skill for assigning work and managing workers
 ---
 
