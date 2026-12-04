@@ -1,5 +1,5 @@
 ---
-name: skill-creator
+name: forge-skill-creator
 description: Meta-skill for creating, evaluating, and improving AgentFlow skills.
 ---
 

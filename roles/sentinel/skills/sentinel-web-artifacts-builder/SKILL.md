@@ -1,5 +1,5 @@
 ---
-name: web-artifacts-builder
+name: sentinel-web-artifacts-builder
 description: Skill for building reproduction environments and diagnostic dashboards for UI issues.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: claude-api
+name: shared-claude-api
 description: Technical reference for Claude-specific features and best practices.
 ---
 

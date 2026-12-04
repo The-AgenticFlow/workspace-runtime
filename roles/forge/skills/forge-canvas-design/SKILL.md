@@ -1,5 +1,5 @@
 ---
-name: canvas-design
+name: forge-canvas-design
 description: Visual philosophy and design principles for creating impactful visual content.
 ---
 

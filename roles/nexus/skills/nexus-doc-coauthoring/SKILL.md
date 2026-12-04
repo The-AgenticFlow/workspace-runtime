@@ -1,5 +1,5 @@
 ---
-name: doc-coauthoring
+name: nexus-doc-coauthoring
 description: Collaborative workflow for drafting and refining project-level documents and plans.
 ---
 

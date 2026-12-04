@@ -1,5 +1,5 @@
 ---
-name: mcp-builder
+name: vessel-mcp-builder
 description: Skilled management and extension of the deployment automation MCP environment.
 ---
 

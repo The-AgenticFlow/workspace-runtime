@@ -1,5 +1,5 @@
 ---
-name: docx
+name: lore-docx
 description: Advanced document generation, analysis, and refinement for team reports and external docs.
 ---
 

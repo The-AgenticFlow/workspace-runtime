@@ -1,5 +1,5 @@
 ---
-name: internal-comms
+name: nexus-internal-comms
 description: Guidelines and templates for professional internal communications (status reports, project updates, etc.).
 ---
 

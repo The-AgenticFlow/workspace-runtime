@@ -1,5 +1,5 @@
 ---
-name: mcp-builder
+name: forge-mcp-builder
 description: Comprehensive guide for developing and extending Model Context Protocol (MCP) servers.
 ---
 

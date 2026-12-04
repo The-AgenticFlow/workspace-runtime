@@ -1,5 +1,5 @@
 ---
-name: xlsx
+name: lore-xlsx
 description: Advanced Excel document creation, editing, and technical data analysis.
 ---
 

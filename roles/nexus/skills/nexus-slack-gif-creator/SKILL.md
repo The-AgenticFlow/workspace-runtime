@@ -1,5 +1,5 @@
 ---
-name: slack-gif-creator
+name: nexus-slack-gif-creator
 description: Custom GIF animation for project status alerts and team communication.
 ---
 

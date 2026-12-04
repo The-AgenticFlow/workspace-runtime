@@ -1,5 +1,5 @@
 ---
-name: merge-protocol
+name: vessel-merge-protocol
 description: Protocol for safely merging approved PRs
 ---
 

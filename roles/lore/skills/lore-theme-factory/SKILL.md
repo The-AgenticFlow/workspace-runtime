@@ -1,5 +1,5 @@
 ---
-name: theme-factory
+name: lore-theme-factory
 description: Professional visual styling and theming for AgentFlow documentation and reports.
 ---
 

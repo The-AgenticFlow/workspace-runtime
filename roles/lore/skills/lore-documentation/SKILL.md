@@ -1,5 +1,5 @@
 ---
-name: documentation
+name: lore-documentation
 description: Skill for maintaining project documentation
 ---
 

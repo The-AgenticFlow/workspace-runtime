@@ -1,5 +1,5 @@
 ---
-name: algorithmic-art
+name: sentinel-algorithmic-art
 description: Use generative art principles to visualize code quality, coverage, and complex failure states.
 ---
 

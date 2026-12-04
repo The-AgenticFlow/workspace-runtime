@@ -1,5 +1,5 @@
 ---
-name: pptx
+name: lore-pptx
 description: Professional presentation design and generation using a theme-first approach.
 ---
 
@@ -9,7 +9,7 @@ Use this skill to create high-impact, professional slide decks (.pptx) from proj
 
 ## Design Workflow
 
-1. **Choose a Theme**: Select an established goal (see `theme-factory`) or define a new one.
+1. **Choose a Theme**: Select an established goal (see `lore-theme-factory`) or define a new one.
 2. **Slide Architecture**:
    - One primary idea per slide.
    - Use high-quality typography and consistent color palettes.

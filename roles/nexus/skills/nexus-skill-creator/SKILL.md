@@ -1,5 +1,5 @@
 ---
-name: skill-creator
+name: nexus-skill-creator
 description: Supervisory skill for identifying, directing, and evaluating the creation of new agent capabilities.
 ---
 
