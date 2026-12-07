@@ -5,6 +5,17 @@
 - Decouple role images from OpenFlows program releases; declare external program delivery in a schema 3 runtime manifest.
 - Correct skill metadata names for all five roles and shared skills so packaged skills match their installed directories.
 
+## 1.0.0 (2026-12-07)
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Other Changes
+* ci(runtime)!: add gated manifest promotion workflow by @Christiantyemele in https://github.com/The-AgenticFlow/workspace-runtime/pull/46
+
+
+**Full Changelog**: https://github.com/The-AgenticFlow/workspace-runtime/compare/v0.5.1...v1.0.0
+
 ## 0.5.1 (2026-12-07)
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
