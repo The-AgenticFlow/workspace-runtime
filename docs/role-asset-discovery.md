@@ -72,6 +72,28 @@ including `.agents/skills`, and loads MCP servers only from a root `.mcp.json`.
 Its chat pins a context snapshot; refresh context after bootstrap or a change
 before checking the chat. The Coder documentation does not identify
 `.agents/commands` or `~/.claude/settings.json` as Coder discovery inputs.
+The skill copy is correctly placed for Coder because the templates set
+`coder_agent.dir=/home/coder/workspace` and bootstrap installs each skill at
+`/home/coder/workspace/.agents/skills/<name>/SKILL.md`. Coder scans only
+immediate skill directories there; the artifact `plugin/skills` path alone
+would not be discovered. A Coder chat uses its pinned context snapshot, so
+inspect or refresh that snapshot when testing a new install.
+
+Coder's [chat lifecycle hooks](https://coder.com/docs/admin/setup/chat-lifecycle-hooks)
+are a deployment webhook integration, not shell scripts discovered in a
+workspace directory. The packaged scripts and Forge's `~/.claude/settings.json`
+target a Claude Code CLI fallback. Coder's native agent will not register
+those scripts merely because they are mounted.
+
+The shared MCP template needs more than relocation. [Coder requires a root
+`.mcp.json`](https://coder.com/docs/coder-agents/bring-your-own-mcp-servers/)
+under `coder_agent.dir`, but bootstrap only leaves `mcp.json.template` in
+artifacts. The template invokes `npx` and `shell-mcp-server`; the runtime image
+does not ship Node/npm or those servers. Its `${SPRINTLESS_WORKTREE}` argument
+would remain literal because Coder expands variables only in MCP `env` values,
+not `args`. The token mapping also requires a checked runtime credential path.
+Provisioning a valid workspace config and working server executables is
+therefore required before any MCP tools can appear in Coder.
 Claude Code [reads user settings](https://code.claude.com/docs/en/settings)
 from `~/.claude/settings.json`, including hook mappings. For a CLI fallback,
 record the actual executable and version first, then test
