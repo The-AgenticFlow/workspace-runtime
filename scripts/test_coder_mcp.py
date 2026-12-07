@@ -56,7 +56,7 @@ class CoderMcpTests(unittest.TestCase):
                 f'source "{ROOT / "runtime/lib/bootstrap.sh"}"\n'
                 'OF_WORKSPACE="$1/workspace"\n'
                 'ASSETS_DIR="$1/assets"\n'
-                'of_install_coder_mcp\n'
+                "of_install_coder_mcp\n"
             )
             subprocess.run(["bash", "-ec", script, "bash", directory], check=True)
             installed = workspace / ".mcp.json"
