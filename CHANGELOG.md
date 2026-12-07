@@ -5,6 +5,17 @@
 - Decouple role images from OpenFlows program releases; declare external program delivery in a schema 3 runtime manifest.
 - Correct skill metadata names for all five roles and shared skills so packaged skills match their installed directories.
 
+## 0.5.0 (2026-12-07)
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Features
+* feat(runtime): decouple role images from OpenFlows programs by @Christiantyemele in https://github.com/The-AgenticFlow/workspace-runtime/pull/43
+
+
+**Full Changelog**: https://github.com/The-AgenticFlow/workspace-runtime/compare/v0.4.2...v0.5.0
+
 ## 0.4.2 (2026-12-04)
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->

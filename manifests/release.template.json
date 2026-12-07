@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "runtime_version": "0.4.2",
+  "runtime_version": "0.5.0",
   "status": "candidate",
   "images": {
     "nexus": {
