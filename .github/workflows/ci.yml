@@ -67,16 +67,28 @@ jobs:
         role: [nexus, forge, sentinel, vessel, lore]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install skill validation dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/validate-venv"
+          "$RUNNER_TEMP/validate-venv/bin/python" -m pip install -r scripts/requirements-validate.txt
       - name: Validate manifest and role assets
-        run: python3 scripts/validate.py
+        run: |
+          "$RUNNER_TEMP/validate-venv/bin/python" scripts/validate.py
+          "$RUNNER_TEMP/validate-venv/bin/python" -m unittest discover -s scripts -p 'test_*.py'
       - name: Check shell syntax
         run: sh -n scripts/openflows-runtime && find roles -name '*.sh' -exec sh -n {} +
       - name: Build image
         run: docker build --platform linux/amd64 --build-arg ROLE=${{ matrix.role }} -t workspace-runtime-${{ matrix.role }}:ci .
       - name: Check role and installed assets
+        env:
+          ROLE: ${{ matrix.role }}
         run: |
+          mkdir -p "$RUNNER_TEMP/role-assets"
+          chmod 0777 "$RUNNER_TEMP/role-assets"
           docker run --rm workspace-runtime-${{ matrix.role }}:ci openflows-runtime check
-          docker run --rm workspace-runtime-${{ matrix.role }}:ci sh -c '
+          docker run --rm \
+            -v "$RUNNER_TEMP/role-assets:/validation" \
+            workspace-runtime-${{ matrix.role }}:ci sh -c '
             set -eu
             openflows-runtime install
             test "$(id -u)" -eq 1000
@@ -91,19 +103,24 @@ jobs:
               exit 1
             fi
             test -f "$HOME/.openflows/artifacts/orchestration/agent/agents/$OPENFLOWS_IMAGE_ROLE.agent.md"
+            test "$(find "$HOME/.openflows/artifacts/orchestration/agent/agents" -type f | wc -l)" -eq 1
+            test -f /opt/openflows/orchestration/plugin/mcp/mcp.json.template
+            test -f "$HOME/.openflows/artifacts/plugin/mcp/mcp.json.template"
+            test -f "$HOME/.openflows/artifacts/plugin/hooks/$OPENFLOWS_IMAGE_ROLE/session_start.sh"
             test "$(find /opt/openflows/orchestration/agent/agents -type f | wc -l)" -eq 1
             test "$(find /opt/openflows/orchestration/plugin/hooks -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 1
             test -f "/opt/openflows/orchestration/plugin/hooks/$OPENFLOWS_IMAGE_ROLE/session_start.sh"
             test ! -e /opt/openflows/orchestration/plugin/plugin.json
             test ! -e /opt/openflows/orchestration/plugin/hooks/hooks.json
             test ! -e /opt/openflows/orchestration/plugin/.codex-plugin
-            for skill in /opt/openflows/orchestration/plugin/skills/*; do
-              case "${skill##*/}" in
-                "$OPENFLOWS_IMAGE_ROLE"-*|shared-*) ;;
-                *) echo "Unexpected skill: $skill" >&2; exit 1 ;;
-              esac
-            done
+            mkdir /validation/packaged /validation/installed
+            cp -R /opt/openflows/orchestration/. /validation/packaged/
+            cp -R "$HOME/.openflows/artifacts/." /validation/installed/
           '
+          "$RUNNER_TEMP/validate-venv/bin/python" scripts/verify_role_assets.py \
+            --role "$ROLE" \
+            --packaged "$RUNNER_TEMP/role-assets/packaged" \
+            --installed "$RUNNER_TEMP/role-assets/installed"
           programs="$RUNNER_TEMP/programs"
           mkdir "$programs"
           printf '%s\n' '#!/bin/sh' 'echo staged' > "$programs/openflows-harness"

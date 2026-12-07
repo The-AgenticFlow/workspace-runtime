@@ -13,7 +13,9 @@ Report security issues privately to the maintainers through GitHub's private vul
 CI checks Python with Ruff, shell scripts with ShellCheck and shfmt, maintained text with Codespell, workflows with actionlint and zizmor, and the Dockerfile with Hadolint. The tool versions and binary checksums are pinned in `.github/workflows/ci.yml`. Run the same checks before opening a pull request:
 
 ```sh
+python3 -m pip install -r scripts/requirements-validate.txt
 python3 scripts/validate.py
+python3 -m unittest discover -s scripts -p 'test_*.py'
 ruff check scripts && ruff format --check scripts
 shellcheck --severity=warning scripts/openflows-runtime roles/*/hooks/*.sh
 shfmt -ln posix -i 2 -d scripts/openflows-runtime
