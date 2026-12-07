@@ -28,8 +28,7 @@ COPY runtime/lib/bootstrap.sh /opt/openflows/runtime/lib/bootstrap.sh
 COPY runtime/bin/openflows-credential-refresh /opt/openflows/runtime/bin/openflows-credential-refresh
 COPY runtime/VERSION /opt/openflows/runtime/VERSION
 RUN chmod 0755 /usr/local/bin/openflows-runtime /opt/openflows/runtime/bin/openflows-credential-refresh \
-    && chmod 0644 /opt/openflows/runtime/lib/bootstrap.sh /opt/openflows/runtime/VERSION \
-    && find /opt/openflows/orchestration/plugin/hooks -type f -name '*.sh' -exec chmod 0755 {} +
+    && chmod 0644 /opt/openflows/runtime/lib/bootstrap.sh /opt/openflows/runtime/VERSION
 
 ENV PATH="/opt/openflows/programs:${PATH}" \
     HOME=/home/coder \

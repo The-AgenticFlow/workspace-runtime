@@ -49,10 +49,9 @@ def package(role: str, source: Path, output: Path) -> None:
     copy_directory(role_source / "skills", output / "plugin/skills")
     copy_directory(source / "shared/commands", output / "plugin/commands")
     copy_directory(role_source / "commands", output / "plugin/commands")
-    copy(role_source / "hooks", output / "plugin/hooks" / role)
     copy(
-        source / "shared/config/mcp.json.template",
-        output / "plugin/mcp/mcp.json.template",
+        source / "shared/config/.mcp.json",
+        output / "plugin/mcp/.mcp.json",
     )
 
 

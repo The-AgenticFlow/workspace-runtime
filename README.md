@@ -28,8 +28,8 @@ This schema 3 contract requires the paired OpenFlows template and Manager integr
 
 | Path | Contents |
 | --- | --- |
-| [`roles/<role>/`](roles) | Agent instructions, skills, commands, hooks, and role-specific standards. |
-| [`shared/`](shared) | Skills, commands, security standard, and MCP template included in every image. |
+| [`roles/<role>/`](roles) | Agent instructions, skills, commands, and role-specific standards. |
+| [`shared/`](shared) | Skills, commands, security standard, and a Coder MCP configuration included in every image. |
 | [`scripts/`](scripts) | Role packaging, asset installation, and validation. |
 | [`manifests/`](manifests) | Versioned release manifest schema and template. |
 

@@ -34,7 +34,6 @@ def source_files(role: str) -> dict[Path, bytes]:
         (role_root / "skills", Path("plugin/skills")),
         (ROOT / "shared/commands", Path("plugin/commands")),
         (role_root / "commands", Path("plugin/commands")),
-        (role_root / "hooks", Path("plugin/hooks") / role),
     )
     for source, destination in sources:
         if source.is_dir():
@@ -44,8 +43,8 @@ def source_files(role: str) -> dict[Path, bytes]:
                     if target in expected:
                         raise ValueError(f"Duplicate source asset: {target}")
                     expected[target] = file.read_bytes()
-    expected[Path("plugin/mcp/mcp.json.template")] = (
-        ROOT / "shared/config/mcp.json.template"
+    expected[Path("plugin/mcp/.mcp.json")] = (
+        ROOT / "shared/config/.mcp.json"
     ).read_bytes()
     return expected
 
