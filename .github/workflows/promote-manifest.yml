@@ -1,0 +1,65 @@
+name: Promote runtime manifest
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published runtime tag (vMAJOR.MINOR.PATCH)
+        required: true
+        type: string
+      openflows_ci_run:
+        description: Successful OpenFlows CI run with runtime-compatibility evidence
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/main'
+    concurrency: promote-runtime-${{ inputs.tag }}
+    runs-on: ubuntu-latest
+    environment: runtime-promotion
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      CI_RUN: ${{ inputs.openflows_ci_run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch test results from OpenFlows CI
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$CI_RUN" =~ ^[0-9]+$ ]]
+          repo=The-AgenticFlow/openflows
+          gh api "repos/$repo/actions/runs/$CI_RUN" | jq -e '
+            .path == ".github/workflows/ci.yml" and .event == "push" and
+            (.head_branch == "main" or .head_branch == "develop") and
+            .conclusion == "success"' >/dev/null
+          gh run download "$CI_RUN" --repo "$repo" --name runtime-compatibility --dir evidence
+      - name: Prepare and publish compatible manifest
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --json assets,isDraft,isImmutable > release.json
+          jq -e '.isDraft == false and .isImmutable == false' release.json >/dev/null
+          has_asset() { jq -e --arg n "$1" 'any(.assets[]; .name == $n)' release.json >/dev/null; }
+          if has_asset candidate-manifest.json; then
+            gh release download "$TAG" -p candidate-manifest.json
+          else
+            gh release download "$TAG" -p release-manifest.json -O candidate-manifest.json
+          fi
+          python3 -m venv "$RUNNER_TEMP/promotion"
+          "$RUNNER_TEMP/promotion/bin/pip" install jsonschema==4.25.1
+          "$RUNNER_TEMP/promotion/bin/python" scripts/promote.py
+          if has_asset release-manifest.json; then
+            gh release download "$TAG" -p release-manifest.json -O current.json
+            if cmp -s current.json release-manifest.json; then exit 0; fi
+            cmp current.json candidate-manifest.json
+          fi
+          if ! has_asset candidate-manifest.json; then
+            gh release upload "$TAG" candidate-manifest.json
+            gh release download "$TAG" -p candidate-manifest.json -O backup.json
+            cmp backup.json candidate-manifest.json
+          fi
+          gh release upload "$TAG" release-manifest.json --clobber
