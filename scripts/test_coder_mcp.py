@@ -7,8 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from validate import ROOT
 from package_role import package
+from validate import ROOT
 
 
 class CoderMcpTests(unittest.TestCase):
