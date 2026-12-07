@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "runtime_version": "1.0.0",
-  "status": "candidate",
+  "status": "compatible",
   "images": {
     "nexus": {
       "repository": "ghcr.io/the-agenticflow/workspace-runtime-nexus",
@@ -67,7 +67,7 @@
     ]
   },
   "compatibility": {
-    "openflows_template_parameter_schema_versions": [],
+    "openflows_template_parameter_schema_versions": [2],
     "minimum_manager_version": null
   }
 }
