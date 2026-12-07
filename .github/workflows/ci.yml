@@ -86,7 +86,6 @@ jobs:
           mkdir -p "$RUNNER_TEMP/role-assets"
           chmod 0777 "$RUNNER_TEMP/role-assets"
           docker run --rm workspace-runtime-${{ matrix.role }}:ci openflows-runtime check
-          docker run --rm workspace-runtime-${{ matrix.role }}:ci openflows-harness --help >/dev/null
           docker run --rm \
             -v "$RUNNER_TEMP/role-assets:/validation" \
             workspace-runtime-${{ matrix.role }}:ci sh -c '
@@ -97,6 +96,8 @@ jobs:
             test -x /usr/bin/git
             test -x /usr/bin/curl
             test -x /usr/bin/sudo
+            test ! -e /usr/local/bin/openflows
+            test ! -e /usr/local/bin/openflows-harness
             if command -v claude || command -v codex || command -v aider || command -v goose || command -v node || command -v npm; then
               echo "Unexpected agent CLI or Node.js in runtime image" >&2
               exit 1
@@ -120,6 +121,16 @@ jobs:
             --role "$ROLE" \
             --packaged "$RUNNER_TEMP/role-assets/packaged" \
             --installed "$RUNNER_TEMP/role-assets/installed"
+          programs="$RUNNER_TEMP/programs"
+          mkdir "$programs"
+          printf '%s\n' '#!/bin/sh' 'echo staged' > "$programs/openflows-harness"
+          chmod 755 "$programs/openflows-harness"
+          docker run --rm -v "$programs:/opt/openflows/programs:ro" workspace-runtime-${{ matrix.role }}:ci bash -ec '
+            source /opt/openflows/runtime/lib/bootstrap.sh
+            of_install_programs openflows-harness
+            test "$(openflows-harness)" = staged
+            if (of_install_programs openflows); then exit 1; fi
+          '
           other_role=forge
           if [ "${{ matrix.role }}" = forge ]; then other_role=lore; fi
           if docker run --rm -e OPENFLOWS_ROLE="$other_role" workspace-runtime-${{ matrix.role }}:ci openflows-runtime check; then
@@ -193,7 +204,8 @@ jobs:
       - name: Check ARM64 runtime
         run: |
           docker run --rm --platform linux/arm64 workspace-runtime-forge:arm64-ci openflows-runtime check
-          docker run --rm --platform linux/arm64 workspace-runtime-forge:arm64-ci openflows-harness --help >/dev/null
+          docker run --rm --platform linux/arm64 workspace-runtime-forge:arm64-ci sh -c \
+            'test ! -e /usr/local/bin/openflows && test ! -e /usr/local/bin/openflows-harness'
 
   validate:
     needs: [conventional-commits, quality, role-image, arm64-smoke]

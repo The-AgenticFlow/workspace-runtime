@@ -21,11 +21,10 @@ test -f "$src/agent/agents/$role.agent.md"
 test -f "$src/.version"
 test -d "$src/plugin/skills/shared-harness-protocol"
 test -d "$src/plugin/hooks/$role"
-command -v openflows-harness >/dev/null
 
 if [ "$action" = check ]; then
-  printf 'workspace-runtime %s role=%s harness=%s\n' \
-    "$(cat "$src/.version")" "$role" "$(command -v openflows-harness)"
+  printf 'workspace-runtime %s role=%s\n' \
+    "$(cat "$src/.version")" "$role"
   exit 0
 fi
 

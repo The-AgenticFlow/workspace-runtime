@@ -14,11 +14,11 @@ OpenFlows turns GitHub issues into reviewed pull requests in [Coder](https://cod
 
 ## What's in an image
 
-Each image contains one role's assets from [`roles/`](roles) plus common assets from [`shared/`](shared). It also includes the `openflows-harness` and `openflows` binaries. Coder starts the workspace agent; the runtime image provides the role assets and coordination tools it uses.
+Each image contains one role's assets from [`roles/`](roles), common assets from [`shared/`](shared), and the runtime bootstrap. The `openflows` and `openflows-harness` programs come from the selected OpenFlows release. Provisioning must mount both programs at `/opt/openflows/programs` before bootstrap starts; the bootstrap adds that directory to `PATH` and checks for the programs before dispatch. The runtime image does not download or install them.
 
-`openflows-runtime install` copies the packaged assets to `$HOME/.openflows/artifacts`. The image's role is fixed at build time, so an install cannot select another role. Published releases include five images and a manifest that records their digests and compatibility information. Existing workspaces keep their pinned versions; see [release and rollback policy](RELEASING.md).
+`openflows-runtime install` copies the packaged assets to `$HOME/.openflows/artifacts`. The image's role is fixed at build time, so an install cannot select another role. Published releases include five images and a schema 3 manifest that records their digests, the external program source, and compatibility information. Existing workspaces keep their pinned versions; see [release and rollback policy](RELEASING.md).
 
-The current OpenFlows Terraform templates do not yet consume these images; connecting them to workspaces is a separate migration.
+This schema 3 contract requires the paired OpenFlows template and Manager integration. Existing OpenFlows releases that expect schema 2 and binaries in the runtime image must continue using their pinned runtime releases.
 
 ## Explore the repository
 

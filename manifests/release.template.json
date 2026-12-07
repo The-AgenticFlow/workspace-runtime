@@ -1,7 +1,7 @@
 {
-  "schema_version": 2,
-  "runtime_version": "0.4.2",
-  "status": "compatible",
+  "schema_version": 3,
+  "runtime_version": "0.5.0",
+  "status": "candidate",
   "images": {
     "nexus": {
       "repository": "ghcr.io/the-agenticflow/workspace-runtime-nexus",
@@ -58,14 +58,16 @@
     "credential_file": "/run/openflows/runtime.json",
     "asset_directory": ".openflows/artifacts"
   },
-  "harness": {
-    "name": "openflows-harness",
-    "openflows_release": "openflows-1.9.0"
+  "programs": {
+    "source": "openflows-release",
+    "directory": "/opt/openflows/programs",
+    "required": [
+      "openflows",
+      "openflows-harness"
+    ]
   },
   "compatibility": {
-    "openflows_template_parameter_schema_versions": [
-      2
-    ],
+    "openflows_template_parameter_schema_versions": [],
     "minimum_manager_version": null
   }
 }
