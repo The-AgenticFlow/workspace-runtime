@@ -3,9 +3,9 @@
   "title": "OpenFlows workspace runtime release manifest",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "runtime_version", "status", "images", "roles", "bootstrap", "harness", "compatibility"],
+  "required": ["schema_version", "runtime_version", "status", "images", "roles", "bootstrap", "programs", "compatibility"],
   "properties": {
-    "schema_version": {"const": 2},
+    "schema_version": {"const": 3},
     "runtime_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
     "status": {"enum": ["candidate", "compatible"]},
     "images": {
@@ -31,12 +31,13 @@
         "asset_directory": {"const": ".openflows/artifacts"}
       }
     },
-    "harness": {
+    "programs": {
       "type": "object", "additionalProperties": false,
-      "required": ["name", "openflows_release"],
+      "required": ["source", "directory", "required"],
       "properties": {
-        "name": {"const": "openflows-harness"},
-        "openflows_release": {"type": "string", "pattern": "^openflows-[0-9]+\\.[0-9]+\\.[0-9]+$"}
+        "source": {"const": "openflows-release"},
+        "directory": {"const": "/opt/openflows/programs"},
+        "required": {"type": "array", "const": ["openflows", "openflows-harness"]}
       }
     },
     "compatibility": {
