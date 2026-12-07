@@ -31,7 +31,8 @@ RUN chmod 0755 /usr/local/bin/openflows-runtime /opt/openflows/runtime/bin/openf
     && chmod 0644 /opt/openflows/runtime/lib/bootstrap.sh /opt/openflows/runtime/VERSION \
     && find /opt/openflows/orchestration/plugin/hooks -type f -name '*.sh' -exec chmod 0755 {} +
 
-ENV HOME=/home/coder \
+ENV PATH="/opt/openflows/programs:${PATH}" \
+    HOME=/home/coder \
     OPENFLOWS_IMAGE_ROLE=$ROLE \
     OPENFLOWS_ROLE=$ROLE \
     OPENFLOWS_ASSET_ROOT=/opt/openflows/orchestration

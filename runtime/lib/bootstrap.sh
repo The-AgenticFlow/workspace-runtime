@@ -24,8 +24,8 @@
 # go to curl on stdin, Authorization headers through a file descriptor, and JSON
 # responses to python on stdin.
 #
-# Privilege: only of_prepare (ownership of the workspace paths), reading the
-# root-owned runtime secret, and installing development programs use sudo. Every
+# Privilege: only of_prepare (ownership of the workspace paths) and reading the
+# root-owned runtime secret use sudo. Every
 # other step runs as the coder user, so a backend that grants ownership another
 # way (a Kubernetes fsGroup or init container) needs no sudo after startup. A
 # hosted workspace gives up sudo before it reports readiness
@@ -49,7 +49,7 @@ OF_PROGRAM_DIR=/opt/openflows/programs
 OF_DEV_DIR=/opt/openflows-dev
 OF_SUDOERS_FILE=/etc/sudoers.d/coder
 OF_CONNECTED_LOCAL_HELPER=/opt/openflows/connected-local-github.py
-PATH="/usr/local/bin:$OF_PROGRAM_DIR:$PATH"
+PATH="$OF_PROGRAM_DIR:$PATH"
 export PATH
 
 of_log() { echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] $*" >&2; }
@@ -108,22 +108,26 @@ of_is_linux_amd64() {
 
 # of_install_programs PROGRAM... — check the OpenFlows release's read-only
 # program directory before startup. A Linux x86-64 development copy mounted
-# in /opt/openflows-dev takes precedence from /usr/local/bin.
+# in /opt/openflows-dev takes precedence for this bootstrap session.
 of_install_programs() {
-    local program dev target
+    local program dev target override_dir=""
     for program in "$@"; do
         target="$OF_PROGRAM_DIR/$program"
         dev="$OF_DEV_DIR/$program"
         if [ -f "$dev" ]; then
             if of_is_linux_amd64 "$dev"; then
-                sudo install -m 0755 "$dev" "/usr/local/bin/$program"
-                target="/usr/local/bin/$program"
+                if [ -z "$override_dir" ]; then
+                    override_dir=$(mktemp -d)
+                    export PATH="$override_dir:$PATH"
+                fi
+                target="$override_dir/$program"
+                install -m 0755 "$dev" "$target"
                 of_log "Using the mounted development copy of $program"
             else
                 of_log "WARNING: $dev is not a Linux x86-64 program; keeping the staged $program. Run 'make dev-sync' on the host to rebuild it."
             fi
         fi
-        [ -x "$target" ] || of_fatal "$program is not installed in $OF_PROGRAM_DIR and no development copy is mounted"
+        [ -f "$target" ] && [ -x "$target" ] || of_fatal "$program is not installed in $OF_PROGRAM_DIR and no development copy is mounted"
     done
 }
 

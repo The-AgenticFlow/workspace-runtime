@@ -104,6 +104,16 @@ jobs:
               esac
             done
           '
+          programs="$RUNNER_TEMP/programs"
+          mkdir "$programs"
+          printf '%s\n' '#!/bin/sh' 'echo staged' > "$programs/openflows-harness"
+          chmod 755 "$programs/openflows-harness"
+          docker run --rm -v "$programs:/opt/openflows/programs:ro" workspace-runtime-${{ matrix.role }}:ci bash -ec '
+            source /opt/openflows/runtime/lib/bootstrap.sh
+            of_install_programs openflows-harness
+            test "$(openflows-harness)" = staged
+            if (of_install_programs openflows); then exit 1; fi
+          '
           other_role=forge
           if [ "${{ matrix.role }}" = forge ]; then other_role=lore; fi
           if docker run --rm -e OPENFLOWS_ROLE="$other_role" workspace-runtime-${{ matrix.role }}:ci openflows-runtime check; then
