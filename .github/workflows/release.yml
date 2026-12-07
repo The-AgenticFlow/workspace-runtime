@@ -100,7 +100,8 @@ jobs:
           path: digests
           merge-multiple: true
       - name: Generate digest-pinned manifest
-        run: "$RUNNER_TEMP/validate-venv/bin/python scripts/validate.py --digests-dir digests"
+        run: |
+          "$RUNNER_TEMP/validate-venv/bin/python" scripts/validate.py --digests-dir digests
       - name: Publish release manifest
         env:
           GH_TOKEN: ${{ github.token }}
