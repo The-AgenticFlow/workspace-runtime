@@ -1,0 +1,85 @@
+name: Promote runtime manifest
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published workspace-runtime tag (for example v0.5.1)
+        required: true
+        type: string
+      openflows_ci_run:
+        description: Successful OpenFlows CI run ID with runtime and Manager pinning E2E
+        required: true
+        type: string
+      parameter_schema_version:
+        description: Tested OpenFlows template parameter schema version
+        required: true
+        type: string
+      minimum_manager_version:
+        description: Minimum tested OpenFlows Manager version (MAJOR.MINOR.PATCH)
+        required: true
+        type: string
+      integration_evidence:
+        description: URLs or run IDs for successful Docker and Kubernetes integration tests
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    environment: runtime-promotion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Verify release and integration evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          CI_RUN: ${{ inputs.openflows_ci_run }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$CI_RUN" =~ ^[0-9]+$ ]]
+          gh release view "$TAG" --json isDraft,tagName --jq 'select(.isDraft == false and .tagName == env.TAG) | .tagName' | grep -Fx "$TAG"
+          gh api "repos/The-AgenticFlow/openflows/actions/runs/$CI_RUN" \
+            --jq 'select(.name == "CI" and .conclusion == "success") | .id' | grep -Fx "$CI_RUN"
+          gh api --paginate "repos/The-AgenticFlow/openflows/actions/runs/$CI_RUN/jobs?per_page=100" \
+            --jq '.jobs[] | select(.name == "Workspace runtime and Manager pinning E2E" and .conclusion == "success") | .name' \
+            | grep -Fx 'Workspace runtime and Manager pinning E2E'
+      - name: Download and promote manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          SCHEMA_VERSION: ${{ inputs.parameter_schema_version }}
+          MANAGER_VERSION: ${{ inputs.minimum_manager_version }}
+          INTEGRATION_EVIDENCE: ${{ inputs.integration_evidence }}
+        run: |
+          set -euo pipefail
+          gh release download "$TAG" --pattern release-manifest.json --output release-manifest.json
+          previous_sha=$(sha256sum release-manifest.json | cut -d' ' -f1)
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+
+          path = Path('release-manifest.json')
+          manifest = json.loads(path.read_text())
+          tag = os.environ['TAG']
+          schema = os.environ['SCHEMA_VERSION']
+          manager = os.environ['MANAGER_VERSION']
+          assert re.fullmatch(r'[1-9][0-9]*', schema), 'schema version must be a positive integer'
+          assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', manager), 'invalid Manager version'
+          assert os.environ['INTEGRATION_EVIDENCE'].strip(), 'integration evidence required'
+          assert manifest['runtime_version'] == tag[1:], 'tag and manifest version differ'
+          assert manifest['schema_version'] == 3, 'unsupported manifest schema'
+          assert manifest['status'] == 'candidate', 'release is not a candidate'
+          assert all(re.fullmatch(r'sha256:[0-9a-f]{64}', image['digest']) for image in manifest['images'].values()), 'invalid image digest'
+          manifest['status'] = 'compatible'
+          manifest['compatibility']['openflows_template_parameter_schema_versions'] = [int(schema)]
+          manifest['compatibility']['minimum_manager_version'] = manager
+          path.write_text(json.dumps(manifest, indent=2) + '\n')
+          PY
+          echo "Previous manifest SHA256: $previous_sha" >> "$GITHUB_STEP_SUMMARY"
+          echo "Docker and Kubernetes evidence: $INTEGRATION_EVIDENCE" >> "$GITHUB_STEP_SUMMARY"
+          echo "OpenFlows CI run: ${{ inputs.openflows_ci_run }}" >> "$GITHUB_STEP_SUMMARY"
+          gh release upload "$TAG" release-manifest.json --clobber
