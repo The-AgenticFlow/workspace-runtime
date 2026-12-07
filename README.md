@@ -34,6 +34,9 @@ The current OpenFlows Terraform templates do not yet consume these images; conne
 From a checkout of this repository, with Python 3 and Docker installed:
 
 ```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r scripts/requirements-validate.txt
 python3 scripts/validate.py
 docker build --platform linux/amd64 --build-arg ROLE=forge -t workspace-runtime-forge:dev .
 docker run --rm workspace-runtime-forge:dev openflows-runtime check
