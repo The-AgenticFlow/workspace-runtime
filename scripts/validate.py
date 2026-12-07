@@ -11,7 +11,7 @@ ROLES = {"nexus", "forge", "sentinel", "vessel", "lore"}
 
 
 def validate(data, *, released=False):
-    assert data["schema_version"] == 2
+    assert data["schema_version"] == 3
     assert re.fullmatch(r"\d+\.\d+\.\d+", data["runtime_version"])
     assert (ROOT / ".version").read_text().strip() == data["runtime_version"]
     assert set(data["roles"]) == ROLES and len(data["roles"]) == len(ROLES)
@@ -29,9 +29,12 @@ def validate(data, *, released=False):
     assert data["bootstrap"]["credential_file"] == "/run/openflows/runtime.json"
     assert data["bootstrap"]["asset_install_command"] == "openflows-runtime install"
     assert data["bootstrap"]["asset_directory"] == ".openflows/artifacts"
-    assert re.fullmatch(
-        r"openflows-\d+\.\d+\.\d+", data["harness"]["openflows_release"]
-    )
+    assert "harness" not in data
+    assert data["programs"] == {
+        "source": "openflows-release",
+        "directory": "/opt/openflows/programs",
+        "required": ["openflows", "openflows-harness"],
+    }
     versions = data["compatibility"]["openflows_template_parameter_schema_versions"]
     min_manager_version = data["compatibility"]["minimum_manager_version"]
     assert all(isinstance(v, int) and v > 0 for v in versions)

@@ -6,8 +6,8 @@ COPY shared /tmp/source/shared
 COPY scripts/package_role.py /tmp/source/package_role.py
 RUN python3 /tmp/source/package_role.py --role "$ROLE" --source /tmp/source --output /tmp/role-assets
 
-# Coder runs its agent through the template's init script; the workspace image
-# only needs the tools used by that script and by OpenFlows.
+# Coder runs its agent through the template's init script. OpenFlows releases
+# provide their own programs; this image owns only the role assets and bootstrap.
 FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS runtime
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -20,32 +20,6 @@ RUN groupadd --gid 1000 coder \
     && chmod 0440 /etc/sudoers.d/coder \
     && mkdir -p /home/coder/workspace /home/coder/.openflows \
     && chown -R coder:coder /home/coder
-
-ARG TARGETARCH
-ARG OPENFLOWS_VERSION=1.9.0
-ARG HARNESS_ARCHIVE_SHA256_AMD64=ec54fe6439c524c2af390ca021ab86a18e90889aa95db9de31baa3c8ebea6967
-ARG HARNESS_ARCHIVE_SHA256_ARM64=90ae71254b0d69ed92870522abd6c5bcefa299fbf2c8c1be7b69de8b2ca22be0
-
-# These values are the SHA-256 hashes of the OpenFlows release archives,
-# not image digests. Verify the archive before installing its harness binary.
-RUN set -eu; \
-    case "$TARGETARCH" in \
-      amd64) target=x86_64-unknown-linux-gnu; checksum="$HARNESS_ARCHIVE_SHA256_AMD64" ;; \
-      arm64) target=aarch64-unknown-linux-gnu; checksum="$HARNESS_ARCHIVE_SHA256_ARM64" ;; \
-      *) echo "Unsupported architecture: $TARGETARCH" >&2; exit 1 ;; \
-    esac; \
-    archive="openflows-${OPENFLOWS_VERSION}-${target}.tar.gz"; \
-    curl -fsSL --retry 3 "https://github.com/The-AgenticFlow/openflows/releases/download/openflows-${OPENFLOWS_VERSION}/${archive}" -o "/tmp/${archive}"; \
-    echo "${checksum}  /tmp/${archive}" | sha256sum -c -; \
-    mkdir -p /tmp/openflows-release; \
-    tar -xzf "/tmp/${archive}" -C /tmp/openflows-release; \
-    harness="$(find /tmp/openflows-release -type f -name openflows-harness -print -quit)"; \
-    controller="$(find /tmp/openflows-release -type f -name openflows -print -quit)"; \
-    test -n "$harness"; \
-    test -n "$controller"; \
-    install -m 0755 "$harness" /usr/local/bin/openflows-harness; \
-    install -m 0755 "$controller" /usr/local/bin/openflows; \
-    rm -rf /tmp/openflows-release "/tmp/${archive}"
 
 ARG ROLE
 COPY --from=role-assets /tmp/role-assets/ /opt/openflows/orchestration/

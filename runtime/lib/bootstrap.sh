@@ -45,10 +45,12 @@ OF_READY_FILE=/tmp/openflows-manager-ready
 OF_API_TOKEN_FILE=/home/coder/.config/openflows/github-api-token
 OF_GIT_CREDENTIALS=/home/coder/.git-credentials
 OF_GOLDEN_REPO=/home/coder/.openflows/golden/repo
-OF_BIN_DIR=/usr/local/bin
+OF_PROGRAM_DIR=/opt/openflows/programs
 OF_DEV_DIR=/opt/openflows-dev
 OF_SUDOERS_FILE=/etc/sudoers.d/coder
 OF_CONNECTED_LOCAL_HELPER=/opt/openflows/connected-local-github.py
+PATH="/usr/local/bin:$OF_PROGRAM_DIR:$PATH"
+export PATH
 
 of_log() { echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] $*" >&2; }
 # Role commands in the templates log through the same format.
@@ -104,23 +106,24 @@ of_is_linux_amd64() {
         [ "$(od -An -tx1 -j18 -N2 "$1" | tr -d ' \n')" = 3e00 ]
 }
 
-# of_install_programs PROGRAM... — make each OpenFlows program available on PATH.
-# The image ships them in /usr/local/bin. A development copy mounted in
-# /opt/openflows-dev replaces the image's when it is a Linux x86-64 program.
+# of_install_programs PROGRAM... — check the OpenFlows release's read-only
+# program directory before startup. A Linux x86-64 development copy mounted
+# in /opt/openflows-dev takes precedence from /usr/local/bin.
 of_install_programs() {
     local program dev target
     for program in "$@"; do
-        target="$OF_BIN_DIR/$program"
+        target="$OF_PROGRAM_DIR/$program"
         dev="$OF_DEV_DIR/$program"
         if [ -f "$dev" ]; then
             if of_is_linux_amd64 "$dev"; then
-                sudo install -m 0755 "$dev" "$target"
+                sudo install -m 0755 "$dev" "/usr/local/bin/$program"
+                target="/usr/local/bin/$program"
                 of_log "Using the mounted development copy of $program"
             else
-                of_log "WARNING: $dev is not a Linux x86-64 program; keeping the image's $program. Run 'make dev-sync' on the host to rebuild it."
+                of_log "WARNING: $dev is not a Linux x86-64 program; keeping the staged $program. Run 'make dev-sync' on the host to rebuild it."
             fi
         fi
-        [ -x "$target" ] || of_fatal "$program is not installed: the workspace image does not contain it and no development copy is mounted"
+        [ -x "$target" ] || of_fatal "$program is not installed in $OF_PROGRAM_DIR and no development copy is mounted"
     done
 }
 

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Decouple role images from OpenFlows program releases; declare external program delivery in a schema 3 runtime manifest.
 - Correct skill metadata names for all five roles and shared skills so packaged skills match their installed directories.
 
 ## 0.4.2 (2026-12-04)
