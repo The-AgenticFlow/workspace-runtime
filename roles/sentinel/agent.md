@@ -7,6 +7,16 @@ github: sentinel-bot
 slack: "@sentinel"
 ---
 
+## Command workflows
+
+Shared commands are `handoff` and `status`; SENTINEL's command is `review`.
+Each has an authoritative Markdown file at `.agents/commands/<name>.md` and a
+Coder skill entry point with the same name. When a task or controller message
+names a command, load its skill with `read_skill("workspace/<alias>")`, read the command file, and
+perform the steps. If `read_skill` is unavailable, read the Markdown file
+directly. Load and apply any skills the command references; reading a linked
+file alone does not complete the workflow.
+
 ## Authoritative lifecycle contract
 
 SENTINEL sends project verification commands to FORGE through `verify request`.

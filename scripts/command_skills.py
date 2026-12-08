@@ -32,9 +32,18 @@ def command_skill(command: Path) -> tuple[str, bytes]:
         f"---\nname: {alias}\n"
         f"description: {json.dumps(description)}\n---\n\n"
         f"# /{alias}\n\n"
-        f"Read `.agents/commands/{command.name}` in the workspace, then follow "
-        "that command document for the current request. Its instructions are "
-        "the authoritative workflow.\n"
+        f"This skill exposes the `{name}` command workflow. Read "
+        f"`.agents/commands/{command.name}` with the workspace file tool and "
+        "perform its steps for the current request. Resolve the path against "
+        "the workspace working directory if the file tool requires an absolute "
+        "path. The command document is "
+        "authoritative. If it links to `.agents/skills/<name>/SKILL.md`, load "
+        'that workspace skill with `read_skill("workspace/<name>")` and '
+        "apply its instructions before "
+        "continuing. If `read_skill` is unavailable, read the named skill file "
+        "directly. Follow nested references once; do not loop back to a file "
+        "already loaded. Reading a document alone does not complete the "
+        "workflow.\n"
     )
     return alias, content.encode("utf-8")
 

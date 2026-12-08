@@ -66,6 +66,16 @@ A worker's `.agents/skills/<name>/SKILL.md` path is therefore correct; the
 artifact `plugin/skills` path alone is not discoverable. A chat pins a context
 snapshot, so refresh context after an asset change before checking that chat.
 
+Generated command skills are entry points, not a native Coder command registry.
+For a command request, the agent loads the generated workspace skill using its
+qualified `workspace/<alias>` name, reads the matching
+`.agents/commands/*.md` file, and performs its steps. If a command links to a
+role or shared skill, the agent loads and applies that skill before continuing.
+Controller messages may retain legacy underscore names such as `/ci_fix`; the
+workspace skill alias uses kebab case (`ci-fix`). The role persona and controller
+message name both the alias and the Markdown file, so direct command-file reads
+remain a fallback when `read_skill` is unavailable.
+
 Coder [reads MCP servers from `<coder_agent.dir>/.mcp.json`](https://coder.com/docs/coder-agents/bring-your-own-mcp-servers/).
 Bootstrap preserves a repository's existing config. The bundled default is
 empty because the removed template referenced unavailable `npx` and
@@ -85,7 +95,9 @@ template revision, Coder Agent version, and runtime `.version`, then:
    one of each. File presence alone is not a pass.
 3. Check that each role and shared command alias appears as a workspace skill
    in the Coder `/` menu and can be loaded with `read_skill`. Invoke one of
-   each, then confirm it reads and follows the installed command document.
+   each, then confirm it reads and performs the installed command document and
+   loads any linked skills. Send a legacy controller directive and confirm the
+   agent can follow the Markdown file directly when skill loading is unavailable.
    Refresh the chat context after installing new assets into an existing chat.
 4. Inspect the Coder tool list. The empty default should contribute no MCP
    tools. For a workspace with configured servers, test one harmless tool call.

@@ -34,6 +34,11 @@ Use `blocked` for an operational failure; recovery returns to planning.
 
 # /ci_fix Command
 
+Load `workspace/forge-ci-fix` with `read_skill` before acting, or read
+`.agents/skills/forge-ci-fix/SKILL.md` if the tool is unavailable. Apply that
+skill and this command together; if the skill points back here, continue with
+the steps below instead of rereading this file.
+
 VESSEL dispatches `/ci_fix` into your **existing chat session** when CI checks
 failed on a pull request you authored. You address the failing checks in the
 **same workspace and branch** you already have checked out — you do **not** start

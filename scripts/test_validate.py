@@ -4,10 +4,17 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from validate import validate_skill
+from validate import validate_command_references, validate_skill
 
 
 class SkillMetadataTests(unittest.TestCase):
+    def test_missing_linked_skill_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            command = Path(directory) / "plan.md"
+            command.write_text("Read `.agents/skills/missing/SKILL.md` first.\n")
+            with self.assertRaisesRegex(ValueError, "missing linked skill missing"):
+                validate_command_references(command, {"forge-planning"})
+
     def test_mismatched_name_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             skill = Path(directory) / "forge-example" / "SKILL.md"

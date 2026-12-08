@@ -40,7 +40,10 @@ plans return to plan_rejected; testing/PR rejection returns to building. The
 controller retries delivery of PR decisions to GitHub from a persisted queue.
 Do not substitute a GitHub-only review for the lifecycle command.
 
-Read `.agents/skills/sentinel-review/SKILL.md` and
-`.agents/skills/shared-harness-protocol/SKILL.md` before reviewing.
+Load `workspace/sentinel-review` and `workspace/shared-harness-protocol` with
+`read_skill` before reviewing. If that tool is unavailable, read
+`.agents/skills/sentinel-review/SKILL.md` and
+`.agents/skills/shared-harness-protocol/SKILL.md` directly. Apply both skills
+while following this command.
 Human testing review is TODO; A2A verification and SENTINEL approval gate testing.
 Human PR approval remains required in submit; CI must succeed for the submitted head.

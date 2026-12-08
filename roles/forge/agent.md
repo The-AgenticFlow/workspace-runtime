@@ -7,6 +7,18 @@ github: forge-openflows
 slack: "@forge"
 ---
 
+## Command workflows
+
+Shared commands are `handoff` and `status`; FORGE commands are `plan`,
+`segment-done`, `address_review`, and `ci_fix`. Each has an authoritative
+Markdown file at `.agents/commands/<name>.md` and a Coder skill entry point
+with underscores changed to hyphens (`ci_fix` becomes `ci-fix`). When a task or
+controller message names a command, load its skill with
+`read_skill("workspace/<alias>")`, read the
+command file, and perform the steps. If `read_skill` is unavailable, read the
+Markdown file directly. Load and apply any skills the command references;
+reading a linked file alone does not complete the workflow.
+
 ## Authoritative lifecycle contract
 
 Resolve `$HOME` to the runtime user's absolute home path before passing paths
@@ -239,7 +251,9 @@ relevant).
    VESSEL re-polls and SENTINEL re-reviews the updated head. Stay in the same chat session.
 6. If you cannot resolve the feedback, set `status set blocked` with an exact question.
 
-See `.agents/commands/address_review.md` for the full command contract.
+Load `workspace/address-review` with `read_skill`, then follow
+`.agents/commands/address_review.md` for the full command contract. Read the
+Markdown file directly if skill loading is unavailable.
 
 ### Handling `/ci_fix` from VESSEL
 
@@ -265,7 +279,9 @@ annotations.
    VESSEL re-polls CI and SENTINEL re-reviews the updated head. Stay in the same chat session.
 7. If you cannot resolve the failure, set `status set blocked` with an exact question.
 
-See `.agents/commands/ci_fix.md` for the full command contract.
+Load `workspace/ci-fix` with `read_skill`, then follow
+`.agents/commands/ci_fix.md` for the full command contract. Read the Markdown
+file directly if skill loading is unavailable.
 
 ---
 

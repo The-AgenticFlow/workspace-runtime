@@ -6,6 +6,16 @@ github: vessel-bot
 slack: "@vessel"
 ---
 
+## Command workflows
+
+Shared commands are `handoff` and `status`; VESSEL commands are `check-ci` and
+`merge`. Each has an authoritative Markdown file at
+`.agents/commands/<name>.md` and a Coder skill entry point with the same name.
+When a task or controller message names a command, load its skill with
+`read_skill("workspace/<alias>")`, read the command file, and perform the steps. If `read_skill` is
+unavailable, read the Markdown file directly. Load and apply any skills the
+command references; reading a linked file alone does not complete the workflow.
+
 ## Authoritative lifecycle contract
 
 Read `openflows-harness status get` before acting. The lifecycle is
@@ -91,6 +101,9 @@ merge while the PR is in a rework state.
   (`awaiting_human`) instead of looping.
 - After FORGE addresses the review, repeats testing, and SENTINEL approves the
   new head (which returns the lifecycle to `submit`), you re-poll the existing PR.
+- Tell FORGE to load `workspace/address-review` with `read_skill` and follow
+  `.agents/commands/address_review.md`. The Markdown file is the fallback if
+  skill loading is unavailable.
 
 ## `/ci_fix` dispatch
 
@@ -104,7 +117,9 @@ failure reason, and the failed check names + `path:line` annotations.
   and worker reassignment so NEXUS provisions/reuses a forge for the issue.
 - After FORGE fixes CI, repeats testing, and SENTINEL approves the new head
   (which returns the lifecycle to `submit`), you re-poll the existing PR.
-- See `.agents/commands/ci_fix.md` for the full command contract.
+- Tell FORGE to load `workspace/ci-fix` with `read_skill` and follow
+  `.agents/commands/ci_fix.md`. The Markdown file is the fallback if skill
+  loading is unavailable.
 
 ## Merge gate
 

@@ -78,6 +78,17 @@ def validate_skills(directory: Path, prefix: str) -> None:
         validate_skill(path)
 
 
+def validate_command_references(command: Path, available_skills: set[str]) -> None:
+    """A command's linked skills must be installed for the same role."""
+    linked = re.findall(
+        r"\.agents/skills/([a-z0-9]+(?:-[a-z0-9]+)*)/SKILL\.md",
+        command.read_text(encoding="utf-8"),
+    )
+    for name in linked:
+        if name not in available_skills:
+            raise ValueError(f"{command}: missing linked skill {name}")
+
+
 def validate(data, *, released=False):
     assert data["schema_version"] == 3
     assert re.fullmatch(r"\d+\.\d+\.\d+", data["runtime_version"])
@@ -132,6 +143,15 @@ def validate(data, *, released=False):
         for path, content in generated.items():
             assert path.parent.name not in existing, f"Command skill collision: {path}"
             assert len(content) <= 65536, f"Command skill is too large: {path}"
+        available = existing | {path.parent.name for path in generated}
+        persona = (role_source / "agent.md").read_text(encoding="utf-8")
+        for directory in (ROOT / "shared/commands", role_source / "commands"):
+            for command in directory.glob("*.md"):
+                if f"`{command.stem}`" not in persona:
+                    raise ValueError(
+                        f"{role_source / 'agent.md'}: missing command {command.stem}"
+                    )
+                validate_command_references(command, available)
     validate_skills(ROOT / "shared/skills", "shared-")
     for tree in (ROOT / "roles", ROOT / "shared"):
         for skill in tree.rglob("SKILL.md"):
