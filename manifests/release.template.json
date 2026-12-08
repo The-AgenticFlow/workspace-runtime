@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "runtime_version": "1.0.0",
+  "runtime_version": "2.0.0",
   "status": "compatible",
   "images": {
     "nexus": {
@@ -67,7 +67,9 @@
     ]
   },
   "compatibility": {
-    "openflows_template_parameter_schema_versions": [2],
+    "openflows_template_parameter_schema_versions": [
+      2
+    ],
     "minimum_manager_version": null
   }
 }
