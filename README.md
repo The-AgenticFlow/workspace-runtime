@@ -18,14 +18,18 @@ Each image contains one role's assets from [`roles/`](roles), common assets from
 
 `openflows-runtime install` copies the packaged assets to `$HOME/.openflows/artifacts`. The image's role is fixed at build time, so an install cannot select another role. Published releases include five images and a schema 3 manifest that records their digests, the external program source, and compatibility information. Existing workspaces keep their pinned versions; see [release and rollback policy](RELEASING.md).
 
+The [role asset discovery contract](docs/role-asset-discovery.md) maps each
+source asset through image, artifacts, and workspace paths to its actual agent
+consumer. It also records the checks still needed in live Coder chats.
+
 This schema 3 contract requires the paired OpenFlows template and Manager integration. Existing OpenFlows releases that expect schema 2 and binaries in the runtime image must continue using their pinned runtime releases.
 
 ## Explore the repository
 
 | Path | Contents |
 | --- | --- |
-| [`roles/<role>/`](roles) | Agent instructions, skills, commands, hooks, and role-specific standards. |
-| [`shared/`](shared) | Skills, commands, security standard, and MCP template included in every image. |
+| [`roles/<role>/`](roles) | Agent instructions, skills, commands, and role-specific standards. |
+| [`shared/`](shared) | Skills, commands, security standard, and a Coder MCP configuration included in every image. |
 | [`scripts/`](scripts) | Role packaging, asset installation, and validation. |
 | [`manifests/`](manifests) | Versioned release manifest schema and template. |
 

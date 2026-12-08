@@ -1,0 +1,82 @@
+"""Check the Coder MCP config reaches the agent working directory."""
+
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from package_role import package
+from validate import ROOT
+
+
+class CoderMcpTests(unittest.TestCase):
+    def test_runtime_install_drops_removed_cli_assets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            packaged = root / "packaged"
+            installed = root / "installed"
+            package("forge", ROOT, packaged)
+            for legacy in (
+                "plugin/hooks/forge/session_start.sh",
+                "plugin/skills/shared-claude-api/SKILL.md",
+                "plugin/mcp/mcp.json.template",
+            ):
+                path = installed / legacy
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("obsolete\n")
+            env = os.environ.copy()
+            env.update(
+                OPENFLOWS_ROLE="forge",
+                OPENFLOWS_ASSET_ROOT=str(packaged),
+                OPENFLOWS_ARTIFACTS_DIR=str(installed),
+            )
+            subprocess.run(
+                ["sh", str(ROOT / "scripts/openflows-runtime"), "install"],
+                env=env,
+                check=True,
+                capture_output=True,
+            )
+            self.assertFalse((installed / "plugin/hooks").exists())
+            self.assertFalse((installed / "plugin/skills/shared-claude-api").exists())
+            self.assertFalse((installed / "plugin/mcp/mcp.json.template").exists())
+            self.assertTrue((installed / "plugin/mcp/.mcp.json").is_file())
+
+    def test_install_preserves_existing_workspace_config(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            workspace = root / "workspace"
+            workspace.mkdir()
+            subprocess.run(["git", "init", "-q", str(workspace)], check=True)
+            config = root / "assets/plugin/mcp/.mcp.json"
+            config.parent.mkdir(parents=True)
+            config.write_text((ROOT / "shared/config/.mcp.json").read_text())
+            script = (
+                f'source "{ROOT / "runtime/lib/bootstrap.sh"}"\n'
+                'OF_WORKSPACE="$1/workspace"\n'
+                'ASSETS_DIR="$1/assets"\n'
+                "of_install_coder_mcp\n"
+            )
+            subprocess.run(["bash", "-ec", script, "bash", directory], check=True)
+            installed = workspace / ".mcp.json"
+            self.assertEqual(json.loads(installed.read_text()), {"mcpServers": {}})
+            self.assertEqual(installed.stat().st_mode & 0o777, 0o600)
+            self.assertEqual(
+                (workspace / ".git/info/exclude").read_text().count("/.mcp.json\n"),
+                1,
+            )
+
+            installed.write_text('{"mcpServers":{"project":{}}}\n')
+            subprocess.run(["bash", "-ec", script, "bash", directory], check=True)
+            self.assertEqual(
+                json.loads(installed.read_text()), {"mcpServers": {"project": {}}}
+            )
+            self.assertEqual(
+                (workspace / ".git/info/exclude").read_text().count("/.mcp.json\n"),
+                1,
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -118,17 +118,16 @@ def validate(data, *, released=False):
     for role in ROLES:
         role_source = ROOT / "roles" / role
         assert (role_source / "agent.md").is_file()
-        assert (role_source / "hooks").is_dir()
         assert (role_source / "commands").is_dir()
         assert any((role_source / "commands").glob("*.md"))
         validate_skills(role_source / "skills", f"{role}-")
-        assert (role_source / "hooks/session_start.sh").is_file()
     validate_skills(ROOT / "shared/skills", "shared-")
     for tree in (ROOT / "roles", ROOT / "shared"):
         for skill in tree.rglob("SKILL.md"):
             validate_skill(skill)
     assert (ROOT / "shared/skills/shared-harness-protocol/SKILL.md").is_file()
-    assert (ROOT / "shared/config/mcp.json.template").is_file()
+    mcp = json.loads((ROOT / "shared/config/.mcp.json").read_text())
+    assert mcp == {"mcpServers": {}}
 
 
 def main():

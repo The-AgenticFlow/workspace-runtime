@@ -20,7 +20,7 @@ case "${1:-}" in install | check) action="$1" ;; *) usage ;; esac
 test -f "$src/agent/agents/$role.agent.md"
 test -f "$src/.version"
 test -d "$src/plugin/skills/shared-harness-protocol"
-test -d "$src/plugin/hooks/$role"
+test -f "$src/plugin/mcp/.mcp.json"
 
 if [ "$action" = check ]; then
   printf 'workspace-runtime %s role=%s\n' \
@@ -29,8 +29,10 @@ if [ "$action" = check ]; then
 fi
 
 mkdir -p "$dst/orchestration/agent/agents" "$dst/orchestration/agent/standards" \
-  "$dst/plugin/skills" "$dst/plugin/commands" "$dst/plugin/hooks/$role" \
-  "$dst/plugin/mcp"
+  "$dst/plugin/skills" "$dst/plugin/commands" "$dst/plugin/mcp"
+# Remove files from earlier runtime installs that this release no longer ships.
+rm -rf "$dst/plugin/hooks" "$dst/plugin/skills/shared-claude-api"
+rm -f "$dst/plugin/mcp/mcp.json.template"
 cp "$src/agent/agents/$role.agent.md" "$dst/orchestration/agent/agents/"
 cp "$src/agent/standards/"*.md "$dst/orchestration/agent/standards/"
 if [ -f "$src/agent/registry.json" ]; then
@@ -41,7 +43,6 @@ for skill in "$src/plugin/skills/"*; do
   cp -R "$skill" "$dst/plugin/skills/"
 done
 cp "$src/plugin/commands/"*.md "$dst/plugin/commands/"
-cp -R "$src/plugin/hooks/$role/." "$dst/plugin/hooks/$role/"
-cp "$src/plugin/mcp/mcp.json.template" "$dst/plugin/mcp/"
+cp "$src/plugin/mcp/.mcp.json" "$dst/plugin/mcp/"
 printf 'Installed %s assets from workspace-runtime %s into %s\n' \
   "$role" "$(cat "$src/.version")" "$dst"
