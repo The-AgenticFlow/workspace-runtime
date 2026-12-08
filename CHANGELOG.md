@@ -5,6 +5,18 @@
 - Decouple role images from OpenFlows program releases; declare external program delivery in a schema 3 runtime manifest.
 - Correct skill metadata names for all five roles and shared skills so packaged skills match their installed directories.
 
+## 2.0.0 (2026-12-08)
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Other Changes
+* fix(release): publish compatible runtime manifests by default by @Christiantyemele in https://github.com/The-AgenticFlow/workspace-runtime/pull/48
+* refactor!: align role assets with Coder discovery by @Christiantyemele in https://github.com/The-AgenticFlow/workspace-runtime/pull/50
+
+
+**Full Changelog**: https://github.com/The-AgenticFlow/workspace-runtime/compare/v1.0.0...v2.0.0
+
 ## 1.0.0 (2026-12-07)
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
