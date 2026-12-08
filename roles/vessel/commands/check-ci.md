@@ -1,26 +1,13 @@
 ---
 name: check-ci
-description: Check CI status for a PR
+description: Check current-head CI and mergeability for a pending pull request
 ---
 
-# /check-ci Command
+# /check-ci
 
-Checks CI status for a pull request.
-
-## Steps
-
-1. **Get PR Number**
-   Identify the PR to check.
-
-2. **Query CI Status**
-   Use `check_ci_status` MCP tool with:
-   - pr_number: The PR number
-
-3. **Report Status**
-   - success: All checks passed
-   - failure: One or more checks failed
-   - pending: Checks still running
-
-## Output
-
-Returns CI status for the PR.
+Identify the PR and its current head SHA from `pending_prs`. Query the GitHub
+check runs or status checks for that exact head using the controller's GitHub
+integration. Report failed, pending, and successful required checks separately;
+include missing or timed-out checks as incomplete evidence. Check mergeability
+as well. Follow the PR-state monitor in `AGENTS.md`; only a current-head green
+result can advance a PR toward merge.

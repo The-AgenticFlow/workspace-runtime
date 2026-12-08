@@ -1,28 +1,12 @@
 ---
 name: status-check
-description: Check the current system status
+description: Summarize workers, tickets, pull requests, and pending approvals
 ---
 
-# /status-check Command
+# /status-check
 
-Returns the current system status including workers, tickets, and PRs.
-
-## Output
-
-```json
-{
-  "workers": {
-    "idle": 1,
-    "assigned": 2,
-    "working": 0,
-    "suspended": 0,
-    "done": 0
-  },
-  "tickets": {
-    "pending": 5,
-    "in_progress": 2
-  },
-  "open_prs": 1,
-  "pending_approvals": 0
-}
-```
+Read the current orchestration context (`worker_slots`, `tickets`,
+`pending_prs`, `command_gate`, and `flow_recovery`). Report counts and identify
+any stalled work or pending approval. Do not infer live state from an old
+summary. For the controller's next action, follow the decision priority in
+`AGENTS.md` and return exactly one permitted JSON decision.

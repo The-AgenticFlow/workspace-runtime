@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 import yaml
+from command_skills import command_skills
 
 ROOT = Path(__file__).resolve().parents[1]
 ROLES = {"nexus", "forge", "sentinel", "vessel", "lore"}
@@ -121,6 +122,16 @@ def validate(data, *, released=False):
         assert (role_source / "commands").is_dir()
         assert any((role_source / "commands").glob("*.md"))
         validate_skills(role_source / "skills", f"{role}-")
+        generated = command_skills(ROOT, role)
+        assert generated, f"No command skills for {role}"
+        existing = {
+            path.name
+            for directory in (ROOT / "shared/skills", role_source / "skills")
+            for path in directory.iterdir()
+        }
+        for path, content in generated.items():
+            assert path.parent.name not in existing, f"Command skill collision: {path}"
+            assert len(content) <= 65536, f"Command skill is too large: {path}"
     validate_skills(ROOT / "shared/skills", "shared-")
     for tree in (ROOT / "roles", ROOT / "shared"):
         for skill in tree.rglob("SKILL.md"):

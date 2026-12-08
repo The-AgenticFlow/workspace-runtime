@@ -1,45 +1,13 @@
 ---
 name: assign
-description: Assign a ticket to an available worker
+description: Choose one eligible ticket and idle worker for the next orchestration decision
 ---
 
-# /assign Command
+# /assign
 
-Assigns a ticket to an available FORGE worker.
-
-## When to Use
-
-When you have identified:
-- An idle worker slot
-- A ticket to assign
-
-## Steps
-
-1. **Verify Worker is Idle**
-   Check `KEY_WORKER_SLOTS` for workers with status `Idle`.
-
-2. **Get Ticket Details**
-   - ticket_id: The ticket identifier (e.g., T-42)
-   - issue_url: GitHub issue URL (optional)
-
-3. **Update Worker Status**
-   Set worker status to `Assigned`:
-   ```json
-   {
-     "id": "forge-1",
-     "status": {
-       "Assigned": {
-         "ticket_id": "T-42",
-         "issue_url": "https://github.com/org/repo/issues/42"
-       }
-     }
-   }
-   ```
-
-4. **Emit Event**
-   Log the assignment for observability.
-
-## Output
-
-Worker slot updated with assignment.
-Action: `work_assigned`
+Follow the ticket discovery, recovery priority, and CI readiness rules in
+`AGENTS.md`. Use the supplied `assignable_tickets` and `worker_slots` context.
+Choose one open or retryable ticket and one idle worker. Return the
+`work_assigned` JSON decision with `ticket_id`, `assign_to`, `issue_url`, and
+brief notes. The controller applies the decision; do not edit worker state
+directly.

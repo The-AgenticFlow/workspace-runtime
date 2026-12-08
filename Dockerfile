@@ -4,6 +4,7 @@ COPY .version /tmp/source/.version
 COPY roles /tmp/source/roles
 COPY shared /tmp/source/shared
 COPY scripts/package_role.py /tmp/source/package_role.py
+COPY scripts/command_skills.py /tmp/source/command_skills.py
 RUN python3 /tmp/source/package_role.py --role "$ROLE" --source /tmp/source --output /tmp/role-assets
 
 # Coder runs its agent through the template's init script. OpenFlows releases

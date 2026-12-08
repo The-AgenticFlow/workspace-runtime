@@ -5,6 +5,8 @@ import argparse
 import shutil
 from pathlib import Path
 
+from command_skills import command_skills
+
 
 def copy(source: Path, destination: Path) -> None:
     if not source.exists():
@@ -49,6 +51,12 @@ def package(role: str, source: Path, output: Path) -> None:
     copy_directory(role_source / "skills", output / "plugin/skills")
     copy_directory(source / "shared/commands", output / "plugin/commands")
     copy_directory(role_source / "commands", output / "plugin/commands")
+    for target, content in command_skills(source, role).items():
+        destination = output / target
+        if destination.exists():
+            raise ValueError(f"Duplicate role asset: {destination}")
+        destination.parent.mkdir(parents=True)
+        destination.write_bytes(content)
     copy(
         source / "shared/config/.mcp.json",
         output / "plugin/mcp/.mcp.json",

@@ -1,3 +1,8 @@
+---
+name: plan
+description: Create and submit a grounded implementation plan for the current ticket
+---
+
 # /plan
 
 Read `.agents/skills/forge-planning/SKILL.md` and
