@@ -20,7 +20,9 @@ class CoderMcpTests(unittest.TestCase):
             workspace.mkdir()
             subprocess.run(["git", "init", "-q", str(workspace)], check=True)
             (workspace / "AGENTS.md").write_text("Project instructions\n")
-            subprocess.run(["git", "-C", str(workspace), "add", "AGENTS.md"], check=True)
+            subprocess.run(
+                ["git", "-C", str(workspace), "add", "AGENTS.md"], check=True
+            )
             packaged = root / "packaged"
             package("forge", ROOT, packaged)
             assets = root / "assets"
@@ -30,10 +32,12 @@ class CoderMcpTests(unittest.TestCase):
                 f'source "{ROOT / "runtime/lib/bootstrap.sh"}"\n'
                 'OF_HOME="$1/home" OF_WORKSPACE="$1/workspace" '
                 'ASSETS_DIR="$1/assets"\n'
-                'of_install_role_instructions forge\n'
+                "of_install_role_instructions forge\n"
             )
             subprocess.run(["bash", "-ec", script, "bash", directory], check=True)
-            self.assertEqual((workspace / "AGENTS.md").read_text(), "Project instructions\n")
+            self.assertEqual(
+                (workspace / "AGENTS.md").read_text(), "Project instructions\n"
+            )
             self.assertIn("FORGE", (root / "home/.coder/AGENTS.md").read_text())
             self.assertTrue((workspace / ".agents/.openflows-runtime-assets").exists())
 
