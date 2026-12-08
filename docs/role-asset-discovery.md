@@ -72,9 +72,10 @@ qualified `workspace/<alias>` name, reads the matching
 `.agents/commands/*.md` file, and performs its steps. If a command links to a
 role or shared skill, the agent loads and applies that skill before continuing.
 Controller messages may retain legacy underscore names such as `/ci_fix`; the
-workspace skill alias uses kebab case (`ci-fix`). The role persona and controller
-message name both the alias and the Markdown file, so direct command-file reads
-remain a fallback when `read_skill` is unavailable.
+workspace skill alias uses kebab case (`ci-fix`). The controller sends the
+directive name and its data; the receiving role's persona resolves that name to
+the generated skill and command file. Direct command-file reads remain a
+fallback when `read_skill` is unavailable.
 
 Coder [reads MCP servers from `<coder_agent.dir>/.mcp.json`](https://coder.com/docs/coder-agents/bring-your-own-mcp-servers/).
 Bootstrap preserves a repository's existing config. The bundled default is
