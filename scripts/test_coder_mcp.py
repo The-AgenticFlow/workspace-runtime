@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -12,6 +13,30 @@ from validate import ROOT
 
 
 class CoderMcpTests(unittest.TestCase):
+    def test_role_install_preserves_tracked_project_instructions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            workspace = root / "workspace"
+            workspace.mkdir()
+            subprocess.run(["git", "init", "-q", str(workspace)], check=True)
+            (workspace / "AGENTS.md").write_text("Project instructions\n")
+            subprocess.run(["git", "-C", str(workspace), "add", "AGENTS.md"], check=True)
+            packaged = root / "packaged"
+            package("forge", ROOT, packaged)
+            assets = root / "assets"
+            shutil.copytree(packaged / "agent", assets / "orchestration/agent")
+            shutil.copytree(packaged / "plugin", assets / "plugin")
+            script = (
+                f'source "{ROOT / "runtime/lib/bootstrap.sh"}"\n'
+                'OF_HOME="$1/home" OF_WORKSPACE="$1/workspace" '
+                'ASSETS_DIR="$1/assets"\n'
+                'of_install_role_instructions forge\n'
+            )
+            subprocess.run(["bash", "-ec", script, "bash", directory], check=True)
+            self.assertEqual((workspace / "AGENTS.md").read_text(), "Project instructions\n")
+            self.assertIn("FORGE", (root / "home/.coder/AGENTS.md").read_text())
+            self.assertTrue((workspace / ".agents/.openflows-runtime-assets").exists())
+
     def test_runtime_install_drops_removed_cli_assets(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
