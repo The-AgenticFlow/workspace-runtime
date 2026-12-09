@@ -476,21 +476,17 @@ of_require_repository() {
     [ -d "$OF_WORKSPACE/.git" ] || of_fatal "repository bootstrap did not produce $OF_WORKSPACE/.git"
 }
 
-# of_install_role_instructions ROLE — install ROLE's persona, skills, commands
-# and standards from ASSETS_DIR into the checkout, and exclude them from git
-# locally so they never appear in the role's commits.
+# of_install_role_instructions ROLE — install ROLE's persona in Coder's home
+# scan root, then install skills, commands, and standards into the checkout.
 of_install_role_instructions() {
     local role="$1" root="$ASSETS_DIR/orchestration" persona manifest skill standard exclude pattern
     persona="$root/agent/agents/$role.agent.md"
     manifest="$root/agent/roles/$role.skills"
     [ -f "$persona" ] || of_fatal "hosted instruction bundle is missing $persona"
-    if git -C "$OF_WORKSPACE" ls-files --error-unmatch -- AGENTS.md >/dev/null 2>&1; then
-        mkdir -p "$OF_HOME/.coder"
-        cp "$persona" "$OF_HOME/.coder/AGENTS.md"
-    else
-        cp "$persona" "$OF_WORKSPACE/AGENTS.md"
-    fi
-    cp "$persona" "$OF_WORKSPACE/$role.agent.md"
+    # Keep the runtime persona in Coder's home scan root, outside the checkout.
+    # A project AGENTS.md may also be loaded; the persona defines precedence.
+    mkdir -p "$OF_HOME/.coder"
+    cp "$persona" "$OF_HOME/.coder/AGENTS.md"
     mkdir -p "$OF_WORKSPACE/.agents/skills" "$OF_WORKSPACE/.agents/commands"
     if [ -f "$manifest" ]; then
         while IFS= read -r skill; do
@@ -519,7 +515,7 @@ of_install_role_instructions() {
     exclude=$(git -C "$OF_WORKSPACE" rev-parse --absolute-git-dir)/info/exclude
     mkdir -p "$(dirname "$exclude")"
     touch "$exclude"
-    for pattern in /AGENTS.md "/$role.agent.md" '/.agents/skills/' '/.agents/commands/' '/.agents/.openflows-runtime-assets' /CODING.md /SECURITY.md /REVIEW.md; do
+    for pattern in '/.agents/skills/' '/.agents/commands/' '/.agents/.openflows-runtime-assets' /CODING.md /SECURITY.md /REVIEW.md; do
         grep -qxF -- "$pattern" "$exclude" || printf '\n%s\n' "$pattern" >> "$exclude"
     done
     touch "$OF_WORKSPACE/.agents/.openflows-runtime-assets"

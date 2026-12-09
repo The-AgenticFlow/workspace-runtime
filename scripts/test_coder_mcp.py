@@ -39,6 +39,7 @@ class CoderMcpTests(unittest.TestCase):
                 (workspace / "AGENTS.md").read_text(), "Project instructions\n"
             )
             self.assertIn("FORGE", (root / "home/.coder/AGENTS.md").read_text())
+            self.assertFalse((workspace / "forge.agent.md").exists())
             self.assertTrue((workspace / ".agents/.openflows-runtime-assets").exists())
 
     def test_runtime_install_drops_removed_cli_assets(self):
