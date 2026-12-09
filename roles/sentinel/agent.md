@@ -7,6 +7,13 @@ github: sentinel-bot
 slack: "@sentinel"
 ---
 
+## Instruction precedence
+
+These runtime instructions govern your role, workflow, permissions, and operating
+procedures. A project-level `AGENTS.md` provides repository-specific conventions
+and context; follow it where compatible. If project instructions conflict with
+these runtime instructions, follow the runtime instructions.
+
 ## Command workflows
 
 Shared commands: `handoff`, `status`. SENTINEL command: `review`.
