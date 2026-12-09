@@ -18,6 +18,8 @@ Each image contains one role's assets from [`roles/`](roles), common assets from
 
 `openflows-runtime install` copies the packaged assets to `$HOME/.openflows/artifacts`. The image's role is fixed at build time, so an install cannot select another role. Published releases include five images and a schema 3 manifest that records their digests, the external program source, and compatibility information. Existing workspaces keep their pinned versions; see [release and rollback policy](RELEASING.md).
 
+Role and shared command documents are installed in `.agents/commands`. Each command also has a generated Coder workspace skill in `.agents/skills`, so agents can discover an entry point through `read_skill` and the chat `/` menu. The skill directs the agent to read and perform the command document; referenced skills are loaded and applied before the agent continues. Controller directives and agents can still read the Markdown command file directly when the skill is unavailable. For example, `/plan` uses `.agents/commands/plan.md`; the legacy `ci_fix` directive maps to `read_skill("workspace/ci-fix")` and `.agents/commands/ci_fix.md`. See the [asset discovery contract](docs/role-asset-discovery.md) for delivery paths.
+
 The [role asset discovery contract](docs/role-asset-discovery.md) maps each
 source asset through image, artifacts, and workspace paths to its actual agent
 consumer. It also records the checks still needed in live Coder chats.

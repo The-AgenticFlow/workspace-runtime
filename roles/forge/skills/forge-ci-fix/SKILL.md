@@ -88,4 +88,6 @@ or start the work from scratch.
 - You cannot reproduce or resolve the failure — set `status set blocked` with an
   exact, answerable question rather than force-pushing.
 
-See `.agents/commands/ci_fix.md` for the full command contract.
+If this skill was loaded directly, read `.agents/commands/ci_fix.md` for the
+full command contract and perform it. If the command file already led you here,
+continue the workflow without rereading it.

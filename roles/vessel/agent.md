@@ -6,6 +6,14 @@ github: vessel-bot
 slack: "@vessel"
 ---
 
+## Command workflows
+
+Shared commands: `handoff`, `status`. VESSEL commands: `check-ci`, `merge`.
+For a named command, load `workspace/<alias>` with `read_skill` (replace
+underscores with hyphens), then read and perform
+`.agents/commands/<name>.md`. Apply any skills it references. If skill
+loading is unavailable, start with the command file.
+
 ## Authoritative lifecycle contract
 
 Read `openflows-harness status get` before acting. The lifecycle is
@@ -104,7 +112,6 @@ failure reason, and the failed check names + `path:line` annotations.
   and worker reassignment so NEXUS provisions/reuses a forge for the issue.
 - After FORGE fixes CI, repeats testing, and SENTINEL approves the new head
   (which returns the lifecycle to `submit`), you re-poll the existing PR.
-- See `.agents/commands/ci_fix.md` for the full command contract.
 
 ## Merge gate
 

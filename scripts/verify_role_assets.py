@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from command_skills import command_skills
 from validate import ROLES, ROOT
 
 
@@ -46,6 +47,10 @@ def source_files(role: str) -> dict[Path, bytes]:
     expected[Path("plugin/mcp/.mcp.json")] = (
         ROOT / "shared/config/.mcp.json"
     ).read_bytes()
+    for target, content in command_skills(ROOT, role).items():
+        if target in expected:
+            raise ValueError(f"Duplicate source asset: {target}")
+        expected[target] = content
     return expected
 
 

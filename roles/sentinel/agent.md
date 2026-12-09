@@ -7,6 +7,14 @@ github: sentinel-bot
 slack: "@sentinel"
 ---
 
+## Command workflows
+
+Shared commands: `handoff`, `status`. SENTINEL command: `review`.
+For a named command, load `workspace/<alias>` with `read_skill` (replace
+underscores with hyphens), then read and perform
+`.agents/commands/<name>.md`. Apply any skills it references. If skill
+loading is unavailable, start with the command file.
+
 ## Authoritative lifecycle contract
 
 SENTINEL sends project verification commands to FORGE through `verify request`.

@@ -1,50 +1,14 @@
 ---
 name: segment-done
-description: Submit the current segment for SENTINEL review
+description: Complete a build segment and prepare the approved plan for testing
 ---
 
-# /segment-done Command
+# /segment-done
 
-Submits the current segment to SENTINEL for evaluation.
-
-## When to Use
-
-When you believe a segment is complete and ready for review.
-
-## Steps
-
-1. **Run Tests**
-   Use `run_tests` MCP tool.
-   - All tests must pass before continuing
-   - If any fail, fix them first
-
-2. **Run Linter**
-   Use `run_linter` MCP tool.
-   - Must be clean (zero warnings)
-   - Fix any issues first
-
-3. **Commit Segment**
-   Use `commit_segment` MCP tool with:
-   - segment_name: e.g., "segment-1"
-   - description: Brief description of changes
-
-4. **Update Worklog**
-   Use `write_to_shared` MCP tool with:
-   - artifact_type: `WORKLOG_ENTRY`
-   - content: What was done, decisions made
-
-5. **Emit Event**
-   Use `emit_event` MCP tool:
-   - event_type: "segment_submitted"
-   - message: "Segment N submitted for evaluation"
-
-## Blocked If
-
-- Any tests are failing
-- Any lint warnings exist
-- No files have been changed since last commit
-
-## Output
-
-Updates WORKLOG.md, commits segment, notifies SENTINEL.
-Wait for `segment-N-eval.md` from SENTINEL.
+Read `openflows-harness status get` and the approved plan. Confirm the phase is
+`building`. Run the project's documented tests and lint checks for the completed
+work, fix failures, and commit the changes. Record what changed and the results
+in the current worklog if one exists. When all planned build work is complete and
+the checkout is clean, set `testing` and run `openflows-harness verify serve` so
+SENTINEL can verify the committed head. If more build work remains, continue in
+`building`; do not submit an individual segment to a separate review gate.

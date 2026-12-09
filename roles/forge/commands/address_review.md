@@ -34,6 +34,10 @@ Use `blocked` for an operational failure; recovery returns to planning.
 
 # /address_review Command
 
+Load `workspace/forge-coding` with `read_skill` before acting, or read
+`.agents/skills/forge-coding/SKILL.md` if the tool is unavailable. Apply that
+skill while following this command.
+
 VESSEL dispatches `/address_review` into your **existing chat session** when your PR
 is in a GitHub-native review state that blocks merging: **conflicts**, **changes
 requested**, or **unaddressed review comments**. Address the feedback, push, and

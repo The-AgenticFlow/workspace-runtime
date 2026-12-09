@@ -1,9 +1,7 @@
-# Role asset discovery contract (inventory v2)
+# Role asset discovery contract (inventory v3)
 
-This is the proposed contract in the `codex/issue-33-discovery-contract` runtime
-branch and the paired OpenFlows `codex/remove-cli-assets-coder-mcp` branch, as
-reviewed on 2026-12-07. It is not a published runtime release. A running
-workspace must be identified by its pinned image digest and OpenFlows template
+This inventory reflects the command discovery changes after the issue #33
+contract. A running workspace must be identified by its pinned image digest and OpenFlows template
 revision; the version string alone does not identify the bytes.
 
 **Evidence levels:** *packaged* means bytes are in the role image; *installed*
@@ -27,9 +25,9 @@ as well as the role image's `$ASSETS_DIR/plugin/mcp/.mcp.json`.
 
 | Asset | Source | Image path | Artifact path | Coder workspace path and discovery |
 | --- | --- | --- | --- | --- |
-| Persona | `roles/<role>/agent.md` | `agent/agents/<role>.agent.md` | `orchestration/agent/agents/<role>.agent.md` | Worker bootstrap writes `AGENTS.md` and `<role>.agent.md`. Coder reads `AGENTS.md` at `coder_agent.dir`; the second file is a reference copy. |
-| Skills | `shared/skills/*` and `roles/<role>/skills/*` | `plugin/skills/<name>/` | same relative path | Worker bootstrap writes `.agents/skills/<name>/SKILL.md`, a documented Coder scan location. Front matter and installed directory names are validated by #31/#32. |
-| Commands | `shared/commands/*.md` and `roles/<role>/commands/*.md` | `plugin/commands/*.md` | same relative path | Worker bootstrap writes `.agents/commands/*.md`. These can be read by path; Coder does not document this directory as a native command registry. See #34. |
+| Persona | `roles/<role>/agent.md` | `agent/agents/<role>.agent.md` | `orchestration/agent/agents/<role>.agent.md` | Worker and Nexus controller bootstrap write `AGENTS.md` and `<role>.agent.md` after checkout. Coder reads `AGENTS.md` at `coder_agent.dir`; the second file is a reference copy. |
+| Skills | `shared/skills/*` and `roles/<role>/skills/*` | `plugin/skills/<name>/` | same relative path | Worker and Nexus controller bootstrap write `.agents/skills/<name>/SKILL.md` after checkout, a documented Coder scan location. Front matter and installed directory names are validated by #31/#32. |
+| Commands | `shared/commands/*.md` and `roles/<role>/commands/*.md` | `plugin/commands/*.md` and generated `plugin/skills/<alias>/SKILL.md` | same relative paths | Worker bootstrap and Nexus controller bootstrap after checkout write `.agents/commands/*.md` and `.agents/skills/<alias>/SKILL.md`. Coder discovers the skill in its `/` menu and through `read_skill`; the skill directs the agent to the command document. Underscores in command filenames become hyphens in skill aliases. |
 | MCP | `shared/config/.mcp.json` | `plugin/mcp/.mcp.json` | same relative path | After checkout, bootstrap writes `/home/coder/workspace/.mcp.json` only if absent and excludes that generated file locally from Git. Coder scans this exact root path. The default has `"mcpServers": {}` and offers no tools until servers are configured. |
 | Standards | `shared/standards/*.md` and `roles/<role>/standards/*.md` | `agent/standards/*.md` | `orchestration/agent/standards/*.md` | Worker bootstrap writes `CODING.md`, `SECURITY.md`, and `REVIEW.md` when present. They are readable by path, not automatically loaded instructions. |
 | Coder lifecycle hooks | No role image asset | None | None | Coder dispatches lifecycle events to a deployment webhook. OpenFlows' Nexus hook consumer is configured separately from this asset installer; verify deployment configuration under #35. |
@@ -41,7 +39,8 @@ under `/opt/openflows/orchestration/` and is not copied to artifacts.
 ## Per-role inventory
 
 Each role image contains its own assets plus one shared skill, two shared
-commands, one security standard, and the empty Coder MCP configuration. The
+commands, generated skills for every shared and role command, one security
+standard, and the empty Coder MCP configuration. The
 source counts below exclude those shared assets. No Claude Code hook scripts,
 CLI plugin manifest, or `SPRINTLESS_*` MCP template are packaged.
 
@@ -51,7 +50,7 @@ CLI plugin manifest, or `SPRINTLESS_*` MCP template are packaged.
 | Sentinel | `roles/sentinel/agent.md` | 6 | 1 | Same worker path. |
 | Vessel | `roles/vessel/agent.md` | 6 | 2 | Same worker path. |
 | Lore | `roles/lore/agent.md` | 9 | 2 | Same worker path when Lore is enabled. |
-| Nexus | `roles/nexus/agent.md` | 7 | 3 | Controller bootstrap installs artifacts and the MCP config, but does not install persona, skills, or commands into the Coder working directory. See #49. |
+| Nexus | `roles/nexus/agent.md` | 7 | 3 | Controller bootstrap installs artifacts and, after a successful repository checkout, writes persona, skills, commands, standards, and MCP config to the Coder working directory. A failed checkout leaves command discovery unavailable. |
 
 Nexus also packages `roles/nexus/registry.json` as `agent/registry.json`. This
 is orchestration metadata, not a Coder discovery file. OpenFlows' older
@@ -67,6 +66,17 @@ A worker's `.agents/skills/<name>/SKILL.md` path is therefore correct; the
 artifact `plugin/skills` path alone is not discoverable. A chat pins a context
 snapshot, so refresh context after an asset change before checking that chat.
 
+Generated command skills are entry points, not a native Coder command registry.
+For a command request, the agent loads the generated workspace skill using its
+qualified `workspace/<alias>` name, reads the matching
+`.agents/commands/*.md` file, and performs its steps. If a command links to a
+role or shared skill, the agent loads and applies that skill before continuing.
+Controller messages may retain legacy underscore names such as `/ci_fix`; the
+workspace skill alias uses kebab case (`ci-fix`). The controller sends the
+directive name and its data; the receiving role's persona resolves that name to
+the generated skill and command file. Direct command-file reads remain a
+fallback when `read_skill` is unavailable.
+
 Coder [reads MCP servers from `<coder_agent.dir>/.mcp.json`](https://coder.com/docs/coder-agents/bring-your-own-mcp-servers/).
 Bootstrap preserves a repository's existing config. The bundled default is
 empty because the removed template referenced unavailable `npx` and
@@ -78,13 +88,18 @@ are a deployment webhook, not workspace shell-script discovery.
 For a fresh workspace of each role and backend, record the pinned image digest,
 template revision, Coder Agent version, and runtime `.version`, then:
 
-1. Inspect the artifact and workspace paths above. Record absent Nexus paths
-   as absent. Check that a repository-owned `.mcp.json` was preserved.
+1. Inspect the artifact and workspace paths above. Confirm Nexus completed its
+   checkout before checking its workspace files. Check that a repository-owned
+   `.mcp.json` was preserved.
 2. Attach a new Coder chat after readiness. Check its context inventory for
    `AGENTS.md` and every expected role plus shared skill; call `read_skill` on
    one of each. File presence alone is not a pass.
-3. Read one role and one shared command by path, and check separately whether
-   either appears as a native action.
+3. Check that each role and shared command alias appears as a workspace skill
+   in the Coder `/` menu and can be loaded with `read_skill`. Invoke one of
+   each, then confirm it reads and performs the installed command document and
+   loads any linked skills. Send a legacy controller directive and confirm the
+   agent can follow the Markdown file directly when skill loading is unavailable.
+   Refresh the chat context after installing new assets into an existing chat.
 4. Inspect the Coder tool list. The empty default should contribute no MCP
    tools. For a workspace with configured servers, test one harmless tool call.
 5. Verify Coder's deployment webhook configuration and a harmless lifecycle
@@ -95,7 +110,7 @@ validation record. Never copy token-bearing MCP configuration into the record.
 
 ## Linked gaps
 
-- [#34](https://github.com/The-AgenticFlow/workspace-runtime/issues/34): native command invocation is not established.
+- [#34](https://github.com/The-AgenticFlow/workspace-runtime/issues/34): command aliases are packaged as native Coder skills; live invocation remains to be checked under #49.
 - [#35](https://github.com/The-AgenticFlow/workspace-runtime/issues/35): verify Coder lifecycle webhook and add only MCP servers that can actually start in the workspace.
-- [#49](https://github.com/The-AgenticFlow/workspace-runtime/issues/49): deliver Nexus persona and skills and capture live discovery evidence for all five roles.
+- [#49](https://github.com/The-AgenticFlow/workspace-runtime/issues/49): capture live Coder discovery evidence for all five roles, including Nexus after controller checkout.
 - [#30](https://github.com/The-AgenticFlow/workspace-runtime/issues/30) and [OpenFlows #510](https://github.com/The-AgenticFlow/openflows/issues/510): reconcile active bootstrap and legacy Provisioner writers.

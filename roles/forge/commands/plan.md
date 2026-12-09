@@ -1,7 +1,15 @@
+---
+name: plan
+description: Create and submit a grounded implementation plan for the current ticket
+---
+
 # /plan
 
-Read `.agents/skills/forge-planning/SKILL.md` and
-`.agents/skills/shared-harness-protocol/SKILL.md` before planning. Command
+Load `workspace/forge-planning` and `workspace/shared-harness-protocol` with
+`read_skill` before planning. If that tool is unavailable, read
+`.agents/skills/forge-planning/SKILL.md` and
+`.agents/skills/shared-harness-protocol/SKILL.md` directly. Apply both skills
+while following this command.
 
 Create a grounded implementation plan for the current ticket.
 
