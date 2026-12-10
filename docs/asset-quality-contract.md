@@ -1,7 +1,6 @@
 # Asset authoring contract
 
-This contract implements the authoring baseline in
-[#57](https://github.com/The-AgenticFlow/workspace-runtime/issues/57). Use it with
+This contract defines the quality requirements for agent guidance. Use it with
 the [capability matrix](role-capability-matrix.md) when creating **or revising** a
 role/shared skill, command, standard or supporting reference. It is maintainer
 guidance; it is not packaged into role images and does not change lifecycle,
@@ -54,7 +53,8 @@ copies skill directories recursively, yielding
 Keep details within that owning skill unless multiple roles truly need them.
 Material under `docs/` is maintainer documentation and is not automatically
 available inside an installed role workspace. New shared delivery layouts need
-separate discovery/provisioning review under #30.
+separate discovery/provisioning review against the
+[asset discovery contract](role-asset-discovery.md).
 
 At the consuming step:
 
@@ -68,8 +68,9 @@ At the consuming step:
    documented workspace files directly when that mechanism is unavailable.
    Track already-read documents and avoid command/skill/reference recursion.
 5. A missing reference means the step is unverified. Record the exact path and
-   required action; route delivery defects to #30 and content defects to the
-   owning role/shared issue. Do not silently replace it with a guessed procedure.
+   required action; route delivery defects to provisioning maintainers and content
+   defects to the owning role/shared maintainers. Do not silently replace it with
+   a guessed procedure.
 
 Every version-sensitive reference must state: the upstream source/repository,
 exact release/commit or documentation version, affected operations, tested
@@ -84,9 +85,10 @@ review ownership; an agent persona alone is not a maintenance owner.
 ## Worked example: diagnose a Forge executor setup failure
 
 This is an **illustrative content design**, not a shipped new skill, an executed
-agent evaluation or new harness syntax. It addresses F2/F3 and S2 gaps, with
-implementation assigned to #59/#60 and tool verification to #64. Assume the
-project documents `python3 -m unittest discover -s tests`, requires PyYAML and
+agent evaluation or new harness syntax. Forge owns the setup-repair procedure;
+Sentinel owns independent verification, and tool maintainers verify interfaces.
+Assume the project documents `python3 -m unittest discover -s tests`, requires
+PyYAML and
 already supplies an approved plan and current candidate head. The example does
 not authorize implementation outside the actual workflow's permitted phase.
 
@@ -152,7 +154,8 @@ On rerun, first inspect the current setup and prior repair report. Do not reinst
 unchanged dependencies in a loop, duplicate a PR, or reuse evidence after the head
 changes. This example is complete only when the owning implementation adds the
 caller/reference, validates its paths and runs the success/adverse cases with
-reviewable evidence. #57 supplies the design and makes no such execution claim.
+reviewable evidence. This contract supplies the design and makes no such execution
+claim.
 
 ## Review and evidence checklist
 
@@ -167,13 +170,13 @@ and acceptance check without supplying missing decisions themselves.
   commands, version/head, sanitized results and deviations; mark unexecuted cases.
 - Evaluate selection, decisions, artifact accuracy, verification, recovery and
   handoff, including at least one adverse case. Static validation does not replace
-  consuming-agent task evidence; [#65](https://github.com/The-AgenticFlow/workspace-runtime/issues/65)
-  owns the repeatable evaluation framework and maintenance automation.
+  consuming-agent task evidence. Maintain repeatable task evaluations and focused
+  maintenance checks alongside the assets they validate.
 - Update the matrix coverage only to the level supported by evidence. A new file,
   valid link, installed package, or successful discovery does not resolve the gap.
-- Route lifecycle contradictions to [#17](https://github.com/The-AgenticFlow/workspace-runtime/issues/17)
-  and provisioning/discovery defects to [#30](https://github.com/The-AgenticFlow/workspace-runtime/issues/30).
-  State unresolved dependencies rather than claim a repaired end-to-end workflow.
+- Route lifecycle contradictions to the lifecycle protocol maintainers and
+  provisioning/discovery defects to the runtime delivery maintainers. State
+  unresolved dependencies rather than claim a repaired end-to-end workflow.
 
 No runtime/template migration or compatibility manifest change follows from this
 maintainer documentation alone. Future asset PRs must assess their own impact.
