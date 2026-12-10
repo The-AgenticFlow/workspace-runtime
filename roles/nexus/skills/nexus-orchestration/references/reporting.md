@@ -1,7 +1,7 @@
 # Nexus reports, handoff and specialist outputs
 
 Owner: OpenFlows maintainers (Nexus/runtime). Callers: orchestration, status-check,
-internal-comms and specialist Nexus skills. Source identities and action contract:
+internal-comms and specialist Nexus skills. Controller context and action contract:
 [decision-contract.md](decision-contract.md). Refresh on context, registry, tool or
 delivery changes. This reference gives a common evidence format, not a tool API.
 

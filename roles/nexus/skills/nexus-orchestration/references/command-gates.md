@@ -1,7 +1,7 @@
 # Decide a worker command gate
 
 Owner: OpenFlows maintainers (Nexus/runtime). Callers: orchestration and
-`/gate-approve`. Source/version and known targeting limit:
+`/gate-approve`. Decision fields and known targeting limit:
 [decision-contract.md](decision-contract.md). This gate concerns an exact proposed
 worker command, not Sentinel plan/testing approval or a human PR decision.
 

@@ -1,6 +1,6 @@
 # Choose the next routing action
 
-Owner: OpenFlows maintainers (Nexus/runtime). Source/version and action fields:
+Owner: OpenFlows maintainers (Nexus/runtime). Controller context and action fields:
 [decision-contract.md](decision-contract.md). Callers: orchestration and `/assign`.
 
 ## Preconditions

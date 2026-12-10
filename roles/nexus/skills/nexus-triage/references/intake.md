@@ -1,7 +1,7 @@
 # Intake, dependencies and decomposition
 
 Owner: OpenFlows maintainers (Nexus/runtime). Callers: triage and Nexus planning.
-Controller field/version source:
+Controller field contract:
 [decision-contract.md](../../nexus-orchestration/references/decision-contract.md).
 Recheck when ticket schemas, CI filtering or registry roles change.
 

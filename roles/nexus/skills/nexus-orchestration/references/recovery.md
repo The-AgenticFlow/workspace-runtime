@@ -1,6 +1,6 @@
 # Monitor and recover without inventing state
 
-Owner: OpenFlows maintainers (Nexus/runtime). Source/version and state boundaries:
+Owner: OpenFlows maintainers (Nexus/runtime). Controller context and state boundaries:
 [decision-contract.md](decision-contract.md). Callers: orchestration, status-check
 and resume. Apply [routing.md](routing.md) after classifying the observations.
 

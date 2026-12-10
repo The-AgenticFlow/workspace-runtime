@@ -1,14 +1,10 @@
 # Controller decision contract
 
-Owner: OpenFlows maintainers (Nexus/runtime). Reviewed 2026-12-10.
-Source: OpenFlows `90e601f53e24678a681c5994aa14dba1117c1ae2`:
-[Nexus prep/exec/post and AgentDecision](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/agent-nexus/src/lib.rs),
-[ticket/slot types](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/config/src/state.rs),
-[registry](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/config/src/registry.rs),
-and [pause signal](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/pocketflow-core/src/node.rs).
-Callers: Nexus orchestration, triage and commands. Revalidate on changes to those
-interfaces, deployment context, registry or authorization; do not infer a newer
-consumer contract from runtime asset version alone.
+Use the current supplied controller context and effective registry. This reference
+contains the operational fields, decisions and known targeting limitations needed
+by Nexus orchestration, triage and commands. Confirm the deployed interface when
+context fields or available actions differ; do not infer compatibility from the
+runtime asset version alone.
 
 ## Context to read
 

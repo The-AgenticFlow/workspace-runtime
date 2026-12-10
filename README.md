@@ -30,7 +30,7 @@ This schema 3 contract requires the paired OpenFlows template and Manager integr
 
 | Path | Contents |
 | --- | --- |
-| [`roles/<role>/`](roles) | Agent instructions, skills, commands, and role-specific standards; see the [Nexus orchestration evaluation](docs/nexus-orchestration-evaluation.md). |
+| [`roles/<role>/`](roles) | Agent instructions, skills, commands, and role-specific standards; see the [Nexus interface maintenance notes](docs/nexus-interface-maintenance.md). |
 | [`shared/`](shared) | Skills, commands, security standard, and a Coder MCP configuration included in every image. |
 | [`scripts/`](scripts) | Role packaging, asset installation, and validation. |
 | [`manifests/`](manifests) | Versioned release manifest schema and template. |

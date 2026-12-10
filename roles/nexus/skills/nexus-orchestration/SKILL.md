@@ -33,6 +33,6 @@ confirm its application on refreshed controller context before retrying. If an
 essential input, tool or acknowledgement is missing, preserve the diagnostic and
 precise owner/question. Do not create state, infer success or write the store.
 
-Owner: OpenFlows maintainers (Nexus/runtime). Reference sources are pinned in the
+Owner: OpenFlows maintainers (Nexus/runtime). Operational interfaces are defined in the
 decision contract; refresh them when the controller, registry, permissions or
 harness lifecycle changes. File installation alone is not task evidence.
