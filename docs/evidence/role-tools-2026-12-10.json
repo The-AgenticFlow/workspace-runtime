@@ -1,0 +1,33 @@
+{
+  "harness_sha256": "df64d81c67e212a66250c0b984a4bcaac4ecdc9413e1760f4e62386d7e8b0955",
+  "redis_image": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+  "roles": {
+    "nexus": {
+      "image": "sha256:a2fa6180b5ca54a1f6f06fe36c7f2ced5e17557031f9d77faee66b458a4ffeb1",
+      "result": "passed",
+      "output": "workspace-runtime 2.0.0 role=nexus\nInstalled nexus assets from workspace-runtime 2.0.0 into /home/coder/.openflows/artifacts\n/usr/bin/git\n/usr/bin/python3\n/opt/openflows/programs/openflows-harness\noptional gh: absent; capability gap\noptional node: absent; capability gap\noptional npm: absent; capability gap\noptional pdftoppm: absent; capability gap\noptional libreoffice: absent; capability gap\nPASS nexus: runtime reads and scoped fixture write\n"
+    },
+    "forge": {
+      "image": "sha256:f72486727623193154c146be1a191543650e94f116f6b6af288da57b14e2f970",
+      "result": "passed",
+      "output": "workspace-runtime 2.0.0 role=forge\nInstalled forge assets from workspace-runtime 2.0.0 into /home/coder/.openflows/artifacts\n/usr/bin/git\n/usr/bin/python3\n/opt/openflows/programs/openflows-harness\noptional gh: absent; capability gap\noptional node: absent; capability gap\noptional npm: absent; capability gap\noptional pdftoppm: absent; capability gap\noptional libreoffice: absent; capability gap\nPASS forge: runtime reads and scoped fixture write\n"
+    },
+    "sentinel": {
+      "image": "sha256:5ba9ea1dbeabff871dc6ec9a33aa454a3b99e53a91d4466fab7753b7685f2f9d",
+      "result": "passed",
+      "output": "workspace-runtime 2.0.0 role=sentinel\nInstalled sentinel assets from workspace-runtime 2.0.0 into /home/coder/.openflows/artifacts\n/usr/bin/git\n/usr/bin/python3\n/opt/openflows/programs/openflows-harness\noptional gh: absent; capability gap\noptional node: absent; capability gap\noptional npm: absent; capability gap\noptional pdftoppm: absent; capability gap\noptional libreoffice: absent; capability gap\nPASS sentinel: runtime reads and scoped fixture write\n"
+    },
+    "vessel": {
+      "image": "sha256:715d7214fface0328a426fb1fe22790c1ca99c4707131fc69f4bda35cdb91cf2",
+      "result": "passed",
+      "output": "workspace-runtime 2.0.0 role=vessel\nInstalled vessel assets from workspace-runtime 2.0.0 into /home/coder/.openflows/artifacts\n/usr/bin/git\n/usr/bin/python3\n/opt/openflows/programs/openflows-harness\noptional gh: absent; capability gap\noptional node: absent; capability gap\noptional npm: absent; capability gap\noptional pdftoppm: absent; capability gap\noptional libreoffice: absent; capability gap\nPASS vessel: runtime reads and scoped fixture write\n"
+    },
+    "lore": {
+      "image": "sha256:60bf18c4b54340b48526d3afd0af0f75a4964d608660b02234b3145f348a55fe",
+      "result": "passed",
+      "output": "workspace-runtime 2.0.0 role=lore\nInstalled lore assets from workspace-runtime 2.0.0 into /home/coder/.openflows/artifacts\n/usr/bin/git\n/usr/bin/python3\n/opt/openflows/programs/openflows-harness\noptional gh: absent; capability gap\noptional node: absent; capability gap\noptional npm: absent; capability gap\noptional pdftoppm: absent; capability gap\noptional libreoffice: absent; capability gap\nPASS lore: runtime reads and scoped fixture write\n"
+    }
+  },
+  "missing_program": "Missing mounted harness: explicit capability gap",
+  "limits": "Image fixtures only; no live Coder/controller/MCP/GitHub operation"
+}

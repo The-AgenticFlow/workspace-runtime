@@ -5,7 +5,10 @@ description: Comprehensive guide for developing and extending Model Context Prot
 
 # FORGE MCP Builder Skill
 
-Use this skill when you need to build or extend MCP servers to provide new capabilities to the AgentFlow system.
+Use this skill for an explicitly requested MCP implementation or integration.
+Before choosing tools, load `workspace/shared-tool-capabilities` (or read
+`.agents/skills/shared-tool-capabilities/SKILL.md`) and apply its Forge reference
+and qualification procedure. No server or SDK is installed merely by this skill.
 
 ## High-Level Workflow
 
@@ -23,14 +26,14 @@ Use this skill when you need to build or extend MCP servers to provide new capab
 
 ### Phase 3: Review and Test
 
-- Verify transport layers (Stdio, HTTP/SSE).
+- Verify the transports supported by the project-pinned SDK/protocol and consuming environment; do not infer compatibility from a generic transport name.
 - Test tool execution and resource retrieval.
 - Check for protocol compliance.
 
 ### Phase 4: Integration
 
 - Create evaluations and documentation.
-- Add configured servers to the workspace root `.mcp.json` used by Coder Agents.
+- Configure only the intended consumer after representative scoped read/write and denial checks pass in that environment. Preserve unrelated workspace configuration; never add credentials to `.mcp.json` or assume `npx` is present.
 
 ## Documentation Reference
 
