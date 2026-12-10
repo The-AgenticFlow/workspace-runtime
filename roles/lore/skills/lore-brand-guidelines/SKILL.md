@@ -1,33 +1,17 @@
 ---
 name: lore-brand-guidelines
-description: Maintains project-specific visual and tonal identity for AgentFlow documentation.
+description: Apply actual supplied project brand and tone to a requested Lore document or artifact without inventing official colors, typography or claims.
 ---
 
-# AgentFlow Brand & Style Guidelines
+# Project brand fidelity
 
-Use this skill to ensure all documentation and UI copy adheres to the AgentFlow project identity.
+Read [brand-theme.md](../lore-documentation/references/brand-theme.md) before
+selecting or applying style. Use actual project/template sources and the requested
+format/audience. A style proposal is not an existing official brand; do not impose
+invented AgentFlow colors, fonts, logos or a fixed presentation aspect ratio.
 
-## Visual Identity
-
-### Colors
-
-- **Primary**: Agentic Blue (#0047AB) - Represents focus and intelligence.
-- **Secondary**: Flow Silver (#C0C0C0) - Represents agility and connection.
-- **Accent**: Gravity Dark (#1A1A1A) - Represents stability and core logic.
-
-### Typography
-
-- **Headings**: Use strong, geometric sans-serif fonts (e.g., Montserat, Inter).
-- **Body**: Use clean, highly readable serif or sans-serif fonts (e.g., Lora, Open Sans).
-
-## Tonal Guidelines
-
-- **Professional & Precise**: Avoid jargon where possible, but maintain technical accuracy.
-- **Encouraging & Agentic**: Empower the user to interact with the system.
-- **Concise**: Value the user's time.
-
-## Formatting Standards
-
-- Use GitHub-style alerts (Note, Tip, Important, Warning, Caution) for emphasis.
-- Use consistent header hierarchies.
-- Ensure all code snippets are syntax-highlighted.
+Keep supported facts and required content intact. Apply the common
+[artifact checks](../lore-documentation/references/artifacts.md) when generating
+output, inspecting actual rendered pages/slides/ranges and correcting defects.
+Missing templates, fonts, source facts or renderers need specific limitations and
+owners, not claimed compliance. Preserve existing content and active task scope.

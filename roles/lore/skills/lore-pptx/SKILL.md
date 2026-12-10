@@ -1,23 +1,25 @@
 ---
 name: lore-pptx
-description: Professional presentation design and generation using a theme-first approach.
+description: Create or revise a requested presentation using verified content, the actual template/aspect ratio and inspection of every final slide.
 ---
 
-# LORE Presentation Design Skill
+# Presentation outputs
 
-Use this skill to create high-impact, professional slide decks (.pptx) from project data or documentation.
+Use for the requested format. Read [artifacts.md](../lore-documentation/references/artifacts.md)
+before generation, then apply the Slides section of
+[artifact-formats.md](../lore-documentation/references/artifact-formats.md#slides).
+For source conflicts, use
+[source-reconciliation.md](../lore-documentation/references/source-reconciliation.md).
 
-## Design Workflow
+Confirm actual sources/version, audience, template, output path, available tools
+and required checks. Preserve unrelated content and format/editability requirements.
+Reopen the saved output, check its data/facts, render and inspect the relevant
+pages/slides/ranges, correct observed defects and inspect the changed output again.
+A successful file save is not inspection or recalculation.
 
-1. **Choose a Theme**: Select an established goal (see `lore-theme-factory`) or define a new one.
-2. **Slide Architecture**:
-   - One primary idea per slide.
-   - Use high-quality typography and consistent color palettes.
-   - Maintain a 16:9 aspect ratio.
-3. **Execution**: Use `python-pptx` or equivalent libraries to generate the deck.
-
-## Quality Assurance
-
-- **Visual QA**: Check for text overflows, color contrast, and font consistency.
-- **Content QA**: Ensure the message flows logically across the deck.
-- **Brand Alignment**: Follow the `Brand & Style Guidelines` strictly.
+Keep missing source, renderer or required calculation evidence explicit with its
+next owner; do not invent results or silently substitute formats. Apply actual
+[brand/theme guidance](../lore-documentation/references/brand-theme.md) only where
+relevant. Use the [report/rerun contract](../lore-documentation/references/review-and-rerun.md)
+and separately authorized destination; generating an artifact does not make it
+eligible for managed docs submission or grant publication/messaging permission.

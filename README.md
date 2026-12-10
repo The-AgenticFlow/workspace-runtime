@@ -24,6 +24,9 @@ The [role asset discovery contract](docs/role-asset-discovery.md) maps each
 source asset through image, artifacts, and workspace paths to its actual agent
 consumer. It also records the checks still needed in live Coder chats.
 
+The [Lore interface maintenance notes](docs/lore-interface-maintenance.md) record
+docs submission, source ownership and artifact delivery boundaries.
+
 This schema 3 contract requires the paired OpenFlows template and Manager integration. Existing OpenFlows releases that expect schema 2 and binaries in the runtime image must continue using their pinned runtime releases.
 
 ## Explore the repository

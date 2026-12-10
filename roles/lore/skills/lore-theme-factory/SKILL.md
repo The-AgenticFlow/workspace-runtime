@@ -1,20 +1,17 @@
 ---
 name: lore-theme-factory
-description: Professional visual styling and theming for AgentFlow documentation and reports.
+description: Apply or propose an appropriate theme for a requested Lore artifact using existing templates, accessible styling and rendered inspection.
 ---
 
-# LORE Theme & Styling Skill
+# Consistent readable themes
 
-Use this skill to apply consistent, professional themes to all documentation, changelogs, and generated reports.
+Read [brand-theme.md](../lore-documentation/references/brand-theme.md) before
+selecting or applying style. Use actual project/template sources and the requested
+format/audience. A style proposal is not an existing official brand; do not impose
+invented AgentFlow colors, fonts, logos or a fixed presentation aspect ratio.
 
-## Themes & Atmosphere
-
-- **The "Agentic" Theme**: Blue/Silver/Dark Grey. High-tech, professional.
-- **The "Focus" Theme**: Monochrome/High-Contrast. Minimalist, objective.
-- **The "Warning" Theme**: Amber/Black. Used for critical alerts or post-mortem reports.
-
-## Styling Rules
-
-- Apply font pairings consistently (Display for headers, Serif/Sans for body).
-- Use color accents for data visualization and call-to-action blocks.
-- Ensure all styling enhances readability and doesn't distract from the content.
+Keep supported facts and required content intact. Apply the common
+[artifact checks](../lore-documentation/references/artifacts.md) when generating
+output, inspecting actual rendered pages/slides/ranges and correcting defects.
+Missing templates, fonts, source facts or renderers need specific limitations and
+owners, not claimed compliance. Preserve existing content and active task scope.
