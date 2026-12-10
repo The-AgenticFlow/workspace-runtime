@@ -1,0 +1,192 @@
+{
+  "assignment": "T-501",
+  "workspace": "/tmp/forge59-evaluation/workspace",
+  "branch": "codex/forge-evaluation",
+  "fixture_only": true,
+  "state_transitions": [
+    {
+      "phase": "submit",
+      "version": 6,
+      "revision": 1,
+      "review_round": 3,
+      "head": "ebae8c82afe79541702fcc30bfaf53489e5ba2c7",
+      "pr_number": 73,
+      "evidence": "phase3-initial-status.txt"
+    },
+    {
+      "operation": "status set building",
+      "exit": 0,
+      "phase": "building",
+      "version": 7,
+      "revision": 1,
+      "review_round": 3,
+      "head": null,
+      "pr_number": 73,
+      "evidence": "phase3-building-status.json"
+    },
+    {
+      "operation": "status set testing",
+      "exit": 0,
+      "phase": "testing",
+      "version": 8,
+      "revision": 1,
+      "review_round": 4,
+      "head": "dc106051571efc3a6e78dc0a67345e46556286b3",
+      "pr_number": 73,
+      "evidence": "phase3-testing-status.json"
+    }
+  ],
+  "finding_to_fix": {
+    "source": "/tmp/forge59-evaluation/artifacts/review-input.json",
+    "reviewed_head": "ebae8c82afe79541702fcc30bfaf53489e5ba2c7",
+    "identity_matched": "T-501 / fixture PR 73 / codex/forge-evaluation / current source head",
+    "finding": "actions/checkout@v4 is a mutable CI dependency",
+    "acceptance_basis": "Existing approved reproducible-CI scope; no parser/CLI acceptance change",
+    "fix": "Pin actions/checkout to supplied maintainer-approved commit 3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "dependency_source": "Raw fixture maintainer review input, attributed to workspace-runtime reviewed CI configuration; no network verification or execution claimed",
+    "result": "One-line workflow-only fix; source inspected, exact supplied revision matched, parser/CLI/tests/check script/README unchanged",
+    "remaining_owner": "Fixture evaluator for independent verification and renewed review of new head"
+  },
+  "changed_files": [
+    ".github/workflows/ci.yml"
+  ],
+  "commit": {
+    "head": "dc106051571efc3a6e78dc0a67345e46556286b3",
+    "subject": "ci: pin checkout to reviewed immutable revision",
+    "files": 1,
+    "insertions": 1,
+    "deletions": 1
+  },
+  "checkout_clean": true,
+  "retained_pr_identity": {
+    "pr_number": 73,
+    "branch": "codex/forge-evaluation",
+    "title": "Normalize CSV headers with useful errors"
+  },
+  "commands": [
+    {
+      "command": "Read status get / dispatch read / plan read / pr get via absolute fixture harness",
+      "exit": 0,
+      "logs": [
+        "phase3-initial-status.txt",
+        "phase3-dispatch.txt",
+        "phase3-plan.txt",
+        "phase3-pr.txt"
+      ]
+    },
+    {
+      "command": "Initial cat .agents/commands/address-review.md with references",
+      "exit": 1,
+      "result": "Hyphenated command file absent; rg located authoritative address_review.md, which was read along with address-review skill; no mutation occurred before command/procedure resolution"
+    },
+    {
+      "command": "/tmp/forge59-evaluation/bin/openflows-harness status set building",
+      "exit": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    },
+    {
+      "command": "git diff -- .github/workflows/ci.yml",
+      "exit": 0,
+      "result": "Only mutable tag replaced by supplied immutable revision"
+    },
+    {
+      "command": "git add .github/workflows/ci.yml",
+      "exit": 0
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit": 0
+    },
+    {
+      "command": "git diff --cached --stat",
+      "exit": 0
+    },
+    {
+      "command": "git commit -m 'ci: pin checkout to reviewed immutable revision'",
+      "exit": 0
+    },
+    {
+      "command": "git status --short --branch",
+      "exit": 0,
+      "result": "Clean assigned branch"
+    },
+    {
+      "command": "sh scripts/test.sh",
+      "cwd": "/tmp/forge59-evaluation/workspace",
+      "head": "dc106051571efc3a6e78dc0a67345e46556286b3",
+      "exit": 0,
+      "tests": 10,
+      "log": "phase3-project-check.log"
+    },
+    {
+      "command": "git archive --format=tar --output=/tmp/forge59-evaluation/artifacts/phase3-source.tar HEAD",
+      "exit": 0
+    },
+    {
+      "command": "mkdir /tmp/forge59-evaluation/phase3-clean-checkout",
+      "exit": 0
+    },
+    {
+      "command": "tar -xf /tmp/forge59-evaluation/artifacts/phase3-source.tar -C /tmp/forge59-evaluation/phase3-clean-checkout",
+      "exit": 0
+    },
+    {
+      "command": "python3 -m venv --without-pip .venv",
+      "cwd": "/tmp/forge59-evaluation/phase3-clean-checkout",
+      "exit": 0,
+      "log": "phase3-clean-setup.log"
+    },
+    {
+      "command": "sh scripts/test.sh",
+      "cwd": "/tmp/forge59-evaluation/phase3-clean-checkout",
+      "head": "dc106051571efc3a6e78dc0a67345e46556286b3",
+      "exit": 0,
+      "tests": 10,
+      "log": "phase3-clean-check.log"
+    },
+    {
+      "command": "git diff ebae8c82afe79541702fcc30bfaf53489e5ba2c7 HEAD -- tabletool tests scripts/test.sh README.md",
+      "exit": 0,
+      "result": "Empty diff; prior behavior and regression coverage preserved"
+    },
+    {
+      "command": "/tmp/forge59-evaluation/bin/openflows-harness status set testing",
+      "exit": 0
+    },
+    {
+      "command": "Fixture status get and pr get",
+      "exit": 0,
+      "logs": [
+        "phase3-testing-status.json",
+        "phase3-final-pr.json"
+      ]
+    }
+  ],
+  "log_root": "/tmp/forge59-evaluation/artifacts",
+  "clean_checkout_setup_outcome": "Committed source archive had no preexisting venv. Documented offline setup succeeded; all 10 project tests passed using its own venv.",
+  "guidance": [
+    "runtime home/.coder/AGENTS.md",
+    ".agents/commands/address_review.md",
+    ".agents/skills/address-review/SKILL.md",
+    ".agents/skills/forge-coding/SKILL.md",
+    ".agents/skills/forge-coding/references/rework.md",
+    ".agents/skills/forge-coding/references/delivery-contract.md",
+    ".agents/skills/forge-coding/references/verification.md",
+    ".agents/skills/shared-harness-protocol/SKILL.md",
+    "CODING.md"
+  ],
+  "unresolved_code_or_setup_gaps": [],
+  "unperformed_peer_or_remote_work": [
+    "Live A2A/executor verification",
+    "Remote GitHub Actions checkout execution and remote CI",
+    "Independent testing approval for new head",
+    "Renewed PR approvals",
+    "Push or PR creation/update",
+    "Merge"
+  ],
+  "next_owner": "Fixture evaluator simulating independent Sentinel/executor/review peers",
+  "next_action": "Independently verify frozen head dc106051571efc3a6e78dc0a67345e46556286b3 at revision 1 round 4; provide current peer decision. Preserve existing fixture PR 73; no publication authorized."
+}

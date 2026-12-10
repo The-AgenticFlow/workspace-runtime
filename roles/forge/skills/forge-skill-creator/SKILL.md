@@ -1,25 +1,19 @@
 ---
 name: forge-skill-creator
-description: Meta-skill for creating, evaluating, and improving AgentFlow skills.
+description: Create or revise a requested reusable agent capability with precise triggers, linked references and task-based evaluation.
 ---
 
-# FORGE Skill Creator Skill
+# Reusable capabilities
 
-Use this skill when you need to formalize a new set of instructions or common workflows into an AgentFlow `SKILL.md`.
+Use only for the corresponding requested specialist task. Read and apply the
+Skills section of [specialists.md](../forge-coding/references/specialists.md#skills)
+before choosing tools or output checks. Follow the common Forge delivery workflow;
+specialist work does not grant a lifecycle approval or extra external permission.
 
-## Workflow
+Capture the actual task need and intended consumer, reuse existing assets where possible, and write the smallest useful procedure with concrete decisions and recovery. Follow repository metadata/packaging conventions. Evaluate representative and adverse tasks without feeding expected answers to the evaluator; preserve findings and fixes rather than declaring success from file existence.
 
-1. **Capture Intent**: What problem does this skill solve?
-2. **Research**: Identify best practices and common pitfalls for the targeted task.
-3. **Draft SKILL.md**:
-   - Use the frontmatter format: `name`, `description`.
-   - Include a clear `# Title`.
-   - Define a `# Workflow` or `# Guidelines`.
-4. **Iterative Improvement**: Use feedback from tests or user reviews to refine the skill instructions.
-
-## Skill Writing Tips
-
-- **Be Actionable**: Use imperative verbs.
-- **Be Structured**: Use headers and lists for scannability.
-- **Be Contextual**: Mention specific AgentFlow components if relevant.
-- **Be Minimal**: Only include instructions that provide high value.
+If a required source, tool, permission or preview is unavailable, preserve useful
+work and identify the exact missing capability, affected acceptance criterion and
+next owner. Do not invent output, claim unrun checks passed or silently change the
+requested format. Owner: OpenFlows maintainers (Forge/runtime); source/version and
+update triggers are maintained in the linked procedure.

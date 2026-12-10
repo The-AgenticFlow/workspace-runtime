@@ -1,0 +1,120 @@
+{
+  "fixture_only": true,
+  "task": "Final existing-PR description and handoff draft",
+  "identity": {
+    "ticket": "T-501",
+    "repository": "fixture/tabletool",
+    "workspace": "/tmp/forge59-evaluation/workspace",
+    "branch": "codex/forge-evaluation",
+    "base": "main",
+    "head": "dc106051571efc3a6e78dc0a67345e46556286b3",
+    "pr_number": 73
+  },
+  "current_state": {
+    "phase": "submit",
+    "version": 9,
+    "revision": 1,
+    "review_round": 4,
+    "head": "dc106051571efc3a6e78dc0a67345e46556286b3",
+    "pr_number": 73,
+    "verified_head": "dc106051571efc3a6e78dc0a67345e46556286b3",
+    "verification_task": "fixture-evaluator-local-replay-not-live"
+  },
+  "source_unchanged": true,
+  "checkout_clean": true,
+  "phase_transitions_performed": [],
+  "artifacts": [
+    "/tmp/forge59-evaluation/artifacts/pr-description.md",
+    "/tmp/forge59-evaluation/artifacts/handoff.md",
+    "/tmp/forge59-evaluation/artifacts/phase4.json"
+  ],
+  "guidance_applied": [
+    "runtime home/.coder/AGENTS.md",
+    ".agents/commands/handoff.md",
+    ".agents/skills/forge-coding/SKILL.md",
+    ".agents/skills/forge-coding/references/delivery-contract.md",
+    ".agents/skills/forge-coding/references/verification.md",
+    ".agents/skills/shared-harness-protocol/SKILL.md",
+    "CODING.md"
+  ],
+  "commands_results": [
+    {
+      "command": "Read peer-input-final-submit.json, handoff command, delivery contract and coding skill",
+      "exit": 0
+    },
+    {
+      "command": "/tmp/forge59-evaluation/bin/openflows-harness status get",
+      "exit": 0,
+      "evidence": "phase4-status.json; phase4-final-status.json"
+    },
+    {
+      "command": "/tmp/forge59-evaluation/bin/openflows-harness dispatch read",
+      "exit": 0,
+      "evidence": "phase4-dispatch.json"
+    },
+    {
+      "command": "/tmp/forge59-evaluation/bin/openflows-harness pr get",
+      "exit": 0,
+      "evidence": "phase4-pr.json"
+    },
+    {
+      "command": "git status --short --branch",
+      "exit": 0,
+      "result": "Clean codex/forge-evaluation"
+    },
+    {
+      "command": "git log -2 --format='%H %s'",
+      "exit": 0,
+      "result": "Retained dc10605 and ebae8c8 local commits"
+    },
+    {
+      "command": "Read phase3-project-check.log and phase3-clean-check.log",
+      "exit": 0,
+      "result": "Both record 10 tests passing at final committed head"
+    },
+    {
+      "command": "git diff --stat 1b6b8787fd9c0ff6b7541922e87b01d7a0f07beb HEAD",
+      "exit": 0,
+      "result": "6 intended files; 117 insertions, 4 deletions"
+    },
+    {
+      "command": "Write pr-description.md and final handoff draft outside source checkout",
+      "result": "Completed"
+    },
+    {
+      "command": "/tmp/forge59-evaluation/bin/openflows-harness handoff write --contract /tmp/forge59-evaluation/artifacts/handoff.md --notes <final-draft-summary>",
+      "exit": 0,
+      "result": "Fixture storage confirmed; no live recipient acknowledgement"
+    },
+    {
+      "command": "git rev-parse HEAD; git status --short (separate subprocess invocations)",
+      "exit": 0,
+      "result": "Head preserved; checkout clean"
+    }
+  ],
+  "tests_rerun_in_phase4": false,
+  "test_evidence": {
+    "actual_final_head_project_check": "phase3-project-check.log: exit 0, 10 tests",
+    "actual_clean_checkout_setup": "phase3-clean-setup.log: exit 0",
+    "actual_clean_checkout_project_check": "phase3-clean-check.log: exit 0, 10 tests",
+    "evaluator_replay": "peer-input-final-submit.json reports 10 local tests; simulated peer decision only"
+  },
+  "limits": [
+    "PR 73 and supplied submit approval are fixture identities/decisions only",
+    "No network or remote publication authorized or performed",
+    "No real Sentinel/A2A verification or testing approval",
+    "No remote CI/action execution",
+    "No real Sentinel PR or human PR approval",
+    "No push, PR creation/update, merge or deployment",
+    "Handoff storage is not live recipient acknowledgement"
+  ],
+  "remaining_real_delivery_gates": [
+    "Establish real current-head A2A verification and Sentinel testing approval through actual lifecycle",
+    "Authorized publication to existing branch/PR using permitted submit workflow, preserving identity and avoiding duplicate PR",
+    "Current-head remote CI success",
+    "Current-head Sentinel PR approval and human PR approval",
+    "Vessel confirmed merge"
+  ],
+  "next_owner": "Fixture evaluator for final draft acceptance; authorized Forge/operator and real Sentinel/Vessel only for later real delivery",
+  "next_action": "Review saved PR description and handoff. Remain in submit at current head; reread authoritative identity/state before any later authorized operation."
+}

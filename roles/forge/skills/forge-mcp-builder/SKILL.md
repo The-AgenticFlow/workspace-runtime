@@ -1,37 +1,19 @@
 ---
 name: forge-mcp-builder
-description: Comprehensive guide for developing and extending Model Context Protocol (MCP) servers.
+description: Implement or extend a requested MCP capability using project-pinned interfaces, scoped permissions and consuming-environment verification.
 ---
 
-# FORGE MCP Builder Skill
+# MCP implementation
 
-Use this skill when you need to build or extend MCP servers to provide new capabilities to the AgentFlow system.
+Use only for the corresponding requested specialist task. Read and apply the
+MCP section of [specialists.md](../forge-coding/references/specialists.md#mcp)
+before choosing tools or output checks. Follow the common Forge delivery workflow;
+specialist work does not grant a lifecycle approval or extra external permission.
 
-## High-Level Workflow
+Inspect the actual consumer need, existing tool paths and selected SDK/protocol documentation. Keep operations and auth scoped, define error/transport behavior and qualify the consumer before configuration. Implementation or an editor-only test does not establish live role availability. Do not assume a server, SDK, npx or legacy transport is installed.
 
-### Phase 1: Research and Planning
-
-- Understand the external system or data source you are integrating.
-- Define the necessary tools and resources.
-- Choose the appropriate language/SDK (Rust, Python, Node.js).
-
-### Phase 2: Implementation
-
-- Implement the core protocol (Tools, Resources, Prompts).
-- Follow the official [MCP Specification](https://modelcontextprotocol.io/).
-- Ensure robust error handling and type safety.
-
-### Phase 3: Review and Test
-
-- Verify transport layers (Stdio, HTTP/SSE).
-- Test tool execution and resource retrieval.
-- Check for protocol compliance.
-
-### Phase 4: Integration
-
-- Create evaluations and documentation.
-- Add configured servers to the workspace root `.mcp.json` used by Coder Agents.
-
-## Documentation Reference
-
-Consult the official SDK documentation for the language you choose. Prioritize security and minimal permission sets when exposing system capabilities via tools.
+If a required source, tool, permission or preview is unavailable, preserve useful
+work and identify the exact missing capability, affected acceptance criterion and
+next owner. Do not invent output, claim unrun checks passed or silently change the
+requested format. Owner: OpenFlows maintainers (Forge/runtime); source/version and
+update triggers are maintained in the linked procedure.

@@ -1,57 +1,26 @@
 ---
 name: plan
-description: Create and submit a grounded implementation plan for the current ticket
+description: Investigate the assigned source and submit a bounded acceptance-mapped plan for independent review.
 ---
 
 # /plan
 
-Load `workspace/forge-planning` and `workspace/shared-harness-protocol` with
-`read_skill` before planning. If that tool is unavailable, read
+Load `workspace/forge-planning` and `workspace/shared-harness-protocol`, or read
 `.agents/skills/forge-planning/SKILL.md` and
-`.agents/skills/shared-harness-protocol/SKILL.md` directly. Apply both skills
-while following this command.
+`.agents/skills/shared-harness-protocol/SKILL.md` when skill loading is unavailable.
+Apply the planning procedure and its linked delivery contract.
 
-Create a grounded implementation plan for the current ticket.
+Inputs: current dispatch/status, actual branch/workspace, supplied chat plan path,
+source/tests/setup/CI findings and current feedback when revising. Read-only source
+inspection is allowed before approval; source edits/setup/builds are not.
 
-## Gather evidence first
+Map requirements to concrete changes, files, checks and segment exit conditions.
+For missing essential scope/target/access, preserve findings and one precise
+question/owner. Never guess infrastructure, a chat ID, branch or test command.
 
-1. Read `openflows-harness status get` and `openflows-harness dispatch read`.
-   Read `openflows-harness plan read` when revising an existing plan.
-2. Inspect relevant source files, tests, repository structure, and architecture
-   guidance read-only before writing the plan. This inspection is allowed before
-   approval; source changes remain gated.
-3. Check the actual checkout and branch. For deployment tasks, inspect existing
-   deployment configuration and runtime capabilities without starting containers,
-   provisioning resources, or exposing secrets. Identify the service, target,
-   and public exposure mechanism. Report precise missing prerequisites.
-
-## Plan structure
-
-- **Understanding:** requested outcome and acceptance criteria.
-- **Repository findings:** observed behavior and relevant file paths.
-- **Approach:** concrete changes using existing patterns.
-- **Segments:** deliverable, files, verification, and measurable exit condition.
-- **Risks and prerequisites:** evidence, assumptions, and focused questions.
-- **Out of scope:** unrelated changes excluded from the implementation.
-
-Write the plan at the exact chat-specific path supplied by Coder or the startup hook,
-`$HOME/.coder/plans/PLAN-<chat-id>.md`. Do not use `$HOME/PLAN.md`.
-Replace `<absolute-plan-path>` below with that exact path. Size segments for independent verification;
-there is no separate segment-review waiting protocol.
-
-## Submit
-
-```bash
-openflows-harness plan write --file <absolute-plan-path>
-openflows-harness status set plan_ready
-```
-
-The harness stores the plan for SENTINEL to review by revision and round. Do not
-stage unrelated changes or commit to a protected base branch to submit a plan.
-Halt and wait for the review notification without polling in a loop.
-
-SENTINEL approval atomically transitions shared state to `building`. Read
-`openflows-harness status get` on notification and start implementation only if
-the current phase is still `building`; no separate FORGE transition is needed.
-For rejection, read harness feedback, return to planning, revise, and resubmit.
-Follow `forge-planning` and `shared-harness-protocol` for the full lifecycle.
+Write only the allowed plan/coordination artifacts, upload the actual supplied plan
+path and set plan_ready through the documented interface. Preserve stored revision
+and round, then wait for the notification without polling loops. On resume read
+current state; an older approval cannot override a newer block or rework state.
+For rejection, revise the stored target through planning and resubmit. Do not
+create a PR, stage unrelated source or implement from a draft plan.

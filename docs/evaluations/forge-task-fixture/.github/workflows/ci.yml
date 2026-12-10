@@ -1,0 +1,8 @@
+name: Fixture checks
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Project checks
+        run: sh scripts/test.sh

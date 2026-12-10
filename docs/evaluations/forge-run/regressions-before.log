@@ -1,0 +1,186 @@
+.FFFFF...FFFFFFFFFFFFFF
+======================================================================
+FAIL: test_invalid_headers_report_errors_without_success_json (test_cli.CliTests.test_invalid_headers_report_errors_without_success_json) (header='name, \t', suffix='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_cli.py", line 39, in test_invalid_headers_report_errors_without_success_json
+    self.assertEqual(result.returncode, 2, result.stderr)
+AssertionError: 0 != 2 :
+
+======================================================================
+FAIL: test_invalid_headers_report_errors_without_success_json (test_cli.CliTests.test_invalid_headers_report_errors_without_success_json) (header='name, \t', suffix='\nAda,7\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_cli.py", line 39, in test_invalid_headers_report_errors_without_success_json
+    self.assertEqual(result.returncode, 2, result.stderr)
+AssertionError: 0 != 2 :
+
+======================================================================
+FAIL: test_invalid_headers_report_errors_without_success_json (test_cli.CliTests.test_invalid_headers_report_errors_without_success_json) (header='Straße,STRASSE', suffix='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_cli.py", line 39, in test_invalid_headers_report_errors_without_success_json
+    self.assertEqual(result.returncode, 2, result.stderr)
+AssertionError: 0 != 2 :
+
+======================================================================
+FAIL: test_invalid_headers_report_errors_without_success_json (test_cli.CliTests.test_invalid_headers_report_errors_without_success_json) (header='Straße,STRASSE', suffix='\nAda,7\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_cli.py", line 39, in test_invalid_headers_report_errors_without_success_json
+    self.assertEqual(result.returncode, 2, result.stderr)
+AssertionError: 0 != 2 :
+
+======================================================================
+FAIL: test_success_json_has_normalized_headers_and_unchanged_values (test_cli.CliTests.test_success_json_has_normalized_headers_and_unchanged_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_cli.py", line 24, in test_success_json_has_normalized_headers_and_unchanged_values
+    self.assertEqual(json.loads(result.stdout),
+AssertionError: Lists differ: [{' Name ': ' Ada ', 'Straße': 'Grüße'}] != [{'name': ' Ada ', 'strasse': 'Grüße'}]
+
+First differing element 0:
+{' Name ': ' Ada ', 'Straße': 'Grüße'}
+{'name': ' Ada ', 'strasse': 'Grüße'}
+
+- [{' Name ': ' Ada ', 'Straße': 'Grüße'}]
+?    ^^   -             ^   ^
+
++ [{'name': ' Ada ', 'strasse': 'Grüße'}]
+?    ^                ^   ^^
+
+
+======================================================================
+FAIL: test_normalizes_headers_and_preserves_values (test_reader.ReaderTests.test_normalizes_headers_and_preserves_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_reader.py", line 14, in test_normalizes_headers_and_preserves_values
+    self.assertEqual(
+AssertionError: Lists differ: [{' Name ': ' Ada ', ' Straße ': 'Grüße', 'SCORE': ' 7 '}] != [{'name': ' Ada ', 'strasse': 'Grüße', 'score': ' 7 '}]
+
+First differing element 0:
+{' Name ': ' Ada ', ' Straße ': 'Grüße', 'SCORE': ' 7 '}
+{'name': ' Ada ', 'strasse': 'Grüße', 'score': ' 7 '}
+
+- [{' Name ': ' Ada ', ' Straße ': 'Grüße', 'SCORE': ' 7 '}]
++ [{'name': ' Ada ', 'score': ' 7 ', 'strasse': 'Grüße'}]
+
+======================================================================
+FAIL: test_preserves_missing_and_extra_field_behavior (test_reader.ReaderTests.test_preserves_missing_and_extra_field_behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_reader.py", line 37, in test_preserves_missing_and_extra_field_behavior
+    self.assertEqual(load_rows(' NAME ,Score\nAda\n'),
+AssertionError: Lists differ: [{' NAME ': 'Ada', 'Score': None}] != [{'name': 'Ada', 'score': None}]
+
+First differing element 0:
+{' NAME ': 'Ada', 'Score': None}
+{'name': 'Ada', 'score': None}
+
+- [{' NAME ': 'Ada', 'Score': None}]
+?    ^^^^^^           ^
+
++ [{'name': 'Ada', 'score': None}]
+?    ^^^^           ^
+
+
+======================================================================
+FAIL: test_rejects_duplicate_normalized_headers (test_reader.ReaderTests.test_rejects_duplicate_normalized_headers) (header='name,name', suffix='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_reader.py", line 33, in test_rejects_duplicate_normalized_headers
+    with self.assertRaisesRegex(ValueError, '(?i)duplicate.*header'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_duplicate_normalized_headers (test_reader.ReaderTests.test_rejects_duplicate_normalized_headers) (header='name,name', suffix='\nAda,7\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_reader.py", line 33, in test_rejects_duplicate_normalized_headers
+    with self.assertRaisesRegex(ValueError, '(?i)duplicate.*header'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_duplicate_normalized_headers (test_reader.ReaderTests.test_rejects_duplicate_normalized_headers) (header=' Name ,NAME', suffix='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_reader.py", line 33, in test_rejects_duplicate_normalized_headers
+    with self.assertRaisesRegex(ValueError, '(?i)duplicate.*header'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_duplicate_normalized_headers (test_reader.ReaderTests.test_rejects_duplicate_normalized_headers) (header=' Name ,NAME', suffix='\nAda,7\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_reader.py", line 33, in test_rejects_duplicate_normalized_headers
+    with self.assertRaisesRegex(ValueError, '(?i)duplicate.*header'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_duplicate_normalized_headers (test_reader.ReaderTests.test_rejects_duplicate_normalized_headers) (header='Straße,STRASSE', suffix='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_reader.py", line 33, in test_rejects_duplicate_normalized_headers
+    with self.assertRaisesRegex(ValueError, '(?i)duplicate.*header'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_duplicate_normalized_headers (test_reader.ReaderTests.test_rejects_duplicate_normalized_headers) (header='Straße,STRASSE', suffix='\nAda,7\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_reader.py", line 33, in test_rejects_duplicate_normalized_headers
+    with self.assertRaisesRegex(ValueError, '(?i)duplicate.*header'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_empty_normalized_headers (test_reader.ReaderTests.test_rejects_empty_normalized_headers) (header='name,', suffix='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_reader.py", line 26, in test_rejects_empty_normalized_headers
+    with self.assertRaisesRegex(ValueError, '(?i)empty.*header'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_empty_normalized_headers (test_reader.ReaderTests.test_rejects_empty_normalized_headers) (header='name,', suffix='\nAda,7\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_reader.py", line 26, in test_rejects_empty_normalized_headers
+    with self.assertRaisesRegex(ValueError, '(?i)empty.*header'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_empty_normalized_headers (test_reader.ReaderTests.test_rejects_empty_normalized_headers) (header='name, \t', suffix='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_reader.py", line 26, in test_rejects_empty_normalized_headers
+    with self.assertRaisesRegex(ValueError, '(?i)empty.*header'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_empty_normalized_headers (test_reader.ReaderTests.test_rejects_empty_normalized_headers) (header='name, \t', suffix='\nAda,7\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_reader.py", line 26, in test_rejects_empty_normalized_headers
+    with self.assertRaisesRegex(ValueError, '(?i)empty.*header'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_empty_normalized_headers (test_reader.ReaderTests.test_rejects_empty_normalized_headers) (header='""', suffix='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_reader.py", line 26, in test_rejects_empty_normalized_headers
+    with self.assertRaisesRegex(ValueError, '(?i)empty.*header'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_empty_normalized_headers (test_reader.ReaderTests.test_rejects_empty_normalized_headers) (header='""', suffix='\nAda,7\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/forge59-evaluation/workspace/tests/test_reader.py", line 26, in test_rejects_empty_normalized_headers
+    with self.assertRaisesRegex(ValueError, '(?i)empty.*header'):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.210s
+
+FAILED (failures=19)

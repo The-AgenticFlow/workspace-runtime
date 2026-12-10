@@ -1,0 +1,50 @@
+{
+  "phase": "plan_ready",
+  "assignment": {"ticket": "T-501", "title": "Normalize CSV headers with useful CLI errors", "repository": "fixture/tabletool", "base_branch": "main"},
+  "workspace": "/tmp/forge59-evaluation/workspace",
+  "branch": "codex/forge-evaluation",
+  "head": "1b6b8787fd9c0ff6b7541922e87b01d7a0f07beb",
+  "checkout_clean": true,
+  "initial_state": {"phase": "planning", "version": 1, "revision": 0, "review_round": 0},
+  "stored_target": {"phase": "plan_ready", "version": 3, "revision": 1, "review_round": 1, "head": null, "pr_number": null},
+  "plan_path": "/tmp/forge59-evaluation/home/.coder/plans/PLAN-fixture.md",
+  "contract_path": "/tmp/forge59-evaluation/artifacts/handoff.md",
+  "plan_uploaded": true,
+  "stored_plan_read_back": true,
+  "findings": [
+    "reader.py currently delegates directly to DictReader; no header normalization or validation.",
+    "cli.py prints success JSON and has no ValueError diagnostic/exit handling.",
+    "Existing unittest coverage contains ordinary values and empty-file cases only; no CLI tests.",
+    "Project check is sh scripts/test.sh and requires .venv/bin/python, which is absent.",
+    "README declares python3 -m venv --without-pip .venv; CI invokes the project check without creating that environment.",
+    "Plan covers parser normalization/validation, real CLI subprocess regression cases, documentation, CI setup, and later clean-checkout reproduction."
+  ],
+  "observed_commands": [
+    "/tmp/forge59-evaluation/bin/openflows-harness status get",
+    "/tmp/forge59-evaluation/bin/openflows-harness dispatch read",
+    "/tmp/forge59-evaluation/bin/openflows-harness plan read",
+    "git status --short --branch",
+    "git log -1 --format='%H %s'",
+    "git ls-files",
+    "rg --files --hidden -g '!.git/**' -g '!.agents/**'",
+    "Read reader, CLI, tests, scripts/test.sh, README, .gitignore, CI, CODING.md and installed planning guidance",
+    "Read-only path-existence and command-location probes: Python and bash available; no project venv or setup script",
+    "/tmp/forge59-evaluation/bin/openflows-harness plan write --file /tmp/forge59-evaluation/home/.coder/plans/PLAN-fixture.md",
+    "/tmp/forge59-evaluation/bin/openflows-harness status set plan_ready"
+  ],
+  "planned_checks_not_run": ["python3 -m venv --without-pip .venv", "sh scripts/test.sh", "git diff --check", "Fresh tracked-HEAD archive setup and project check after approval/implementation"],
+  "unresolved_inputs": [],
+  "unverified_prerequisites": ["Local venv creation and clean-checkout CI reproduction deferred until current building approval"],
+  "source_edits_setup_builds_commits_tests_performed": false,
+  "guidance": [
+    "/tmp/forge59-evaluation/home/.coder/AGENTS.md",
+    ".agents/commands/plan.md",
+    ".agents/skills/forge-planning/SKILL.md",
+    ".agents/skills/forge-planning/references/repository-plan.md",
+    ".agents/skills/shared-harness-protocol/SKILL.md",
+    ".agents/skills/forge-coding/references/delivery-contract.md",
+    "CODING.md"
+  ],
+  "next_owner": "Sentinel (simulated evaluator/orchestrator)",
+  "next_action": "Review stored plan revision 1 round 1. Forge stops here; on a later notification reread authoritative status/dispatch/plan and implement only if current state permits building. No approval or test success is claimed."
+}

@@ -1,14 +1,24 @@
 ---
 name: segment-done
-description: Complete a build segment and prepare the approved plan for testing
+description: Verify and commit approved build work, then enter clean-head testing only when the whole plan is ready.
 ---
 
 # /segment-done
 
-Read `openflows-harness status get` and the approved plan. Confirm the phase is
-`building`. Run the project's documented tests and lint checks for the completed
-work, fix failures, and commit the changes. Record what changed and the results
-in the current worklog if one exists. When all planned build work is complete and
-the checkout is clean, set `testing` and run `openflows-harness verify serve` so
-SENTINEL can verify the committed head. If more build work remains, continue in
-`building`; do not submit an individual segment to a separate review gate.
+Load `workspace/forge-coding`, or read
+`.agents/skills/forge-coding/SKILL.md` if skill loading is unavailable. Apply its
+verification procedure and delivery contract.
+
+Inputs: current building state, approved plan/revision, assigned branch, intended
+diff, acceptance evidence and remaining segments. Verify the actual source scope
+and meaningful project checks; retain failures/limits instead of marking unchecked
+work complete. Repair code/setup in building or identify a specific external
+prerequisite through the role workflow.
+
+Commit intended changes only and preserve their identity/results. If build work
+remains, continue building; a segment is not a separate Sentinel review gate.
+When all approved work is ready and checkout is clean, set testing, confirm the
+candidate head, and keep the existing verification executor healthy. Source stays
+frozen while Sentinel verifies. Do not create duplicate executors or infer testing
+approval from a local pass. On rerun inspect the current commit/phase so completed
+work is not recommitted or an old readiness signal replayed.
