@@ -1,13 +1,9 @@
 # Forge state, verification and PR delivery
 
-Owner: OpenFlows maintainers (Forge/runtime). Reviewed 2026-12-10.
-Sources: OpenFlows `90e601f53e24678a681c5994aa14dba1117c1ae2`, harness crate 1.2.1:
-[CLI](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/openflows-harness/src/main.rs),
-[store operations](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/openflows-harness/src/store.rs),
-[lifecycle](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/config/src/lifecycle.rs),
-[PR lookup/create](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/openflows-harness/src/github_pr.rs).
-Callers: planning, coding, CI-rework and Forge commands. Recheck on mounted program,
-template, branch/credential, executor or lifecycle changes. The common
+Use the actual supplied role, branch, lifecycle state and mounted program interface.
+This reference contains the operational rules for planning, implementation, CI
+rework and PR delivery. Confirm available CLI help when operations differ; do not
+infer compatibility from the runtime asset version alone. The common
 `shared-harness-protocol` remains the shared gate source; this reference binds
 Forge's operations without defining another lifecycle.
 

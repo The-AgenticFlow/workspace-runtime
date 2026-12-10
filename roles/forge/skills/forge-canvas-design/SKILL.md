@@ -15,5 +15,5 @@ Establish audience, hierarchy, contrast, spacing, dimensions and requested outpu
 If a required source, tool, permission or preview is unavailable, preserve useful
 work and identify the exact missing capability, affected acceptance criterion and
 next owner. Do not invent output, claim unrun checks passed or silently change the
-requested format. Owner: OpenFlows maintainers (Forge/runtime); source/version and
-update triggers are maintained in the linked procedure.
+requested format. Owner: OpenFlows maintainers (Forge/runtime); operational checks and
+recovery steps are defined in the linked procedure.

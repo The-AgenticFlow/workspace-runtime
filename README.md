@@ -24,9 +24,8 @@ The [role asset discovery contract](docs/role-asset-discovery.md) maps each
 source asset through image, artifacts, and workspace paths to its actual agent
 consumer. It also records the checks still needed in live Coder chats.
 
-The [Forge delivery evaluation](docs/forge-delivery-evaluation.md) records a real
-local implementation, review rework, adverse scenarios and the limits of simulated
-coordination.
+The [Forge interface maintenance notes](docs/forge-interface-maintenance.md) record
+source provenance and compatibility checks for maintainers.
 
 This schema 3 contract requires the paired OpenFlows template and Manager integration. Existing OpenFlows releases that expect schema 2 and binaries in the runtime image must continue using their pinned runtime releases.
 

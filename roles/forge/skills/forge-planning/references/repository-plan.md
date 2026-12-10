@@ -1,7 +1,7 @@
 # Investigate and plan the actual change
 
 Owner: OpenFlows maintainers (Forge/runtime). Caller: forge-planning and `/plan`.
-Interface version and gates: [delivery-contract.md](../../forge-coding/references/delivery-contract.md).
+Operational interface and gates: [delivery-contract.md](../../forge-coding/references/delivery-contract.md).
 Reviewed 2026-12-10; refresh when assignment, planning paths, project/tooling or
 review contracts change.
 
