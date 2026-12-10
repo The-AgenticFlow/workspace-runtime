@@ -1,22 +1,20 @@
-# Coding Standards (CODING.md)
+# Source conventions during Sentinel review
 
-## 1. General Principles
-- **Simplicity first**: Avoid over-engineering. Favor readable code over clever optimizations.
-- **Fail fast**: Use `anyhow` for errors in application code; `thiserror` for library crates (`pocketflow-core`).
-- **Async/Await**: Use `tokio` for all async operations. Avoid blocking calls in async contexts.
+Apply the assigned repository's language, architecture, error, concurrency and
+dependency conventions. This runtime does not impose Rust, Tokio, a locking model
+or a testing library on unrelated projects. Check relevant existing patterns and
+public contracts before calling an implementation inconsistent.
 
-## 2. Rust Conventions
-- Follow `clippy` and `rustfmt` defaults.
-- Use `Arc<RwLock<T>>` for shared state but minimize locking duration.
-- Document all public traits and structs with doc comments.
+Sentinel remains read-only for project source, test files, configuration and setup.
+Propose fixes or reproductions in a permitted review report; Forge implements them
+in its authorized building workflow. Do not create diagnostic source, install
+packages or rewrite history to make a review pass.
 
-## 3. Testing Requirements
-- Every new feature MUST have corresponding unit tests.
-- Bug fixes MUST include a regression test.
-- Use `mockall` for mocking external dependencies where feasible.
-- Run the project's documented test command before submitting work for review.
+Choose meaningful checks of changed behavior and plausible regressions. For a bug,
+prefer a reproduction that distinguishes old and fixed behavior where practical.
+Mechanical or prose changes may use focused inspection/link/build checks. Explain
+material limitations instead of demanding tests that merely mirror the change.
 
-## 4. Commits & PRs
-- One ticket = One PR. No mega-PRs.
-- Commit messages must be descriptive (e.g., `feat(forge): implement task timeout watchdog`).
-- If a change is architectural, you MUST propose an ADR via LORE.
+Use the installed REVIEW.md and the phase-specific Sentinel procedures to report
+criterion-linked findings, actual verification results and exact candidate identity.
+Style advice is advisory unless grounded in an applicable standard or consequence.

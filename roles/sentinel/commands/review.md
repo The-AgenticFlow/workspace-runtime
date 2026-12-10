@@ -1,49 +1,35 @@
 ---
 name: review
-description: Record a SENTINEL decision for a specific lifecycle review round
+description: Produce and record an evidence-based Sentinel verdict for an exact plan, testing candidate or recorded PR round.
 ---
 
 # /review
 
-Send project verification commands to FORGE with `verify request`. Each runs in a
-temporary checkout using FORGE's current login-shell environment. The response
-includes argv, candidate HEAD, exit code, stdout and stderr. Correct malformed
-arguments first. For failing commands, timeouts, missing dependencies or executor
-setup failures, record those details in `review.md` and reject the current testing
-round with actionable feedback. This returns FORGE to building under the existing
-approved plan. Distinguish a failed test from a command that could not start.
-Transport errors mean evidence is missing, not that tests failed; report the exact
-error and return actionable executor repair to FORGE. Reserve blocked for external
-prerequisites FORGE cannot resolve. Never approve smoke tests as acceptance evidence.
+Load `workspace/sentinel-review`, `workspace/sentinel-criteria` and
+`workspace/shared-harness-protocol` with `read_skill`. If unavailable, read
+`.agents/skills/sentinel-review/SKILL.md`,
+`.agents/skills/sentinel-criteria/SKILL.md` and
+`.agents/skills/shared-harness-protocol/SKILL.md`. Apply the phase-specific procedure
+and report contract selected by the review skill before deciding.
 
+Inputs: actual dispatch/requirements, current status, stored plan, exact review
+revision/round/head, relevant source/tests/standards, A2A results when testing,
+and recorded PR/diff/remote checks when reviewing submit. Missing input is a
+recorded gap, not permission to invent an artifact or approve a default state.
 
-Read `openflows-harness status get` and `plan read`. Use the returned `revision`,
-`review_round` and `head` from the artifact you actually review, not from a later
-snapshot obtained merely to make an outdated command succeed. Write a report.
+Read status/dispatch/plan and inspect the applicable source/diff read-only. Select
+checks that establish acceptance and plausible regressions. Keep the report at a
+permitted absolute review-artifact path. Map criteria to evidence, classify failures
+and write actionable findings with owners. Do not approve failed or unverified
+required criteria. Recheck target identity before the phase-owned harness decision.
 
-For a submitted plan:
-```bash
-openflows-harness gate decide --phase plan_ready --revision <N> --round <R> --verdict approve --report review.md
-```
-For testing, verify implementation against the approved plan and run tests through
-A2A in FORGE's clean checkout (FORGE runs `verify serve`):
-```bash
-openflows-harness verify request --expect-exit 0 -- cargo test --workspace --all-features
-openflows-harness gate decide --phase testing --revision <N> --round <R> --head <SHA> --verdict approve --report review.md
-```
-For a recorded PR in submit:
-```bash
-openflows-harness review submit --revision <N> --round <R> --head <SHA> --verdict approve --report final-review.md
-```
-Use `--verdict reject` with actionable feedback for any failed review. Rejected
-plans return to plan_rejected; testing/PR rejection returns to building. The
-controller retries delivery of PR decisions to GitHub from a persisted queue.
-Do not substitute a GitHub-only review for the lifecycle command.
+Output: report and justified approve/reject verdict for the exact target, command
+outcome and confirmed resulting state, pending evidence/delivery and next owner.
+If state changed, reassess rather than replaying the old decision. On a timeout
+or denied write, inspect whether that verdict was recorded before retrying; never
+substitute GitHub-only review, direct store edits or a local status file.
 
-Load `workspace/sentinel-review` and `workspace/shared-harness-protocol` with
-`read_skill` before reviewing. If that tool is unavailable, read
-`.agents/skills/sentinel-review/SKILL.md` and
-`.agents/skills/shared-harness-protocol/SKILL.md` directly. Apply both skills
-while following this command.
-Human testing review is TODO; A2A verification and SENTINEL approval gate testing.
-Human PR approval remains required in submit; CI must succeed for the submitted head.
+A re-review checks fixes and relevant regressions for the new target and preserves
+prior findings as history. It does not reuse old approvals or silently drop an
+unresolved criterion. Stop at the recorded review boundary; Forge owns rework,
+Vessel owns merge readiness and confirmed merge.
