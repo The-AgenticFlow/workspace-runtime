@@ -1,11 +1,8 @@
 # Lore tool boundary
 
-Owner: OpenFlows maintainers (Lore/runtime). Sources: workspace-runtime Dockerfile;
-OpenFlows commit `90e601f53e24678a681c5994aa14dba1117c1ae2`, harness crate 1.2.1,
-`crates/openflows-harness/src/main.rs` and `src/store/docs.rs`.
-Reviewed 2026-12-10. Recheck on documentation workflow, SDK, renderer, source-access
-or runtime changes. Caller: shared-tool-capabilities before Lore source gathering,
-document output or submission diagnostics.
+These are common Lore operations and baseline image observations, not a complete
+inventory or allowlist. Discover current exposed tools and project configuration;
+additional suitable tools may be used within the role's permissions and workflow.
 
 ## Operations and permissions
 
@@ -20,7 +17,7 @@ document output or submission diagnostics.
 - If the mounted release/assignment uses post-merge docs gates, inspect
   `openflows-harness docs --help` and use that workflow. Source exposes `docs status`
   and `docs submit --report`; no successful submission/approval is claimed by this
-  ticket. Missing workflow/context is a precise Nexus/operator question, not
+  baseline probe. Missing workflow/context is a precise Nexus/operator question, not
   permission to substitute an implementation-ticket transition or self-approval.
 - DOCX/PPTX/PDF/spreadsheet generation requires project-selected libraries plus
   rendering/inspection and, for formulas, recalculation where needed. Python's

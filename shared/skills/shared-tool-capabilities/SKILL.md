@@ -9,6 +9,15 @@ Use this skill before choosing an interface for a role task or recovering from a
 unavailable tool. A persona's permission list, an SDK method in controller source,
 and a maintainer's editor tools are not proof that a workspace exposes an operation.
 
+## Discover the actual tools
+
+The role references are a non-exhaustive baseline, not an allowlist. Inspect the
+current provider's tool inventory, configured MCP servers, template/project setup
+and executable help. An operation absent from these references may still be
+available through another suitable exposed interface. Use it within its actual
+permissions and the role's workflow; do not bypass a denied operation by switching
+tools. Report a missing capability only after checking the current environment.
+
 ## Select the role reference
 
 Read the reference for the active role before acting:
@@ -38,6 +47,7 @@ role/tenant identity, use direct Redis writes, or substitute another tool to byp
 policy. Do not print tokens, credential files or raw environment dumps.
 
 Before adding or changing an MCP/server integration, read and apply
-[qualification.md](references/qualification.md). The shared `.mcp.json` is empty;
-no MCP server, GitHub CLI, browser, Node runtime or document SDK is implicitly
-available. Load only the role and conditional qualification reference needed.
+[qualification.md](references/qualification.md). The packaged shared `.mcp.json`
+is empty; a provisioned workspace may configure additional servers. Inspect the
+workspace root `.mcp.json` before assuming that configuration is empty. No MCP
+server, GitHub CLI, browser, Node runtime or document SDK is implicitly available. Load only the role and conditional qualification reference needed.

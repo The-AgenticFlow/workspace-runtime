@@ -30,8 +30,9 @@ server, transport recommendation or claim of a verified integration.
    Separate source inspection, image tests and live controller/Coder evidence.
    A configuration file, help output or host-only editor test does not certify
    role availability. Failed checks remain gaps; do not silently enable the server.
-6. Only after qualification, update the intended workspace/server configuration
-   through the authorized provisioning path, preserve unrelated project config,
+6. Only after qualification, write or update the workspace root `.mcp.json`, the
+   default MCP discovery location, through the authorized provisioning path. Read
+   and merge the intended server entry; preserve unrelated servers/project config,
    and add the point-of-use reference with diagnostics and missing-tool fallback.
    Keep `shared/config/.mcp.json` minimal unless the shared use is proven.
 

@@ -1,11 +1,8 @@
 # Sentinel tool boundary
 
-Owner: OpenFlows maintainers (Sentinel/runtime). Sources: OpenFlows commit
-`90e601f53e24678a681c5994aa14dba1117c1ae2`, harness crate 1.2.1,
-`crates/openflows-harness/src/main.rs`, `src/store.rs`, and
-`crates/config/src/lifecycle.rs`. Reviewed 2026-12-10. Recheck on harness, A2A,
-browser, review permission or runtime changes. Caller: shared-tool-capabilities
-before Sentinel verification, review submission or tool diagnostics.
+These are common Sentinel operations and baseline image observations, not a complete
+inventory or allowlist. Discover current exposed tools and project configuration;
+additional suitable tools may be used within the role's permissions and workflow.
 
 ## Operations and permissions
 

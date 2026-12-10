@@ -29,6 +29,38 @@ Return one `work_assigned` decision with `ticket_id`, `assign_to`, `issue_url`,
 and notes as specified by the persona and `/assign` command. The controller
 applies the decision; do not write worker slots or invent a store tool.
 
+Example decision (replace fixture identifiers with the actual eligible ticket,
+repository and idle worker from current context):
+
+```json
+{
+  "action": "work_assigned",
+  "ticket_id": "T-42",
+  "assign_to": "forge-1",
+  "issue_url": "https://github.com/example/project/issues/42",
+  "notes": "Eligible ticket and idle worker confirmed; controller to apply assignment."
+}
+```
+
+The controller's resulting worker-slot projection has this shape; it is an
+illustration to interpret on acknowledgement, not an instruction to write it:
+
+```json
+{
+  "id": "forge-1",
+  "status": {
+    "type": "assigned",
+    "ticket_id": "T-42",
+    "issue_url": "https://github.com/example/project/issues/42"
+  },
+  "workspace_id": null
+}
+```
+
+`workspace_id` is null only when none is bound; retain the actual supplied value.
+Do not substitute the older externally tagged `Assigned` example for the current
+controller's `type`-tagged status.
+
 ### Step 5: Check Acknowledgement
 Report the proposed decision separately from confirmed assignment. Use only
 acknowledgement supplied by the controller; missing confirmation is unresolved.

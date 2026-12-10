@@ -1,10 +1,8 @@
 # Forge tool boundary
 
-Owner: OpenFlows maintainers (Forge/runtime). Sources: OpenFlows commit
-`90e601f53e24678a681c5994aa14dba1117c1ae2`, harness crate 1.2.1,
-`crates/openflows-harness/src/main.rs` and `src/store.rs`; runtime Dockerfile.
-Reviewed 2026-12-10. Recheck on mounted harness, executor, project or scope changes.
-Caller: shared-tool-capabilities before Forge implementation, rework or setup.
+These are common Forge operations and baseline image observations, not a complete
+inventory or allowlist. Discover current exposed tools and project configuration;
+additional suitable tools may be used within the role's permissions and workflow.
 
 ## Operations and permissions
 

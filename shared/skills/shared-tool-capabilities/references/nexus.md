@@ -1,10 +1,8 @@
 # Nexus tool boundary
 
-Owner: OpenFlows maintainers (Nexus/runtime). Sources: OpenFlows commit
-`90e601f53e24678a681c5994aa14dba1117c1ae2`, `crates/agent-nexus/src/lib.rs` and
-`crates/github/src/rest.rs`; workspace-runtime Dockerfile. Reviewed 2026-12-10.
-Recheck when controller context, tool schema, credential scope or runtime changes.
-Caller: shared-tool-capabilities for Nexus issue routing, gates and diagnostics.
+These are common Nexus operations and baseline image observations, not a complete
+inventory or allowlist. Discover current exposed tools and project configuration;
+additional suitable tools may be used within the role's permissions and workflow.
 
 ## Operations and permissions
 
@@ -21,6 +19,6 @@ owner; do not invent an idle worker or call a tool name copied from an old examp
 If an issue-list tool is exposed, inspect its actual schema and scope the read to
 the supplied repository before using it. Retain pagination/completeness limits.
 
-No live issue/assignment/notification write was verified by this ticket. Nexus
+Baseline image probes do not verify live issue/assignment/notification writes. Nexus
 controller operations remain conditional. A fixture harness read inside a Nexus
 image is not a reason to replace controller decisions with worker CLI mutations.

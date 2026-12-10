@@ -1,10 +1,8 @@
 # Vessel tool boundary
 
-Owner: OpenFlows maintainers (Vessel/runtime). Sources: OpenFlows commit
-`90e601f53e24678a681c5994aa14dba1117c1ae2`,
-`crates/agent-vessel/src/node.rs`, `src/merger.rs`, and `crates/github/src/rest.rs`.
-Reviewed 2026-12-10. Recheck on controller/GitHub policy, API, credential or runtime
-changes. Caller: shared-tool-capabilities before Vessel CI, merge or diagnostics.
+These are common Vessel operations and baseline image observations, not a complete
+inventory or allowlist. Discover current exposed tools and project configuration;
+additional suitable tools may be used within the role's permissions and workflow.
 
 ## Operations and permissions
 
@@ -23,8 +21,7 @@ empty shared MCP configuration provides no equivalent operations.
 Example: controller context includes a PR/head but its CI read is unavailable.
 Report the PR, head, attempted operation and sanitized error; leave merge pending
 and name Nexus/operator as the access owner. Missing or timed-out signals are not
-successful checks. Follow the existing role merge gate; lifecycle contradictions
-elsewhere remain #17 work.
+successful checks. Follow the existing role merge gate.
 
 Deployment, Docker/Kubernetes/Terraform and cloud operations require a separately
 authorized target and verified interface. A runtime image is not a controller or

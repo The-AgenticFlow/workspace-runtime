@@ -1,17 +1,19 @@
-# Role tool matrix and validation (#64)
+# Role tool matrix and validation
 
-Owner: OpenFlows maintainers, runtime and owning role. Reviewed 2026-12-10 against
-workspace-runtime base `f6306dab9263705dc267d412785bdc7c50ad42c4` and OpenFlows
-`90e601f53e24678a681c5994aa14dba1117c1ae2` (harness crate 1.2.1).
-This implements the tool/permission/fallback portion of epic #56 and #57's G8.
-It does not implement every role improvement or certify live agent performance.
+Owner: OpenFlows maintainers, runtime and owning role.
+This is a non-exhaustive baseline of runtime-image observations and common role
+operations, not an allowlist of tools. Templates, projects and agent providers may
+expose additional tools. Discover the current environment before declaring a
+capability missing, and use suitable available tools within the assignment,
+permissions and lifecycle gates.
 
 ## Selection and evidence levels
 
 The existing externally mounted harness, Git and Python cover the locally
 verified operations below. No new MCP server is needed or enabled by this change.
-GitHub discovery/check/merge operations belong to controller integrations; they
-do not justify sharing a GitHub write credential with every workspace.
+The existing controller provides GitHub discovery/check/merge operations.
+Additional exposed integrations may be used within their actual scope and the
+role workflow; no shared GitHub write credential is required by this guidance.
 `shared/config/.mcp.json` remains `{"mcpServers": {}}`.
 
 - **Image-verified:** the operation ran inside the actual role runtime image with
@@ -65,11 +67,10 @@ instructions to migrate controller decisions into worker CLI writes.
 
 ## Executed evidence
 
-The [sanitized result record](evidence/role-tools-2026-12-10.json) contains the
-Docker image config IDs, mounted binary hash and observed output from the final
-run. Config IDs identify local image contents; they are not published registry
-manifest digests. Harness SHA-256:
-`df64d81c67e212a66250c0b984a4bcaac4ecdc9413e1760f4e62386d7e8b0955`.
+Run-specific result JSON belongs in review or CI artifacts and is not committed.
+The optional verifier below produces a fresh record for the images and mounted
+program under test. Its observations describe those image runs, not every tool
+available in a provisioned workspace.
 
 All five linux/amd64 images built and passed
 [check_role_tools.py](../scripts/check_role_tools.py). Each used UID/GID 1000,
@@ -105,16 +106,16 @@ run then passed without broadening permissions or using sudo.
 
 ## Reproduce
 
-Use Docker and a Linux amd64 harness built from the pinned OpenFlows checkout.
+Use Docker and a Linux amd64 harness built from the selected OpenFlows release checkout.
 The harness is an explicit argument; the verifier never downloads programs or
 connects to a supplied/live Redis URL. Preload the pinned fixture image explicitly:
 
 ```sh
 docker pull redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
 for role in nexus forge sentinel vessel lore; do
-  docker build --platform linux/amd64 --build-arg ROLE="$role" -t "workspace-runtime-$role:ticket-64" .
+  docker build --platform linux/amd64 --build-arg ROLE="$role" -t "workspace-runtime-$role:role-tools-check" .
 done
-python3 scripts/check_role_tools.py --harness /absolute/path/to/openflows-harness --tag ticket-64
+python3 scripts/check_role_tools.py --harness /absolute/path/to/openflows-harness --tag role-tools-check
 python3 scripts/validate.py
 python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
@@ -125,15 +126,16 @@ a sanitized review record. Existing CI remains independent of a sibling checkout
 or externally staged debug binary.
 
 Upstream sources for refresh:
-[harness CLI](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/openflows-harness/src/main.rs),
-[harness writes](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/openflows-harness/src/store.rs),
-[Nexus controller](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/agent-nexus/src/lib.rs),
-[Vessel controller](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/agent-vessel/src/node.rs),
-[GitHub client](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/github/src/rest.rs).
+[harness CLI](https://github.com/The-AgenticFlow/openflows/blob/main/crates/openflows-harness/src/main.rs),
+[harness writes](https://github.com/The-AgenticFlow/openflows/blob/main/crates/openflows-harness/src/store.rs),
+[Nexus controller](https://github.com/The-AgenticFlow/openflows/blob/main/crates/agent-nexus/src/lib.rs),
+[Vessel controller](https://github.com/The-AgenticFlow/openflows/blob/main/crates/agent-vessel/src/node.rs),
+[GitHub client](https://github.com/The-AgenticFlow/openflows/blob/main/crates/github/src/rest.rs).
 
 Revalidate affected matrix rows on runtime/template, mounted program, controller,
 project SDK/renderer, credential scope or permission changes. Record failures as
 gaps rather than extending an old availability claim. No new server is claimed as
 live-qualified; live Coder/controller, remote GitHub and optional MCP qualification
 remain explicit deployment checks. This change requires no schema or persistent
-data migration and does not audit #17's complete lifecycle or #30's provisioning.
+data migration. Lifecycle and provisioning behavior remain owned by their
+respective runtime and template workflows.

@@ -33,7 +33,9 @@ and qualification procedure. No server or SDK is installed merely by this skill.
 ### Phase 4: Integration
 
 - Create evaluations and documentation.
-- Configure only the intended consumer after representative scoped read/write and denial checks pass in that environment. Preserve unrelated workspace configuration; never add credentials to `.mcp.json` or assume `npx` is present.
+- Configure only the intended consumer after representative scoped read/write and denial checks pass in that environment.
+- For workspace MCP integration, write or update `.mcp.json` at the repository/workspace root, the default discovery location. Read the existing file first and merge only the intended server entry; preserve unrelated servers and settings. Do not write the config under a skill directory or overwrite project configuration.
+- Never add credentials to `.mcp.json` or assume `npx` is present; use the approved credential mechanism and actual executable/transport.
 
 ## Documentation Reference
 

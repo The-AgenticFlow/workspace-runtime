@@ -39,6 +39,11 @@ Each persona loads the shared tool-capabilities skill before selecting an interf
 | [`scripts/`](scripts) | Role packaging, asset installation, and validation. |
 | [`manifests/`](manifests) | Versioned release manifest schema and template. |
 
+For agent-content work, start with the [role capability matrix](docs/role-capability-matrix.md)
+and [asset authoring contract](docs/asset-quality-contract.md). They inventory
+current coverage, assign gaps to implementation issues, and define evidence
+required for new and revised assets.
+
 ## Check a local build
 
 From a checkout of this repository, with Python 3 and Docker installed:
