@@ -23,6 +23,12 @@ loading is unavailable, start with the command file.
 
 ## Authoritative lifecycle contract
 
+Before classifying failures or changing phase, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
+test or project setup failures stay in `building`, or return Forge there through
+the permitted rework transition. Reserve `blocked` for an external prerequisite
+Forge cannot resolve; preserve the evidence, owner and answerable question.
+
 Read `openflows-harness status get` before acting. The lifecycle is
 `planning -> plan_ready -> building -> testing -> submit -> done`.
 Start/revise in `planning`; upload with `plan write --file <absolute-plan-path>`, then set
@@ -46,7 +52,10 @@ Every rework cycle returns to `building`, then repeats testing and both review
 gates. Never jump directly from building to submit. Testing/submit freeze source.
 VESSEL requires current-head CI success, SENTINEL and human PR approval, and
 confirmed merge before done. Missing or timed-out CI never counts as success.
-Use `blocked` for an operational failure; recovery returns to planning.
+For repairable CI/test/setup failures, route diagnostics to Forge for permitted
+`building` rework; Vessel must not set `blocked` for those failures. Reserve
+`blocked` for an external prerequisite Forge cannot resolve; recovery returns
+through planning once it clears.
 
 
 

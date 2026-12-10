@@ -5,6 +5,12 @@ description: Protocol for safely merging approved PRs
 
 # Merge Protocol Skill
 
+Before classifying a merge/sync failure, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable
+conflicts route to the existing Forge for permitted `building` rework; leave
+the PR unmerged. Reserve `blocked` for an external prerequisite Forge cannot
+resolve, with its evidence, owner and answerable question.
+
 ## Pre-Merge Checklist
 
 Before merging, verify:
@@ -76,8 +82,8 @@ bash scripts/sync-worktrees.sh
 **Conflict handling:**
 - If rebase conflicts, **abort immediately** — do NOT attempt auto-resolution
 - Report the conflict to NEXUS with the worktree path and branch name
-- Set the affected worker's STATUS.json to `BLOCKED` with reason `REBASE_CONFLICT`
-- A human or fresh FORGE instance must resolve the conflict
+- Do not write worker STATUS.json or block the lifecycle for a repairable conflict
+- Route the diagnostic to the existing Forge for permitted building rework
 
 ### Step 6: Report
 - Emit merge event
@@ -109,5 +115,6 @@ If merge fails:
 If worktree sync fails (rebase conflict):
 1. Abort the rebase immediately
 2. Report to NEXUS with worktree path and branch name
-3. Set affected worker STATUS.json to `BLOCKED` with reason `REBASE_CONFLICT`
-4. Do NOT attempt to resolve conflicts automatically — assign a fresh FORGE or human
+3. Route the diagnostic to the existing Forge for permitted building rework; do
+   not write worker STATUS.json or set blocked for a repairable conflict
+4. Do NOT assign a replacement worker or edit another worker's lifecycle directly

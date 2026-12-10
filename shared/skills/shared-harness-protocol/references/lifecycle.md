@@ -1,10 +1,8 @@
 # Lifecycle and review gates
 
-Owner: OpenFlows maintainers, shared runtime assets. Source: the shared protocol
-at workspace-runtime `f6306dab9263705dc267d412785bdc7c50ad42c4`
-(runtime assets 2.0.0). Moved here for point-of-use loading under #63; this is not
-a new lifecycle or the cross-asset contradiction audit tracked in #17. Recheck
-against the mounted harness and template release when either changes.
+This is the common lifecycle rule for installed role workflows. Read current
+harness state before applying a role-owned transition; a report or notification
+does not grant authority. Confirm the mounted interface if an operation differs.
 
 Caller: `shared-harness-protocol`, when planning, reviewing, transitioning or
 recovering a ticket. Status reports and handoffs use

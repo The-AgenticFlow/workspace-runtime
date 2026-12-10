@@ -2,8 +2,8 @@
 
 Owner: OpenFlows maintainers, shared runtime assets. Callers: the shared protocol
 and `/status` / `/handoff` commands. Applies to all five roles; role-specific
-actions remain in their own workflows. CLI sources/version and validation limits
-are in [harness-cli.md](harness-cli.md). Reviewed 2026-12-10 for #63.
+actions remain in their own workflows. CLI operations and interface boundaries
+are in [harness-cli.md](harness-cli.md).
 
 ## Status
 

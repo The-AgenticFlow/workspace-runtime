@@ -8,22 +8,24 @@ Owner: OpenFlows maintainers, shared runtime assets.
 
 This change addresses shared status, handoff and security content. It moves the
 existing shared lifecycle procedure to a loaded reference, rather than defining a
-new graph or redoing #17's contradiction audit. No role-owned assets, MCP servers,
-bootstrap contract, manifest schema or template compatibility are changed.
+new graph. Forge and Vessel failure workflows also load that rule explicitly;
+repairable code/test/setup failures use building rework, while external
+prerequisites retain the blocked path. No MCP servers, bootstrap contract, manifest
+schema or template compatibility are changed.
 There is no persistent-data migration; consumers receive content through their
 normal pinned runtime update. Existing workspaces retain pinned content.
 
-The authoring baseline is ticket #57, commit `4cb32fb`, matrix tasks C1/C2 and
-gaps G9 plus shared unsupported-security claims in G8. #57 is a separate branch;
-this branch does not include that ticket's implementation.
+The authoring baseline is the role capability matrix, tasks C1/C2 and gaps G9
+plus shared unsupported-security claims in G8. The branch includes the capability
+contract through the merge from main.
 
 Interface inspection used a clean OpenFlows checkout at
 `90e601f53e24678a681c5994aa14dba1117c1ae2`, harness crate 1.2.1:
 
-- `crates/openflows-harness/src/main.rs`: command names, flags and dispatch.
-- `crates/openflows-harness/src/store.rs`: status reads, dispatch absence,
+- [CLI](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/openflows-harness/src/main.rs): command names, flags and dispatch.
+- [Store operations](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/openflows-harness/src/store.rs): status reads, dispatch absence,
   handoff file read, payload fields and replacement write.
-- `crates/config/src/lifecycle.rs`: default status and role-checked transitions.
+- [Lifecycle](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/config/src/lifecycle.rs): default status and role-checked transitions.
 - `crates/pocketflow-core/src/store.rs`: lifecycle read and transition storage.
 
 The local debug binary SHA-256 was
@@ -34,6 +36,9 @@ bound to a random localhost port, with persistence disabled and synthetic tenant
 `runtime-63-fixture`. No project Redis, GitHub write, live dispatch or secret was
 used. Direct Redis fixture setup below is a maintainer test technique, not a
 supported role workflow or a new CLI/API contract.
+
+The source provenance and local validation details on this page are maintainer
+documentation, excluded from packaged and installed runtime instructions.
 
 ## Results
 
@@ -51,7 +56,7 @@ supported role workflow or a new CLI/API contract.
 | Sentinel `status set submit` from fixture testing state | Rejected; lifecycle version stayed unchanged. Reporting cannot substitute for the role's gate operation. |
 | All-role package → asset install → workspace instructions | Regression test follows shared commands into the installed skill and every linked local reference for Nexus, Forge, Sentinel, Vessel and Lore. All targets remain within the workspace and exist. |
 | Forge linux/amd64 image build and workspace smoke check | Image built successfully; coordination, CLI and lifecycle references survived image packaging, asset install and workspace instruction delivery. |
-| Repository source validation and unit suite | Valid assets/manifest and 15 passing tests, including the new all-role reference regression. |
+| Repository source validation and unit suite | Valid assets/manifest and 16 passing tests, including all-role reference installation and Forge/Vessel recovery regression checks. |
 | Ruff, Codespell and skill quick validation | Passed. |
 
 ## Representative scenario review
@@ -74,7 +79,12 @@ five-agent performance evaluation.
 These examples establish a common procedure without embedding role-specific
 review, merge, deployment or documentation workflows in the shared skill. Live
 Coder/controller task evaluations, transport-loss/hook-delivery tests and cross-role
-lifecycle contradiction resolution remain #65, #64/#30 and #17 work respectively.
+broader lifecycle contradiction audit remain #65, #64/#30 and #17 work respectively.
+The specific Forge/Vessel failure-transition conflicts found in review are fixed
+here. The installed-workflow regression failed on the ten originally affected entry points
+before repair, then passed after explicit rule loading and contradictory guidance
+were corrected. It also covers Vessel's merge skill so repairable merge conflicts
+cannot reinstate the old worker-file blocked instruction. This is a structural regression check, not a live agent verdict.
 
 ## Rerun structural checks
 
@@ -85,7 +95,7 @@ python3 scripts/validate.py
 python3 -m unittest discover -s scripts -p 'test_*.py'
 ruff check scripts
 ruff format --check scripts
-codespell shared scripts/test_coder_mcp.py docs/shared-guidance-validation.md CHANGELOG.md
+codespell shared scripts/test_coder_mcp.py docs/shared-guidance-validation.md
 ```
 
 ## Rerun the local CLI example

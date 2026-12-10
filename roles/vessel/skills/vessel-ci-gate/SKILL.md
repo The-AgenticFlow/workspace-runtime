@@ -5,6 +5,12 @@ description: Skill for checking CI status and validating merge readiness
 
 # CI Gate Skill
 
+Before classifying failures or changing phase, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
+test or project setup failures stay in `building`, or return Forge there through
+the permitted rework transition. Reserve `blocked` for an external prerequisite
+Forge cannot resolve; preserve the evidence, owner and answerable question.
+
 ## CI Readiness Pre-Check
 
 **BEFORE polling CI status**, check if the repository has CI workflows configured:
@@ -58,7 +64,9 @@ PR is ready to merge when:
 If CI fails:
 1. Do NOT merge
 2. Report failure to NEXUS
-3. Return `deploy_failed` action with details
+3. Route repairable code/test/setup diagnostics to Forge for permitted building
+   rework. Vessel leaves the PR unmerged and does not set the lifecycle to blocked.
+   An external prerequisite needs its evidence, owner and unblock question.
 
 ## Handling Pending
 

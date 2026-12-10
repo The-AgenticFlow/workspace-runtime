@@ -3,34 +3,13 @@ name: ci_fix
 description: Address a VESSEL-dispatched CI failure directive (failed checks / annotations / job logs) and re-arm the PR for review
 ---
 
-## Authoritative lifecycle contract
+## Lifecycle and failure recovery
 
-Read `openflows-harness status get` before acting. The lifecycle is
-`planning -> plan_ready -> building -> testing -> submit -> done`.
-Start/revise in `planning`; upload with `plan write --file <absolute-plan-path>`, then set
-`plan_ready`. SENTINEL reviews the exact `revision` and `review_round`. A rejection
-enters `plan_rejected`; FORGE returns to `planning`, revises, and resubmits.
-No source edits are allowed before approval.
-
-After building, commit all changes, then set `testing`. Keep the checkout clean
-and run `openflows-harness verify serve` in FORGE. SENTINEL runs tests through
-`verify request --expect-exit 0 -- <program> <arguments>`, writes a report, and
-uses `gate decide --phase testing --revision <N> --round <R> --head <SHA>
---verdict approve --report review.md` (or reject). Testing requires successful A2A verification and SENTINEL approval.
-TODO(human-testing-review): add human approval later; it does not block submit now. Then FORGE sets `submit`, opens/updates and records the PR.
-SENTINEL records the PR verdict with `review submit --revision <N> --round <R>
---head <SHA> --verdict approve --report final-review.md` (or reject). Read the
-current round again after recording a PR. Humans use the operator CLI
-`openflows gate decide --tenant <tenant> --ticket <ticket> --phase testing|submit
---revision <N> --round <R> --head <SHA> --verdict approve|reject --notes <reason>`.
-
-Every rework cycle returns to `building`, then repeats testing and both review
-gates. Never jump directly from building to submit. Testing/submit freeze source.
-VESSEL requires current-head CI success, SENTINEL and human PR approval, and
-confirmed merge before done. Missing or timed-out CI never counts as success.
-Use `blocked` for an operational failure; recovery returns to planning.
-
-
+Before classifying failures or changing phase, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
+test or project setup failures stay in `building`, or return Forge there through
+the permitted rework transition. Reserve `blocked` for an external prerequisite
+Forge cannot resolve; preserve the evidence, owner and answerable question.
 
 # /ci_fix Command
 
@@ -76,12 +55,11 @@ annotations:
    `path:line` annotations. You are already on the PR branch — do not create a
    new branch or workspace.
 
-2. **Confirm you are on the right branch** and have the latest base merged in:
-   ```bash
-   git fetch origin <default> && git merge origin/<default>
-   ```
-   Resolve any conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) by integrating
-   both sides — never just pick one.
+2. **Confirm current state and identity.** Read harness status, dispatch and
+   the stored plan; confirm the actual assigned PR branch/head. From testing or
+   submit, enter permitted `building` rework before source/setup changes. If the
+   transition is denied, report the diagnostic rather than editing frozen source.
+   Merge the target base only when needed for the actual conflict or failed check.
 
 3. **Match checks to workflows.** Read `.github/workflows/` and match each failed
    check name to its job in the workflow YAML.
@@ -92,18 +70,15 @@ annotations:
    - Run the failing job's exact `run:` steps from the workflow YAML.
    - Fix **ALL** errors — do not stop at the first; CI will just fail on the next.
 
-5. **Verify all checks pass locally**, then push:
-   ```bash
-   git add -A && git commit -m "fix CI failures" && git push
-   ```
-   **Never force-push** and **never bypass branch protection.**
+5. **Verify and commit.** Run the relevant project checks, stage only intended
+   files and commit the fix. Preserve actual exit status and tested head; a missing
+   executable or failed import is setup failure, not a passing test.
 
-6. **Re-arm the PR for review**
-   ```bash
-   openflows-harness status set testing
-   ```
-   This tells the controller the PR is ready again. VESSEL re-polls CI, and
-   SENTINEL re-reviews the updated head.
+6. **Re-arm testing before publication.** Confirm a clean checkout, run
+   `openflows-harness status set testing`, and retain the existing verification
+   executor. Sentinel independently verifies the new head. Only after current
+   testing approval enters `submit` may Forge push to the existing PR branch.
+   Never force-push, bypass protection or create a second PR.
 
 ## Rules
 
@@ -111,11 +86,12 @@ annotations:
   branch. Do not provision a new one.
 - Never force-push or bypass branch protection.
 - Do not change the PR title or description unless asked.
-- Fix all failing checks before re-arming — do not write `submit` until your
-  local run matches the workflow's expected checks.
+- Fix relevant failures before re-arming; local success does not set `submit`.
 
-## Blocked If
+## External prerequisites
 
-- You cannot reproduce or resolve the failure — leave the PR in its current state
-  and set `status set blocked` with an exact, answerable question rather than
-  force-pushing.
+A missing declared tool or dependency is repairable project setup: fix it in
+`building` and repeat checks. A test that cannot yet be reproduced needs diagnostics
+and investigation, not an automatic blocked transition. If investigation identifies
+an external service, credential or owner decision Forge cannot obtain, record that
+specific prerequisite and an answerable unblock question through the shared rule.

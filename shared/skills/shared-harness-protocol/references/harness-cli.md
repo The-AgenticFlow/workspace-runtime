@@ -5,16 +5,11 @@ OpenFlows harness maintainers. Callers: shared protocol, `/status`, `/handoff`, 
 [coordination.md](coordination.md). Revalidate on harness/template/transport or
 permission changes. Last inspected and locally exercised: 2026-12-10.
 
-## Source and version boundary
+## Mounted interface boundary
 
-Source: OpenFlows commit `90e601f53e24678a681c5994aa14dba1117c1ae2`, harness crate
-1.2.1, specifically
-[main.rs](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/openflows-harness/src/main.rs),
-[store.rs](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/openflows-harness/src/store.rs),
-and [lifecycle types](https://github.com/The-AgenticFlow/openflows/blob/90e601f53e24678a681c5994aa14dba1117c1ae2/crates/config/src/lifecycle.rs).
-Examples use the local debug binary from that clean checkout with isolated test
-Redis, not a provisioned Coder role. This does not certify every OpenFlows release
-or provide runtime credentials. The selected release mounts the actual programs.
+The selected release mounts the actual programs; these instructions do not install
+programs or provide runtime credentials. Confirm the interface exposed in the
+active workspace rather than assuming compatibility from the asset version.
 
 Confirm the installed interface with `openflows-harness status --help` and
 `openflows-harness handoff write --help`. Environment/tenant/ticket/role must come
