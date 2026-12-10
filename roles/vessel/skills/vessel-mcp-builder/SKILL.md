@@ -1,21 +1,23 @@
 ---
 name: vessel-mcp-builder
-description: Skilled management and extension of the deployment automation MCP environment.
+description: Qualify a requested infrastructure or monitoring integration for its actual Vessel consumer, scoped permissions and recovery behavior.
 ---
 
-# VESSEL Infrastructure MCP Skill
+# Requested infrastructure integration
 
-Use this skill to maintain and extend the MCP servers used for deployment automation and monitoring.
+Use only for an assigned integration task, not ordinary CI/merge work merely because
+a tool is missing. Apply the integration procedure in
+[deployment.md](../vessel-merge-protocol/references/deployment.md). Discover existing
+provider/project tools first; this skill is not an installed server or allowlist.
 
-## Focus Areas
+Inspect the selected SDK/protocol, actual executable/transport and consuming
+environment. Keep operations, target scope and credentials constrained to the task.
+Qualify meaningful read/write and denial/error recovery in an authorized isolated
+or staging environment before enabling the consumer. Do not assume a generic SSE,
+stdio or npx recipe is compatible or installed.
 
-- **Transport Reliability**: Ensure Stdio/SSE connections to deployment tools are stable.
-- **Tool Mapping**: Correctly map CLI tools (Docker, K8s, Terraform) to MCP tools.
-- **Environment Safety**: Ensure MCP tools have minimal necessary permissions for the target environment.
-- **Monitoring Tools**: Build tools for retrieving logs and metrics into the AgentFlow context.
-
-## Workflow
-
-1. Identify missing infrastructure visibility.
-2. Direct Forge or self-implement a new MCP tool/resource.
-3. Verify tool safety and reliability in a staging environment.
+For workspace integration, update the root `.mcp.json` only when that is the actual
+consumer's default; preserve unrelated entries and keep secrets out. Keep out-of-scope
+application code with Forge and respect denied operations. Report the exact missing
+capability and owner if qualification cannot complete; a config file is not a
+successful callable integration or permission to install a different server.

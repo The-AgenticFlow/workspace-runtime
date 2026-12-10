@@ -1,20 +1,17 @@
 ---
 name: vessel-internal-comms
-description: Tailored guidelines for deployment reports, incident logs, and release notes.
+description: Prepare evidence-linked Vessel CI, merge, deployment or incident reports with confirmed outcomes, unresolved effects and next owners.
 ---
 
-# VESSEL Deployment Communications Skill
+# Readiness and outcome communication
 
-Use this skill to communicate deployment outcomes and system health updates to the team.
+Use [reporting.md](../vessel-merge-protocol/references/reporting.md) for the assigned
+PR or operation. Preserve actual candidate/version, source/read identity, commands
+or task IDs, results and unknowns. Distinguish a readiness decision from a merge,
+a remote merge from controller cleanup, and a rollout from verified recovery.
 
-## Formats
-
-- **Deployment Summary**: SHA, Environment, Status (Success/Failure), and smoke test results.
-- **Incident Logs**: Detailed timeline of deployment failures and recovery actions taken.
-- **Release Notes**: Developer-focused summaries of what was deployed.
-
-## Tonal Goals
-
-- **Highly Informational**: Focus on raw data and outcomes.
-- **Action-Oriented**: In case of failure, clearly state the rollback status or required human intervention.
-- **Reliable**: Maintain a predictable format for automated parsing or quick human review.
+Keep deployment/incident claims within the actual authorized operation and use
+[deployment.md](../vessel-merge-protocol/references/deployment.md) when needed.
+Do not invent health, signing, rollback, metrics, recipient acknowledgement or a
+public URL. A report is a draft until its intended delivery operation is confirmed;
+this skill does not provide Slack, email or external publication access.
