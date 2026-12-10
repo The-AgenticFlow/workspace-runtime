@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Define Nexus intake, routing, recovery, command-gate and handoff procedures with versioned references and evaluated decision scenarios (#58).
 - Decouple role images from OpenFlows program releases; declare external program delivery in a schema 3 runtime manifest.
 - Correct skill metadata names for all five roles and shared skills so packaged skills match their installed directories.
 - Install role personas in Coder's home instructions and define precedence over conflicting project instructions.

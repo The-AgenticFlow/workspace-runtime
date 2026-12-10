@@ -1,63 +1,38 @@
 ---
 name: nexus-orchestration
-description: Core orchestration skill for assigning work and managing workers
+description: Route and track OpenFlows tickets, prepared rework, reviews, merge handoffs and command gates using current controller context.
 ---
 
-# NEXUS Orchestration Skill
+# Nexus orchestration
 
-## Worker Assignment Protocol
+Use for the next controller decision, worker monitoring or recovery. Intake and
+decomposition belong to `nexus-triage`; this skill does not implement changes,
+grant a review verdict or perform a merge.
 
-### Step 1: Check Worker Availability
-Read `KEY_WORKER_SLOTS` from shared store. Look for workers with status `Idle`.
+Before the first decision or when the controller version changes, read
+[decision-contract.md](references/decision-contract.md). It defines actual context,
+output fields, action names, registry scope and known controller limitations.
 
-### Step 2: Prioritize Tickets
-- **BLOCKING (CI-FIRST):** CI setup tickets (IDs starting with `T-CI-`) must be assigned before any other work if `ci_readiness` is `missing` or `ci_must_go_first` is `true`. Without CI, VESSEL stalls on every PR.
-- High priority: Security fixes, blocking issues
-- Medium priority: Features, enhancements
-- Low priority: Refactors, documentation
+Load only the procedure needed for this request:
 
-### Step 3: Match Worker to Ticket
-Consider:
-- Worker capacity (some workers may have specializations)
-- Ticket complexity vs worker history
-- Load balancing across workers
+- Assignment/routing: [routing.md](references/routing.md), after intake when needed.
+- Stalled work, stale bindings, blockers, missing PRs or resume:
+  [recovery.md](references/recovery.md) before selecting recovery or new work.
+- Command approval/rejection: [command-gates.md](references/command-gates.md)
+  before deciding; this is not Sentinel's lifecycle review gate.
+- Status, handoff, metrics, specialist dispatch or capability proposals:
+  [reporting.md](references/reporting.md).
 
-### Step 4: Assign Work
-Update worker slot:
-```json
-{
-  "id": "forge-1",
-  "status": {
-    "Assigned": {
-      "ticket_id": "T-42",
-      "issue_url": "https://github.com/org/repo/issues/42"
-    }
-  }
-}
-```
+Resolve relative links from this skill. Installed references are under
+`.agents/skills/nexus-orchestration/references/`. A command loading this skill must
+apply the relevant procedure, not loop back into its calling command.
 
-### Step 5: Emit Event
-Log assignment to event stream for observability.
+Record the source snapshot, eligibility/priority rationale, deferred exceptions,
+proposed action and next owner. Return one supported decision when requested;
+confirm its application on refreshed controller context before retrying. If an
+essential input, tool or acknowledgement is missing, preserve the diagnostic and
+precise owner/question. Do not create state, infer success or write the store.
 
-## Command Gate Protocol
-
-### Evaluating Dangerous Commands
-
-Workers may request approval for commands like:
-- `rm -rf` (file deletion)
-- `git push --force` (force push)
-- `npm publish` (package publishing)
-- Database migrations
-
-### Decision Framework
-
-1. **Necessity**: Is this command required for the ticket?
-2. **Risk**: What could go wrong?
-3. **Reversibility**: Can we undo the effects?
-4. **Alternatives**: Is there a safer approach?
-
-### Approval Response
-Set worker status from `Suspended` back to `Assigned`.
-
-### Rejection Response
-Set worker status to `Idle` with rejection reason.
+Owner: OpenFlows maintainers (Nexus/runtime). Reference sources are pinned in the
+decision contract; refresh them when the controller, registry, permissions or
+harness lifecycle changes. File installation alone is not task evidence.
