@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Define shared status and handoff contracts, loaded references, and security guidance with explicit evidence, retry, and delivery boundaries (#63).
 - Decouple role images from OpenFlows program releases; declare external program delivery in a schema 3 runtime manifest.
 - Correct skill metadata names for all five roles and shared skills so packaged skills match their installed directories.
 - Install role personas in Coder's home instructions and define precedence over conflicting project instructions.
