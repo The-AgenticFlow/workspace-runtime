@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "source": "The-AgenticFlow/openflows@90e601f53e24678a681c5994aa14dba1117c1ae2; openflows-harness 1.2.1",
+  "owner": "OpenFlows runtime and harness maintainers",
+  "obsolete_shell_examples": [
+    {
+      "pattern": "(?m)^\\s*bash scripts/sync-worktrees\\.sh\\s*$",
+      "reason": "Legacy worktree synchronizer is not supplied by the runtime; use the current controller merge workflow.",
+      "owner": "Vessel maintainers (#61)"
+    },
+    {
+      "pattern": "(?m)^\\s*openflows-harness docs (approve|publish|reopen)(?:\\s|$)",
+      "reason": "Lore CLI does not own operator approval, publication or reopening.",
+      "owner": "Lore and harness maintainers (#62)"
+    },
+    {
+      "pattern": "(?m)^\\s*openflows-harness status set (deployed|review)(?:\\s|$)",
+      "reason": "Unsupported worker phase in the inspected harness interface.",
+      "owner": "Shared lifecycle maintainers (#63)"
+    }
+  ],
+  "harness_help": [
+    {"command": ["status", "get"], "flags": ["--help"], "owner": "Shared lifecycle maintainers"},
+    {"command": ["plan", "write"], "flags": ["--file"], "owner": "Forge maintainers"},
+    {"command": ["verify", "request"], "flags": ["--expect-exit"], "owner": "Sentinel maintainers"},
+    {"command": ["gate", "decide"], "flags": ["--revision", "--round", "--head", "--verdict", "--report"], "owner": "Sentinel maintainers"},
+    {"command": ["pr", "create"], "flags": ["--repo", "--base", "--head", "--title", "--body"], "owner": "Forge maintainers"},
+    {"command": ["docs", "status"], "flags": ["--help"], "owner": "Lore maintainers"},
+    {"command": ["docs", "submit"], "flags": ["--report"], "owner": "Lore maintainers"}
+  ]
+}

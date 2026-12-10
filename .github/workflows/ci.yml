@@ -75,6 +75,8 @@ jobs:
         run: |
           "$RUNNER_TEMP/validate-venv/bin/python" scripts/validate.py
           "$RUNNER_TEMP/validate-venv/bin/python" -m unittest discover -s scripts -p 'test_*.py'
+      - name: Check installed references and maintained examples
+        run: '"$RUNNER_TEMP/validate-venv/bin/python" scripts/check_agent_assets.py --role ${{ matrix.role }}'
       - name: Check shell syntax
         run: sh -n scripts/openflows-runtime && bash -n runtime/lib/bootstrap.sh
       - name: Build image
