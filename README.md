@@ -44,6 +44,9 @@ and [asset authoring contract](docs/asset-quality-contract.md). They inventory
 current coverage, assign gaps to implementation issues, and define evidence
 required for new and revised assets.
 
+The [agent asset evaluation guide](docs/agent-asset-evaluations.md) covers repeatable
+offline role tasks, evidence-based scoring, and reference/interface maintenance checks.
+
 ## Check a local build
 
 From a checkout of this repository, with Python 3 and Docker installed:
