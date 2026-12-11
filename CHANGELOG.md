@@ -7,6 +7,17 @@
 - Correct skill metadata names for all five roles and shared skills so packaged skills match their installed directories.
 - Install role personas in Coder's home instructions and define precedence over conflicting project instructions.
 
+## 3.1.0 (2026-12-11)
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Other Changes
+* feat(agents): define shared status and handoff contracts (#63) by @Ngha-Boris in https://github.com/The-AgenticFlow/workspace-runtime/pull/67
+
+
+**Full Changelog**: https://github.com/The-AgenticFlow/workspace-runtime/compare/v3.0.0...v3.1.0
+
 ## 3.0.0 (2026-12-11)
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
