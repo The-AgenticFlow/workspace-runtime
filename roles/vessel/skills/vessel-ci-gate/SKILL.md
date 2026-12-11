@@ -5,6 +5,12 @@ description: Inspect current-head CI evidence and missing signals before a Vesse
 
 # CI gate
 
+Before classifying failures or changing phase, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
+test or project setup failures stay in `building`, or return Forge there through
+the permitted rework transition. Reserve `blocked` for an external prerequisite
+Forge cannot resolve; preserve the evidence, owner and answerable question.
+
 Load `workspace/shared-tool-capabilities`, or read
 `.agents/skills/shared-tool-capabilities/SKILL.md` if skill loading is unavailable.
 Apply the Vessel reference before choosing a CI/workflow read interface. Internal

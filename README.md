@@ -34,7 +34,7 @@ Each persona loads the shared tool-capabilities skill before selecting an interf
 
 | Path | Contents |
 | --- | --- |
-| [`roles/<role>/`](roles) | Agent instructions, skills, commands, and role-specific standards; see the [Nexus interface maintenance notes](docs/nexus-interface-maintenance.md). |
+| [`roles/<role>/`](roles) | Agent instructions, skills, commands, and role-specific standards. |
 | [`shared/`](shared) | Skills, commands, security standard, and a Coder MCP configuration included in every image. |
 | [`scripts/`](scripts) | Role packaging, asset installation, and validation. |
 | [`manifests/`](manifests) | Versioned release manifest schema and template. |
