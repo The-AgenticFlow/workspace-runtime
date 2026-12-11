@@ -1,24 +1,28 @@
 ---
 name: vessel-mcp-builder
-description: Qualify a requested infrastructure tool integration without assuming a deployment MCP environment exists.
+description: Qualify a requested infrastructure or monitoring integration for its actual Vessel consumer, scoped permissions and recovery behavior.
 ---
 
-# Infrastructure tool integration
+# Requested infrastructure integration
 
-Use this skill only for a requested integration or missing infrastructure
-visibility that the task authorizes addressing. Load
-`workspace/shared-tool-capabilities`, or read
-`.agents/skills/shared-tool-capabilities/SKILL.md`, and apply its Vessel reference
-and qualification procedure before proposing a server or configuration change.
+Before selecting tools, load `workspace/shared-tool-capabilities`, or read
+`.agents/skills/shared-tool-capabilities/SKILL.md` if skill loading is unavailable.
+Apply its Vessel reference and qualification procedure for the actual consumer;
+these examples do not install an interface or authorize direct store writes.
 
-Identify the required operation and existing controller interface first. A Docker,
-Kubernetes or Terraform CLI name is not an installed tool or granted cloud scope.
-Select a project-pinned implementation only if it adds a necessary capability;
-route implementation to Forge when that is the role workflow's owner.
+Use only for an assigned integration task, not ordinary CI/merge work merely because
+a tool is missing. Apply the integration procedure in
+[deployment.md](../vessel-merge-protocol/references/deployment.md). Discover existing
+provider/project tools first; this skill is not an installed server or allowlist.
 
-Record the consuming environment, executable/transport/version, credential delivery,
-permitted target and scoped operations. Verify representative read/write and denied
-scope behavior in the intended staging consumer before enabling configuration.
-Preserve least privilege and an explicit unavailable-tool recovery path; never put
-tokens in assets, imply an untested server is present, or use another interface to
-bypass policy. This runtime ships no deployment MCP server by default.
+Inspect the selected SDK/protocol, actual executable/transport and consuming
+environment. Keep operations, target scope and credentials constrained to the task.
+Qualify meaningful read/write and denial/error recovery in an authorized isolated
+or staging environment before enabling the consumer. Do not assume a generic SSE,
+stdio or npx recipe is compatible or installed.
+
+For workspace integration, update the root `.mcp.json` only when that is the actual
+consumer's default; preserve unrelated entries and keep secrets out. Keep out-of-scope
+application code with Forge and respect denied operations. Report the exact missing
+capability and owner if qualification cannot complete; a config file is not a
+successful callable integration or permission to install a different server.

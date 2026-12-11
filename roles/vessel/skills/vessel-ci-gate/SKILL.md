@@ -1,9 +1,9 @@
 ---
 name: vessel-ci-gate
-description: Inspect current-head CI evidence and missing signals before a Vessel merge decision.
+description: Evaluate current PR/head CI and required-check evidence, including mixed, missing, pending, stale and flaky results, before a Vessel readiness decision.
 ---
 
-# CI gate
+# Current-head CI evidence
 
 Before classifying failures or changing phase, read and apply
 `.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
@@ -11,23 +11,23 @@ test or project setup failures stay in `building`, or return Forge there through
 the permitted rework transition. Reserve `blocked` for an external prerequisite
 Forge cannot resolve; preserve the evidence, owner and answerable question.
 
-Load `workspace/shared-tool-capabilities`, or read
+Before selecting tools, load `workspace/shared-tool-capabilities`, or read
 `.agents/skills/shared-tool-capabilities/SKILL.md` if skill loading is unavailable.
-Apply the Vessel reference before choosing a CI/workflow read interface. Internal
-GitHub client methods are not automatically exposed MCP tools.
+Apply its Vessel reference and qualification procedure for the actual consumer;
+these examples do not install an interface or authorize direct store writes.
 
-Identify the pending PR and actual head from current controller context. Use only
-the available authorized controller integration to obtain workflow/check results,
-required-check policy, reviews and mergeability. If an operation or its access is
-unavailable, preserve the PR/head and exact missing capability for Nexus/operator;
-do not claim checks ran or infer success from an empty result.
+Read [evidence.md](../vessel-merge-protocol/references/evidence.md) before selecting
+reads or interpreting results. Apply [recovery.md](../vessel-merge-protocol/references/recovery.md)
+for failed, missing, stale, pending or ambiguous evidence. These procedures describe
+controller workflow operations, not preinstalled MCP tool names.
 
-Report successful, failing, pending and missing/timed-out required checks
-separately, with their head and source. A workflow directory or old green result
-does not establish current-head required-check success. Missing CI configuration
-requires a precise CI-setup report, not a synthetic successful status.
+Use supplied identity plus authorized fresh PR, check/status, review and policy
+reads. Identify the actual required contexts, producers and candidate; do not infer
+requirements from typical job names or treat empty check sets as success. Preserve
+source completeness, unknowns and all relevant attempts.
 
-Follow `/check-ci` and the persona's current-head merge gate for the role decision.
-Rework belongs to Forge through the existing controller workflow. Resume checks
-on the workflow's trigger or bounded configured retry; do not poll an unchanged
-authentication error or manufacture a result to end a timeout.
+Return the report from [reporting.md](../vessel-merge-protocol/references/reporting.md):
+observed required/optional checks and policy, candidate identity, ready/hold/rework
+reason, exact next owner/action and refresh condition. This check alone neither
+merges nor records a lifecycle transition. If merge is requested, use
+`vessel-merge-protocol` to revalidate the complete gate and handle partial outcomes.

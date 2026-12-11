@@ -1,20 +1,21 @@
 ---
 name: vessel-pdf
-description: Generating formal, secure reports for deployment cycles and infrastructure mapping.
+description: Produce a requested inspected PDF report from actual Vessel readiness, deployment or incident evidence without inventing certification or delivery.
 ---
 
-# VESSEL Infrastructure Reporting Skill
+# Evidence-backed PDF reports
 
-Use this skill to generate tamper-proof, high-quality reports on infrastructure state and deployment history.
+Use only when the requested output is a PDF. Apply the report requirements in
+[reporting.md](../vessel-merge-protocol/references/reporting.md) and the artifact
+boundaries in [deployment.md](../vessel-merge-protocol/references/deployment.md).
 
-## Reporting Types
+Use source-linked facts, actual candidate/deployment IDs and observed results;
+separate pending evidence and downstream effects. Confirm the available PDF and
+renderer tools, render and inspect the output, and correct layout issues before
+claiming it ready. A missing library/renderer leaves a precise setup/inspection gap,
+not permission to invent a certificate or silently change the requested format.
 
-- **Infrastructure Audit**: PDF mapping of current cloud resources and security groups.
-- **Deployment Sign-off**: Formal PDF certificate of successful deployment, including QA pass logs.
-- **Security Scans**: Summarized PDF reports of vulnerability scans performed during CI/CD.
-
-## Requirements
-
-- Professional, objective formatting.
-- Inclusion of cryptographic hashes or signatures where required.
-- Clear, scannable summaries for architectural review.
+Hashes or signatures establish only their actual verified properties. Do not call
+a generated document tamper-proof, an audit certification or proof of deployment
+success without the required source/process evidence. Publishing or sending the
+report requires the requested authorized destination and confirmed delivery.
