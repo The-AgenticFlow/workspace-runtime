@@ -1,29 +1,19 @@
 ---
 name: forge-web-artifacts-builder
-description: Guide for creating elaborate, multi-component React artifacts using Tailwind CSS and shadcn/ui.
+description: Build and inspect a requested stateful browser artifact with the actual project stack and export/runtime constraints.
 ---
 
-# FORGE Web Artifacts Builder Skill
+# Browser artifacts
 
-Use this skill when building complex, stateful web artifacts that require more than a single-file approach.
+Use only for the corresponding requested specialist task. Read and apply the
+Artifacts section of [specialists.md](../forge-coding/references/specialists.md#artifacts)
+before choosing tools or output checks. Follow the common Forge delivery workflow;
+specialist work does not grant a lifecycle approval or extra external permission.
 
-## Stack Requirements
+Choose structure and state management proportionate to the task and existing project. Check build/export, interaction and data/error paths in the delivered artifact. No specific React version, component kit, bundler or Node installation is guaranteed. Preserve source data and output constraints; record anything unverified.
 
-- **Framework**: React 18 / TypeScript.
-- **Styling**: Tailwind CSS + shadcn/ui.
-- **Components**: Utilize Radix UI primitives as provided by shadcn/ui.
-
-## Workflow
-
-1. **Plan Architecture**: Define state management and component hierarchy.
-2. **Implementation**: Build interactive components with clear prop interfaces.
-3. **Bundling**: Ensure all assets are optimized for presentation.
-4. **Testing**: Verify interactive flows (buttons, forms, state transitions).
-
-## Design Excellence
-
-Avoid "AI slop" by:
-
-- Using custom typography and color themes.
-- Implementing sophisticated layout patterns (not just centered stacks).
-- Adding subtle micro-animations and transitions.
+If a required source, tool, permission or preview is unavailable, preserve useful
+work and identify the exact missing capability, affected acceptance criterion and
+next owner. Do not invent output, claim unrun checks passed or silently change the
+requested format. Owner: OpenFlows maintainers (Forge/runtime); operational checks and
+recovery steps are defined in the linked procedure.
