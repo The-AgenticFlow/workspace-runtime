@@ -24,9 +24,6 @@ The [role asset discovery contract](docs/role-asset-discovery.md) maps each
 source asset through image, artifacts, and workspace paths to its actual agent
 consumer. It also records the checks still needed in live Coder chats.
 
-The [Sentinel interface maintenance notes](docs/sentinel-interface-maintenance.md)
-record review command provenance and verification boundaries for maintainers.
-
 This schema 3 contract requires the paired OpenFlows template and Manager integration. Existing OpenFlows releases that expect schema 2 and binaries in the runtime image must continue using their pinned runtime releases.
 
 The [role tool matrix](docs/role-tools.md) records verified local capabilities,

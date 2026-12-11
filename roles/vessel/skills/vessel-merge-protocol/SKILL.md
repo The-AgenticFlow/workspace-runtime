@@ -5,6 +5,12 @@ description: Use the authorized controller integration to merge only after the c
 
 # Merge interface
 
+Before classifying a merge/sync failure, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable
+conflicts route to the existing Forge for permitted `building` rework; leave
+the PR unmerged. Reserve `blocked` for an external prerequisite Forge cannot
+resolve, with its evidence, owner and answerable question.
+
 Load `workspace/shared-tool-capabilities`, or read
 `.agents/skills/shared-tool-capabilities/SKILL.md` if skill loading is unavailable.
 Apply the Vessel reference and the persona's merge gate. This skill does not
