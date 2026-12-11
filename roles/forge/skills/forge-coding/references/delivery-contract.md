@@ -42,9 +42,19 @@ or its startup hook, normally under the runtime user's `.coder/plans`. Do not
 invent it or use legacy root aliases. Only after source-grounded planning:
 
 ```sh
-openflows-harness plan write --file "$plan_file"
-openflows-harness status set plan_ready
+openflows-harness plan write --file "$plan_file" &&
+  openflows-harness status set plan_ready
 ```
+
+Only signal readiness after the intended plan write succeeds. If the file cannot
+be read or the write fails, stop the sequence and repair the original error; a
+previously stored draft is not the revised plan. If a timeout or partial store
+failure leaves the outcome uncertain, reread `status get` and the authoritative
+lifecycle plan/revision, plus `plan read`, and compare with the intended file.
+Do not treat a compatibility fallback or an old revision as confirmation. If the
+intended plan is already stored and the current phase permits readiness, signal
+it once without rewriting; otherwise resolve the discrepancy before retrying or
+setting plan_ready. Preserve uncertainty if those reads are unavailable.
 
 The plan is stored for Sentinel's exact revision/round review. Wait without chat
 polling loops. Approval atomically enters building; reread status before source
@@ -96,12 +106,23 @@ The source create/find operation reuses an open PR for that head/base; it does n
 update an existing title/body and refuses an already closed match. A lifecycle PR
 already recorded also prevents a new create call. Reuse that PR/branch instead.
 
-On a timeout or partial write, inspect current authoritative PR/remote outcome
-through available authorized reads before retrying. A remote PR may exist even
-when recording failed. `pr opened --pr ... --branch ... --title ...` is recovery
-for an externally confirmed existing PR, in the permitted submit workflow; it is
-not a way to invent a PR number or repair an unverified side effect. An absent
-remote read/access leaves a precise gap for Nexus/operator, not a second PR.
+After an interrupted create call, first establish that the previous invocation
+has finished; do not run concurrent retries while it could still post a PR. Reread
+status and lifecycle PR identity. Proceed only in current submit for the same
+candidate, repository, head and base. If a PR number is now recorded, reuse it.
+If the number is still unset, retry the same `pr create` command with the original
+repository/head/base and intended title/body through the brokered credential.
+The harness looks up the matching PR before posting, so it can find the PR that
+GitHub created and record it after the earlier acknowledgement/recording failed.
+A separate GitHub MCP or `gh` read is not a prerequisite for this recovery.
+
+Confirm the returned PR identity in lifecycle state. If lookup/authentication fails,
+the outcome remains uncertain, or state/target changed, stop unchanged retries and
+report the precise diagnostic and next owner to Nexus/operator. Do not switch
+branches, invent a PR number, reopen a closed match or create a second PR to escape
+the failure. `pr opened --pr ... --branch ... --title ...` remains recovery for an
+independently confirmed externally created PR in the permitted submit workflow;
+it is not required for the harness's own interrupted create/find path.
 
 For rework in testing/submit, return through permitted building before source edits,
 then repeat checks, clean-head testing and independent gates for the new head.

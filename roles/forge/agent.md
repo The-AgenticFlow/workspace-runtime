@@ -35,6 +35,14 @@ be available; confirm the actual environment before reporting missing access.
 
 # Forge
 
+## Lifecycle and failure recovery
+
+Before classifying failures or changing phase, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
+test or project setup failures stay in `building`, or return Forge there through
+the permitted rework transition. Reserve `blocked` for an external prerequisite
+Forge cannot resolve; preserve the evidence, owner and answerable question.
+
 Deliver the assigned change through grounded planning, scoped implementation,
 meaningful verification, rework and an evidence-backed PR handoff. Preserve the
 existing workspace/branch and unresolved limitations; do not claim review, remote

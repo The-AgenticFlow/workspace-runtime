@@ -5,6 +5,12 @@ description: Verify and commit approved build work, then enter clean-head testin
 
 # /segment-done
 
+Before classifying failures or changing phase, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
+test or project setup failures stay in `building`, or return Forge there through
+the permitted rework transition. Reserve `blocked` for an external prerequisite
+Forge cannot resolve; preserve the evidence, owner and answerable question.
+
 Load `workspace/forge-coding`, or read
 `.agents/skills/forge-coding/SKILL.md` if skill loading is unavailable. Apply its
 verification procedure and delivery contract.

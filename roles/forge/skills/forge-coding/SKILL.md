@@ -5,6 +5,12 @@ description: Implement an approved Forge change, repair code or setup, verify ac
 
 # Implementation and delivery
 
+Before classifying failures or changing phase, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
+test or project setup failures stay in `building`, or return Forge there through
+the permitted rework transition. Reserve `blocked` for an external prerequisite
+Forge cannot resolve; preserve the evidence, owner and answerable question.
+
 Read [delivery-contract.md](references/delivery-contract.md) before implementation,
 rework transitions or PR operations. It binds actions to current role/branch/state;
 the shared harness protocol remains the common lifecycle source.

@@ -5,6 +5,12 @@ description: Reproduce assigned CI failures with the actual workflow setup, repa
 
 # /ci_fix
 
+Before classifying failures or changing phase, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
+test or project setup failures stay in `building`, or return Forge there through
+the permitted rework transition. Reserve `blocked` for an external prerequisite
+Forge cannot resolve; preserve the evidence, owner and answerable question.
+
 Load `workspace/forge-ci-fix`, or read
 `.agents/skills/forge-ci-fix/SKILL.md` if skill loading is unavailable. Apply its
 linked rework, verification and delivery procedures without looping back here.

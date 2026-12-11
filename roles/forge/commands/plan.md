@@ -19,7 +19,9 @@ For missing essential scope/target/access, preserve findings and one precise
 question/owner. Never guess infrastructure, a chat ID, branch or test command.
 
 Write only the allowed plan/coordination artifacts, upload the actual supplied plan
-path and set plan_ready through the documented interface. Preserve stored revision
+path and set plan_ready only after a successful upload. For an uncertain write,
+reconcile the intended stored plan/revision through the delivery contract before
+retrying or signaling readiness. Preserve stored revision
 and round, then wait for the notification without polling loops. On resume read
 current state; an older approval cannot override a newer block or rework state.
 For rejection, revise the stored target through planning and resubmit. Do not

@@ -5,6 +5,12 @@ description: Reconcile assigned PR feedback or conflicts on the existing branch 
 
 # /address_review
 
+Before classifying failures or changing phase, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
+test or project setup failures stay in `building`, or return Forge there through
+the permitted rework transition. Reserve `blocked` for an external prerequisite
+Forge cannot resolve; preserve the evidence, owner and answerable question.
+
 Load `workspace/forge-coding`, or read
 `.agents/skills/forge-coding/SKILL.md` if skill loading is unavailable. Apply its
 rework procedure and delivery contract before edits or pushes.
