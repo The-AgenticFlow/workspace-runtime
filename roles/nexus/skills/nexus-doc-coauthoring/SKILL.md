@@ -1,21 +1,19 @@
 ---
 name: nexus-doc-coauthoring
-description: Collaborative workflow for drafting and refining project-level documents and plans.
+description: Collaborate on scoped project plans and decomposition proposals using authoritative requirements and explicit unresolved questions.
 ---
 
-# NEXUS Collaborative Planning Skill
+# Collaborative project planning
 
-Use this skill when collaborating with the user to build high-level project plans or architectural documents.
+Use for high-level planning with the requester; Forge's implementation plan and
+Sentinel approval remain separate. Read and apply
+[intake.md](../nexus-triage/references/intake.md) and the collaborative-plan row in
+[reporting.md](../nexus-orchestration/references/reporting.md).
 
-## Collaborative Workflow
-
-1. **Gather Intent**: Ask clarifying questions to understand the project's "North Star".
-2. **Draft & Discuss**: Present a skeleton plan and wait for user feedback.
-3. **Iterative Refinement**: Refine the plan based on constraints and goals uncovered during the session.
-4. **Reader Projection**: Anticipate stakeholder questions and address them in the plan.
-
-## Focus Areas
-
-- Clarity of objectives.
-- Resource and time estimation.
-- Risk identification and mitigation strategies.
+Establish outcome, sources, scope, dependencies, acceptance checks and owners.
+Draft only the structure useful for the task, mark assumptions, and ask focused
+questions when an essential decision is missing. Preserve independent findings
+while waiting; do not invent external resources or register child tickets from a
+draft. Refine against feedback and trace each deliverable to its source/criterion.
+A complete proposal names its unresolved inputs and next owner; it does not claim
+a controller assignment or lifecycle approval.

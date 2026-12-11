@@ -1,95 +1,43 @@
 ---
 name: nexus-orchestration
-description: Core orchestration skill for assigning work and managing workers
+description: Route and track OpenFlows tickets, prepared rework, reviews, merge handoffs and command gates using current controller context.
 ---
 
-# NEXUS Orchestration Skill
+# Nexus orchestration
 
-## Worker Assignment Protocol
+Before selecting tools, load `workspace/shared-tool-capabilities`, or read
+`.agents/skills/shared-tool-capabilities/SKILL.md` if skill loading is unavailable.
+Apply its Nexus reference and qualification procedure for the actual consumer;
+these examples do not install an interface or authorize direct store writes.
 
-### Step 1: Check Worker Availability
-Read current `worker_slots` from the supplied controller context. Use an exposed
-authorized refresh operation if available; do not access the store directly.
-Check the actual idle status shape in that context before selecting a worker.
+Use for the next controller decision, worker monitoring or recovery. Intake and
+decomposition belong to `nexus-triage`; this skill does not implement changes,
+grant a review verdict or perform a merge.
 
-### Step 2: Prioritize Tickets
-- **BLOCKING (CI-FIRST):** CI setup tickets (IDs starting with `T-CI-`) must be assigned before any other work if `ci_readiness` is `missing` or `ci_must_go_first` is `true`. Without CI, VESSEL stalls on every PR.
-- High priority: Security fixes, blocking issues
-- Medium priority: Features, enhancements
-- Low priority: Refactors, documentation
+Before the first decision or when the controller version changes, read
+[decision-contract.md](references/decision-contract.md). It defines actual context,
+output fields, action names, registry scope and known controller limitations.
 
-### Step 3: Match Worker to Ticket
-Consider:
-- Worker capacity (some workers may have specializations)
-- Ticket complexity vs worker history
-- Load balancing across workers
+Load only the procedure needed for this request:
 
-### Step 4: Propose Assignment
-Return one `work_assigned` decision with `ticket_id`, `assign_to`, `issue_url`,
-and notes as specified by the persona and `/assign` command. The controller
-applies the decision; do not write worker slots or invent a store tool.
+- Assignment/routing: [routing.md](references/routing.md), after intake when needed.
+- Stalled work, stale bindings, blockers, missing PRs or resume:
+  [recovery.md](references/recovery.md) before selecting recovery or new work.
+- Command approval/rejection: [command-gates.md](references/command-gates.md)
+  before deciding; this is not Sentinel's lifecycle review gate.
+- Status, handoff, metrics, specialist dispatch or capability proposals:
+  [reporting.md](references/reporting.md).
 
-Example decision (replace fixture identifiers with the actual eligible ticket,
-repository and idle worker from current context):
+Resolve relative links from this skill. Installed references are under
+`.agents/skills/nexus-orchestration/references/`. A command loading this skill must
+apply the relevant procedure, not loop back into its calling command.
 
-```json
-{
-  "action": "work_assigned",
-  "ticket_id": "T-42",
-  "assign_to": "forge-1",
-  "issue_url": "https://github.com/example/project/issues/42",
-  "notes": "Eligible ticket and idle worker confirmed; controller to apply assignment."
-}
-```
+Record the source snapshot, eligibility/priority rationale, deferred exceptions,
+proposed action and next owner. Return one supported decision when requested;
+confirm its application on refreshed controller context before retrying. If an
+essential input, tool or acknowledgement is missing, preserve the diagnostic and
+precise owner/question. Do not create state, infer success or write the store.
 
-The controller's resulting worker-slot projection has this shape; it is an
-illustration to interpret on acknowledgement, not an instruction to write it:
-
-```json
-{
-  "id": "forge-1",
-  "status": {
-    "type": "assigned",
-    "ticket_id": "T-42",
-    "issue_url": "https://github.com/example/project/issues/42"
-  },
-  "workspace_id": null
-}
-```
-
-`workspace_id` is null only when none is bound; retain the actual supplied value.
-Do not substitute the older externally tagged `Assigned` example for the current
-controller's `type`-tagged status.
-
-### Step 5: Check Acknowledgement
-Report the proposed decision separately from confirmed assignment. Use only
-acknowledgement supplied by the controller; missing confirmation is unresolved.
-
-## Command Gate Protocol
-
-### Evaluating Dangerous Commands
-
-Workers may request approval for commands like:
-- `rm -rf` (file deletion)
-- `git push --force` (force push)
-- `npm publish` (package publishing)
-- Database migrations
-
-### Decision Framework
-
-1. **Necessity**: Is this command required for the ticket?
-2. **Risk**: What could go wrong?
-3. **Reversibility**: Can we undo the effects?
-4. **Alternatives**: Is there a safer approach?
-
-### Approval Response
-Return the role workflow's `approve_command` decision for the suspended worker;
-the controller owns the state change.
-
-### Rejection Response
-Return `reject_command` with the exact scoped reason; do not mutate worker status.
-
-Before tool use, load `workspace/shared-tool-capabilities` and apply its Nexus
-reference; if skill loading is unavailable, read
-`.agents/skills/shared-tool-capabilities/SKILL.md`. A missing controller capability
-is a precise operator question, not permission for direct store access.
+Owner: OpenFlows maintainers (Nexus/runtime). Operational interfaces are defined in the
+decision contract; refresh them when the controller, registry, permissions or
+harness lifecycle changes. File installation alone is not task evidence.

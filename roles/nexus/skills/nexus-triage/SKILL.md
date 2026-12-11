@@ -1,56 +1,24 @@
 ---
 name: nexus-triage
-description: Skill for analyzing and prioritizing incoming tickets
+description: Assess incoming or ambiguous OpenFlows work, dependencies, acceptance criteria and decomposition before proposing a Nexus assignment.
 ---
 
-# Ticket Triage Skill
+# Ticket intake and decomposition
 
-## Analyzing Tickets
+Use before routing a new/ambiguous ticket or proposing a breakdown. Read and apply
+[intake.md](references/intake.md) for the intake record, dependency and priority
+rules, examples and failure handling. It distinguishes a decomposition proposal
+from registered child tickets and implementation phases.
 
-### Extract Key Information
-From each ticket, identify:
-- **Type**: Bug, feature, refactor, documentation
-- **Priority**: Critical, high, medium, low
-- **Scope**: Files/components affected
-- **Dependencies**: Blocked by other tickets?
-- **Acceptance Criteria**: Definition of done
+Read the actual issue/dispatch and relevant source/CI context through available
+authorized reads. Record observed requirements, acceptance checks, affected files,
+dependencies, existing PRs, missing inputs and an accountable next owner. Do not
+infer acceptance or priority from an issue number or label alone.
 
-### Estimation Heuristics
+Then apply `nexus-orchestration`'s routing procedure against the current prepared
+context. Triage does not add a ticket to `assignable_tickets`, release a worker,
+increase registry capacity or authorize creation of external issues. Preserve a
+proposal or one precise question when required information is absent.
 
-| Scope | Estimated Segments |
-|-------|-------------------|
-| Single file, small change | 1-2 |
-| Multiple files, moderate | 3-5 |
-| Cross-cutting, large | 6-10 |
-
-### Blocking Detection
-
-A ticket is blocked if:
-- Depends on unmerged PR
-- Requires external API/service
-- Needs clarification from stakeholder
-
-## Prioritization Matrix
-
-```
-          | High Impact | Low Impact
----------|-------------|------------
-Urgent   | Do Now      | Schedule
-Not Urgent| Plan       | Backlog
-```
-
-## CI-First Override
-
-**CI setup tickets ALWAYS take absolute priority over all other tickets.**
-
-Before applying the normal matrix, check if the repository has CI workflows:
-- If `ci_readiness` is `missing`: Only CI setup tickets should be assigned
-- CI setup tickets are identified by: ID starting with `T-CI-`, or title containing "CI" + ("setup" or "pipeline" or "workflow")
-- Without CI, VESSEL cannot validate PRs and will stall, wasting all worker cycles
-- This override applies regardless of issue number, apparent urgency, or any other priority signal
-
-## Assignment Considerations
-
-- Complexity matching worker experience
-- File ownership (avoid conflicts)
-- Load balancing across available workers
+Owner: OpenFlows maintainers (Nexus/runtime). Recheck intake references when
+ticket schema, controller filtering or source/permission boundaries change.
