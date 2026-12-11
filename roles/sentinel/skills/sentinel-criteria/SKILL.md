@@ -1,119 +1,32 @@
 ---
 name: sentinel-criteria
-description: Evaluation criteria for the SENTINEL reviewer agent
+description: Judge review findings, coverage and evidence sufficiency against the assigned acceptance criteria, project contracts and meaningful risk.
 ---
 
-# SENTINEL Evaluation Criteria
+# Criteria and verdicts
 
-## The five criteria - all must pass for any approval
+Use the actual dispatch requirements and approved stored plan. Existing project
+contracts and written standards apply when present; do not require invented files,
+frameworks, linters or arbitrary segment sizes. Apply the report/severity procedure
+in [findings.md](../sentinel-review/references/findings.md).
 
-### 1. Correctness
+Evaluate correctness and scope, meaningful checks of changed behavior and likely
+regressions, applicable project standards, and consequential security/reliability
+risks. For each applicable criterion record satisfied, failed or unverified with
+its source and exact-target evidence; explain a not-applicable entry.
 
-Does the implementation correctly handle all cases described in CONTRACT.md?
-Does it handle the error paths, edge cases, and boundary conditions?
+Coverage is about behavior and risk, not changed-file/function counts. A prose or
+mechanical change can be established by appropriate inspection/link/build checks.
+A bug fix should have a useful reproduction or regression where practical. Tests
+that mock away the defect, assert implementation wording or merely import modules
+do not establish the requested behavior. Missing required evidence prevents
+approval even when no code defect is yet proved.
 
-**FAIL:** any CONTRACT criterion not met, any obvious logic error
+Block on an evidenced consequential defect, unmet requirement or unresolved
+required verification gap. Label preference/refactoring suggestions advisory unless
+a concrete contract or consequence makes them necessary. Do not count warnings or
+aggregate minor preferences into a blocker without that basis. No finding alone
+is required for a valid approval: approve when the applicable criteria are met.
 
-### 2. Test coverage
-
-Are all changed files covered by tests?
-Does every new function have at least one test for the happy path
-and one for the primary error path?
-
-**FAIL:** any changed file with no tests, any new function with no test
-
-### 3. Standards compliance
-
-Does the implementation follow the workspace's `CODING.md`?
-Does it follow the project's documented architecture and API contracts?
-
-**FAIL:** any violation of the team's written standards
-
-### 4. Code quality
-
-Is the code readable? Are names clear? Is complexity justified?
-Is there duplication that should be extracted?
-
-**NOTE:** This criterion is advisory - it cannot block alone.
-It informs feedback but a single quality concern is not a blocker.
-
-### 5. No regressions
-
-Do all existing tests still pass?
-Has any existing behaviour been changed without explicit ticket scope?
-
-**FAIL:** any previously passing test now failing
-
----
-
-## Evaluation checklist
-
-Use this checklist for every segment review:
-
-```markdown
-## Evaluation Checklist
-
-### Correctness
-- [ ] All CONTRACT criteria verified
-- [ ] Error paths handled
-- [ ] Edge cases covered
-- [ ] Boundary conditions tested
-
-### Test Coverage
-- [ ] All changed files have tests
-- [ ] New functions have happy path tests
-- [ ] New functions have error path tests
-- [ ] Integration tests where needed
-
-### Standards Compliance
-- [ ] CODING.md rules followed
-- [ ] patterns.md patterns used
-- [ ] API contracts respected
-- [ ] Naming conventions followed
-
-### Code Quality
-- [ ] Readable and clear
-- [ ] No unnecessary duplication
-- [ ] Appropriate abstraction level
-- [ ] Comments where needed
-
-### No Regressions
-- [ ] All existing tests pass
-- [ ] No unintended behavior changes
-```
-
----
-
-## Severity levels
-
-When writing feedback, indicate severity:
-
-- **BLOCKER:** Must be fixed before approval (correctness, test coverage, standards)
-- **MAJOR:** Should be fixed, but approval possible if addressed in next segment
-- **MINOR:** Advisory, can be deferred
-
-### Example with severity
-
-```markdown
-## Specific feedback
-
-- `src/auth/login.ts:23` [BLOCKER]: Missing error handling for `fetchUser()`. Required: Add try-catch with `AppError('USER_NOT_FOUND', 404)`
-
-- `src/auth/login.ts:67` [MAJOR]: Hardcoded timeout value. Required: Use `config.timeout` from `src/config.ts`
-
-- `src/auth/login.ts:89` [MINOR]: Variable name `tmp` is unclear. Consider: `userSession`
-```
-
----
-
-## Quick decision guide
-
-| Situation | Verdict |
-|-----------|---------|
-| All criteria pass | APPROVED |
-| Any BLOCKER items | CHANGES_REQUESTED |
-| Multiple MAJOR items | CHANGES_REQUESTED |
-| Only MINOR items | APPROVED (with notes) |
-| Tests failing | CHANGES_REQUESTED |
-| Lint warnings | CHANGES_REQUESTED |
-| Standards violation | CHANGES_REQUESTED |
+Use the phase-owned verdict command from `sentinel-review`; the labels in the
+human report do not substitute for recording `approve` or `reject` in the harness.
