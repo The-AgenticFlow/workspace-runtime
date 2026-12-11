@@ -5,6 +5,11 @@ description: Decide and execute an authorized exact-head PR merge through the co
 
 # Verified merge decisions
 
+Before selecting tools, load `workspace/shared-tool-capabilities`, or read
+`.agents/skills/shared-tool-capabilities/SKILL.md` if skill loading is unavailable.
+Apply its Vessel reference and qualification procedure for the actual consumer;
+these examples do not install an interface or authorize direct store writes.
+
 Read [evidence.md](references/evidence.md) for the identity and evidence gate, then
 [merge.md](references/merge.md) before any merge attempt, completion or reconciliation.
 Use [recovery.md](references/recovery.md) when checks, reviews, conflicts, access or

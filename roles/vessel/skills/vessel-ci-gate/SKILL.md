@@ -5,6 +5,11 @@ description: Evaluate current PR/head CI and required-check evidence, including 
 
 # Current-head CI evidence
 
+Before selecting tools, load `workspace/shared-tool-capabilities`, or read
+`.agents/skills/shared-tool-capabilities/SKILL.md` if skill loading is unavailable.
+Apply its Vessel reference and qualification procedure for the actual consumer;
+these examples do not install an interface or authorize direct store writes.
+
 Read [evidence.md](../vessel-merge-protocol/references/evidence.md) before selecting
 reads or interpreting results. Apply [recovery.md](../vessel-merge-protocol/references/recovery.md)
 for failed, missing, stale, pending or ambiguous evidence. These procedures describe

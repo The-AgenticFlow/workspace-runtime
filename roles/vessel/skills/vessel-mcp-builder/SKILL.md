@@ -5,6 +5,11 @@ description: Qualify a requested infrastructure or monitoring integration for it
 
 # Requested infrastructure integration
 
+Before selecting tools, load `workspace/shared-tool-capabilities`, or read
+`.agents/skills/shared-tool-capabilities/SKILL.md` if skill loading is unavailable.
+Apply its Vessel reference and qualification procedure for the actual consumer;
+these examples do not install an interface or authorize direct store writes.
+
 Use only for an assigned integration task, not ordinary CI/merge work merely because
 a tool is missing. Apply the integration procedure in
 [deployment.md](../vessel-merge-protocol/references/deployment.md). Discover existing

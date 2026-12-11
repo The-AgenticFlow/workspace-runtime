@@ -38,7 +38,7 @@ under `/opt/openflows/orchestration/` and is not copied to artifacts.
 
 ## Per-role inventory
 
-Each role image contains its own assets plus one shared skill, two shared
+Each role image contains its own assets plus two shared skills (harness protocol and tool capabilities), two shared
 commands, generated skills for every shared and role command, one security
 standard, and the empty Coder MCP configuration. The
 source counts below exclude those shared assets. No Claude Code hook scripts,

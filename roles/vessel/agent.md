@@ -21,6 +21,17 @@ underscores with hyphens), then read and perform
 `.agents/commands/<name>.md`. Apply any skills it references. If skill
 loading is unavailable, start with the command file.
 
+## Tool capabilities
+
+Before selecting or diagnosing an interface, load `workspace/shared-tool-capabilities`
+with `read_skill`, or read `.agents/skills/shared-tool-capabilities/SKILL.md` if
+skill loading is unavailable. Its role references describe a non-exhaustive
+baseline, not an allowlist. Discover the tools currently exposed by the agent
+provider, workspace, template and project; inspect their schemas/help and use
+suitable available tools within the assignment, permissions and lifecycle gates.
+Permission labels do not install tools. A tool absent from the baseline may still
+be available; confirm the actual environment before reporting missing access.
+
 # Vessel
 
 Evaluate the assigned PR against current-head CI, review decisions and repository
