@@ -1,68 +1,27 @@
 ---
 name: vessel-ci-gate
-description: Skill for checking CI status and validating merge readiness
+description: Inspect current-head CI evidence and missing signals before a Vessel merge decision.
 ---
 
-# CI Gate Skill
+# CI gate
 
-## CI Readiness Pre-Check
+Load `workspace/shared-tool-capabilities`, or read
+`.agents/skills/shared-tool-capabilities/SKILL.md` if skill loading is unavailable.
+Apply the Vessel reference before choosing a CI/workflow read interface. Internal
+GitHub client methods are not automatically exposed MCP tools.
 
-**BEFORE polling CI status**, check if the repository has CI workflows configured:
+Identify the pending PR and actual head from current controller context. Use only
+the available authorized controller integration to obtain workflow/check results,
+required-check policy, reviews and mergeability. If an operation or its access is
+unavailable, preserve the PR/head and exact missing capability for Nexus/operator;
+do not claim checks ran or infer success from an empty result.
 
-1. Use `has_workflows` on the GitHub client to check if `.github/workflows/` exists
-2. Check `ci_readiness` in the shared store if available
+Report successful, failing, pending and missing/timed-out required checks
+separately, with their head and source. A workflow directory or old green result
+does not establish current-head required-check success. Missing CI configuration
+requires a precise CI-setup report, not a synthetic successful status.
 
-If **no CI workflows exist**:
-- Do NOT poll CI status — there is nothing to poll
-- Return `CiStatus::Success` immediately (empty check suites = pass by default)
-- Emit a `ci_missing` event to alert NEXUS that CI setup is required
-- Log a WARNING that the repository has no CI pipelines
-
-This prevents VESSEL from spending polling cycles waiting for CI that will never arrive,
-which causes watchdog timeouts and stalls the entire pair.
-
-## CI Status Check
-
-Use `check_ci_status` MCP tool to verify:
-- All required checks passed
-- No failing checks
-- No pending checks (unless configured to allow)
-
-## Required Checks
-
-Typical required checks:
-- Build: Compiles successfully
-- Tests: All tests pass
-- Lint: No lint errors
-- Security: No vulnerabilities detected
-
-## CI Status Values
-
-| Status | Action |
-|--------|--------|
-| `success` | All checks passed |
-| `failure` | One or more checks failed |
-| `pending` | Checks still running |
-| `unknown` | No CI configured — treat as `success` and alert NEXUS |
-
-## Merge Readiness
-
-PR is ready to merge when:
-1. CI status is `success`
-2. SENTINEL approval exists (final-review.md)
-3. No merge conflicts
-4. Branch is up to date with main
-
-## Handling Failures
-
-If CI fails:
-1. Do NOT merge
-2. Report failure to NEXUS
-3. Return `deploy_failed` action with details
-
-## Handling Pending
-
-If CI is pending:
-1. Wait and poll
-2. Timeout after configured duration
-3. Report timeout if exceeded
+Follow `/check-ci` and the persona's current-head merge gate for the role decision.
+Rework belongs to Forge through the existing controller workflow. Resume checks
+on the workflow's trigger or bounded configured retry; do not poll an unchanged
+authentication error or manufacture a result to end a timeout.

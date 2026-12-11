@@ -29,6 +29,10 @@ docs submission, source ownership and artifact delivery boundaries.
 
 This schema 3 contract requires the paired OpenFlows template and Manager integration. Existing OpenFlows releases that expect schema 2 and binaries in the runtime image must continue using their pinned runtime releases.
 
+The [role tool matrix](docs/role-tools.md) records verified local capabilities,
+controller and optional-tool gaps, permission boundaries, and reproducible checks.
+Each persona loads the shared tool-capabilities skill before selecting an interface.
+
 ## Explore the repository
 
 | Path | Contents |
