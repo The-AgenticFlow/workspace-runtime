@@ -1,20 +1,25 @@
 ---
 name: lore-docx
-description: Advanced document generation, analysis, and refinement for team reports and external docs.
+description: Create or revise a requested Word document using its actual sources/template, editable structure and rendered page inspection.
 ---
 
-# LORE Advanced Document Skill
+# Word documents
 
-Use this skill when processing Word documents (.docx) or generating formal reports in document formats.
+Use for the requested format. Read [artifacts.md](../lore-documentation/references/artifacts.md)
+before generation, then apply the Word section of
+[artifact-formats.md](../lore-documentation/references/artifact-formats.md#word).
+For source conflicts, use
+[source-reconciliation.md](../lore-documentation/references/source-reconciliation.md).
 
-## Capabilities
+Confirm actual sources/version, audience, template, output path, available tools
+and required checks. Preserve unrelated content and format/editability requirements.
+Reopen the saved output, check its data/facts, render and inspect the relevant
+pages/slides/ranges, correct observed defects and inspect the changed output again.
+A successful file save is not inspection or recalculation.
 
-- **Structure Analysis**: Verify document hierarchy and style consistency.
-- **New Doc Generation**: Create professional reports from markdown context.
-- **XML Refinement**: Perform low-level XML edits for tracking changes or complex formatting (Table of Contents, Headers).
-
-## Critical Rules
-
-- **No Unicode Bullets**: Always use standard list formatting.
-- **Style Overrides**: Ensure headers match the Brand Style Guidelines.
-- **Table Formatting**: Use consistent borders and cell padding for readability.
+Keep missing source, renderer or required calculation evidence explicit with its
+next owner; do not invent results or silently substitute formats. Apply actual
+[brand/theme guidance](../lore-documentation/references/brand-theme.md) only where
+relevant. Use the [report/rerun contract](../lore-documentation/references/review-and-rerun.md)
+and separately authorized destination; generating an artifact does not make it
+eligible for managed docs submission or grant publication/messaging permission.

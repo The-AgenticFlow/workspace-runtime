@@ -1,20 +1,25 @@
 ---
 name: lore-pdf
-description: Advanced PDF processing, including creation, analysis, text extraction, and watermarking.
+description: Read or generate a requested PDF with source/content checks and rendered page inspection, correcting observed factual or layout defects.
 ---
 
-# LORE Advanced PDF Skill
+# PDF outputs
 
-Use this skill to process incoming PDF reference material or to generate formal, secure PDF outputs.
+Use for the requested format. Read [artifacts.md](../lore-documentation/references/artifacts.md)
+before generation, then apply the PDF section of
+[artifact-formats.md](../lore-documentation/references/artifact-formats.md#pdf).
+For source conflicts, use
+[source-reconciliation.md](../lore-documentation/references/source-reconciliation.md).
 
-## Processing Tasks
+Confirm actual sources/version, audience, template, output path, available tools
+and required checks. Preserve unrelated content and format/editability requirements.
+Reopen the saved output, check its data/facts, render and inspect the relevant
+pages/slides/ranges, correct observed defects and inspect the changed output again.
+A successful file save is not inspection or recalculation.
 
-- **Extraction**: Extract text and tables from complex PDF layouts using `pdfplumber`.
-- **Generation**: Create formal reports with consistent branding using `reportlab`.
-- **Security**: Apply watermarking or password protection to sensitive documents.
-
-## Quality Standards
-
-- Ensure all generated PDFs are searchable (OCR/embedded text).
-- Maintain high-resolution assets for images and charts within the PDF.
-- Follow the visual identity from `Brand & Style Guidelines`.
+Keep missing source, renderer or required calculation evidence explicit with its
+next owner; do not invent results or silently substitute formats. Apply actual
+[brand/theme guidance](../lore-documentation/references/brand-theme.md) only where
+relevant. Use the [report/rerun contract](../lore-documentation/references/review-and-rerun.md)
+and separately authorized destination; generating an artifact does not make it
+eligible for managed docs submission or grant publication/messaging permission.
