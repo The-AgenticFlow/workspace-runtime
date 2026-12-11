@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -13,6 +14,137 @@ from validate import ROOT
 
 
 class CoderMcpTests(unittest.TestCase):
+    def test_shared_command_references_survive_workspace_install(self):
+        for role in ("nexus", "forge", "sentinel", "vessel", "lore"):
+            with self.subTest(role=role), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                workspace = root / "workspace"
+                workspace.mkdir()
+                subprocess.run(["git", "init", "-q", str(workspace)], check=True)
+                packaged = root / "packaged"
+                assets = root / "assets"
+                package(role, ROOT, packaged)
+                subprocess.run(
+                    ["sh", str(ROOT / "scripts/openflows-runtime"), "install"],
+                    env=dict(
+                        os.environ,
+                        OPENFLOWS_IMAGE_ROLE=role,
+                        OPENFLOWS_ROLE=role,
+                        OPENFLOWS_ASSET_ROOT=str(packaged),
+                        OPENFLOWS_ARTIFACTS_DIR=str(assets),
+                    ),
+                    check=True,
+                    capture_output=True,
+                )
+                script = (
+                    f'source "{ROOT / "runtime/lib/bootstrap.sh"}"\n'
+                    'OF_HOME="$1/home" OF_WORKSPACE="$1/workspace" '
+                    'ASSETS_DIR="$1/assets"\n'
+                    'of_install_role_instructions "$2"\n'
+                )
+                subprocess.run(
+                    ["bash", "-ec", script, "bash", directory, role],
+                    check=True,
+                    capture_output=True,
+                )
+                pending = [
+                    workspace / ".agents/commands" / f"{command}.md"
+                    for command in ("handoff", "status")
+                ]
+                visited = set()
+                references = set()
+                while pending:
+                    path = pending.pop().resolve()
+                    if path in visited:
+                        continue
+                    self.assertTrue(path.is_relative_to(workspace))
+                    self.assertTrue(path.is_file(), str(path))
+                    visited.add(path)
+                    content = path.read_text()
+                    pending.extend(
+                        workspace / target
+                        for target in re.findall(
+                            r"`(\.agents/skills/[^`]+\.md)`", content
+                        )
+                    )
+                    for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", content):
+                        if target.startswith(("https://", "http://", "#")):
+                            continue
+                        reference = path.parent / target.split("#")[0]
+                        references.add(reference.resolve())
+                        pending.append(reference)
+                self.assertTrue(references, "Shared workflows need their references")
+
+    def test_installed_failure_workflows_use_shared_recovery_rule(self):
+        workflows = {
+            "forge": (
+                "persona",
+                ".agents/commands/ci_fix.md",
+                ".agents/commands/address_review.md",
+                ".agents/commands/segment-done.md",
+                ".agents/skills/forge-ci-fix/SKILL.md",
+                ".agents/skills/forge-coding/SKILL.md",
+            ),
+            "vessel": (
+                "persona",
+                ".agents/commands/check-ci.md",
+                ".agents/commands/merge.md",
+                ".agents/skills/vessel-ci-gate/SKILL.md",
+                ".agents/skills/vessel-merge-protocol/SKILL.md",
+            ),
+        }
+        lifecycle = ".agents/skills/shared-harness-protocol/references/lifecycle.md"
+        forbidden = (
+            r"Use `blocked` for an operational failure",
+            r"If it fails, fix it or set `status=BLOCKED`",
+            r"cannot reproduce or resolve the failure.*?set `status set blocked`",
+            r"STATUS.json to `BLOCKED` with reason `REBASE_CONFLICT`",
+        )
+        for role, entries in workflows.items():
+            with self.subTest(role=role), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                workspace = root / "workspace"
+                workspace.mkdir()
+                subprocess.run(["git", "init", "-q", str(workspace)], check=True)
+                package(role, ROOT, root / "packaged")
+                subprocess.run(
+                    ["sh", str(ROOT / "scripts/openflows-runtime"), "install"],
+                    env=dict(
+                        os.environ,
+                        OPENFLOWS_IMAGE_ROLE=role,
+                        OPENFLOWS_ROLE=role,
+                        OPENFLOWS_ASSET_ROOT=str(root / "packaged"),
+                        OPENFLOWS_ARTIFACTS_DIR=str(root / "assets"),
+                    ),
+                    check=True,
+                    capture_output=True,
+                )
+                script = (
+                    f'source "{ROOT / "runtime/lib/bootstrap.sh"}"\n'
+                    'OF_HOME="$1/home" OF_WORKSPACE="$1/workspace" '
+                    'ASSETS_DIR="$1/assets"\n'
+                    'of_install_role_instructions "$2"\n'
+                )
+                subprocess.run(
+                    ["bash", "-ec", script, "bash", directory, role],
+                    check=True,
+                    capture_output=True,
+                )
+                rule = (workspace / lifecycle).read_text()
+                self.assertIn("REPAIRABLE setup failure", rule)
+                self.assertIn("external", rule)
+                for entry in entries:
+                    with self.subTest(entry=entry):
+                        path = (
+                            root / "home/.coder/AGENTS.md"
+                            if entry == "persona"
+                            else workspace / entry
+                        )
+                        content = path.read_text()
+                        self.assertIn(lifecycle, content)
+                        for pattern in forbidden:
+                            self.assertIsNone(re.search(pattern, content, re.DOTALL))
+
     def test_role_install_preserves_tracked_project_instructions(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

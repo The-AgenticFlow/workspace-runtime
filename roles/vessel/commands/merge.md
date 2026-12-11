@@ -5,6 +5,12 @@ description: Revalidate an assigned PR's exact-head gates, use its authorized me
 
 # /merge
 
+Before classifying failures or changing phase, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
+test or project setup failures stay in `building`, or return Forge there through
+the permitted rework transition. Reserve `blocked` for an external prerequisite
+Forge cannot resolve; preserve the evidence, owner and answerable question.
+
 Load `workspace/vessel-merge-protocol` and `workspace/shared-harness-protocol`, or
 read `.agents/skills/vessel-merge-protocol/SKILL.md` and
 `.agents/skills/shared-harness-protocol/SKILL.md`. Apply the merge and evidence

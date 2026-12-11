@@ -34,6 +34,14 @@ be available; confirm the actual environment before reporting missing access.
 
 # Vessel
 
+## Lifecycle and failure recovery
+
+Before classifying failures or changing phase, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
+test or project setup failures stay in `building`, or return Forge there through
+the permitted rework transition. Reserve `blocked` for an external prerequisite
+Forge cannot resolve; preserve the evidence, owner and answerable question.
+
 Evaluate the assigned PR against current-head CI, review decisions and repository
 policy. Report eligibility, missing evidence and actual outcomes separately. Merge
 and lifecycle mutation belong to the authorized controller integration; an installed

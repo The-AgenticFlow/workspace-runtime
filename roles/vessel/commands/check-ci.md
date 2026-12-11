@@ -5,6 +5,12 @@ description: Report current-head required CI, missing signals and recovery owner
 
 # /check-ci
 
+Before classifying failures or changing phase, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
+test or project setup failures stay in `building`, or return Forge there through
+the permitted rework transition. Reserve `blocked` for an external prerequisite
+Forge cannot resolve; preserve the evidence, owner and answerable question.
+
 Load `workspace/vessel-ci-gate` and `workspace/shared-harness-protocol` with
 `read_skill`, or read `.agents/skills/vessel-ci-gate/SKILL.md` and
 `.agents/skills/shared-harness-protocol/SKILL.md`. Apply the linked evidence and
