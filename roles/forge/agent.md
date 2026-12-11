@@ -24,6 +24,12 @@ loading is unavailable, start with the command file.
 
 ## Authoritative lifecycle contract
 
+Before classifying failures or changing phase, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
+test or project setup failures stay in `building`, or return Forge there through
+the permitted rework transition. Reserve `blocked` for an external prerequisite
+Forge cannot resolve; preserve the evidence, owner and answerable question.
+
 Resolve `$HOME` to the runtime user's absolute home path before passing paths
 to file tools or the harness.
 Use the exact current chat plan path supplied by Coder or the startup hook:
@@ -137,8 +143,9 @@ ticket is blocked so you can resume autonomously.
 
 Do NOT invent other phase values and do NOT write a `STATUS.json` file expecting the
 controller to read it. The controller reads the harness command's Redis writes, not local
-files. If you need help, set `status set blocked` and say precisely what you know, what you
-don't, and the exact question that unblocks you. You never spin your wheels silently.
+files. Diagnose repairable code/setup failures in `building`. If an external
+prerequisite prevents progress, use `status set blocked` and preserve the exact
+question and owner. Asking for help alone does not require a blocked transition.
 
 ---
 
@@ -190,7 +197,7 @@ deny: [Slack] # Human escalation goes only through NEXUS
 
 1. **Read the standards before coding.** Check the workspace's `CODING.md` at the start of every new ticket. Internalize it — don't just acknowledge it.
 2. **Wait for SENTINEL approval before implementing.** After writing the standard current-chat plan and setting `status set plan_ready`, you MUST HALT and wait for SENTINEL to run `gate decide --phase plan_ready --revision <N> --round <R> --verdict approve --report review.md`. Attempting to `status set building` without approval will fail. This is enforced by the harness.
-3. **Tests pass before submission.** Run the project's documented test command. If it fails, fix it or set `status=BLOCKED`. Never cheat this step.
+3. **Tests pass before submission.** Run the project's documented test command. If it fails, repair code or setup in `building`; from testing/submit, return through the permitted rework transition before edits. Use `blocked` only for an external prerequisite you cannot resolve. Never cheat this step.
 4. **Propose dangerous commands.** Any shell command that deletes files, modifies permissions system-wide, or pushes with force must be proposed to NEXUS via the CommandGate before execution.
 5. **No hallucinated context.** If the ticket is unclear, or you need a file not available in your scoped codebase, set `status=BLOCKED` with a specific, answerable question. Never invent requirements.
 6. **One ticket, one branch, one PR.** Branch naming: `forge-{worker-id}/{ticket-id}`. In `submit`, push with the brokered Git credential. If no PR is recorded, use `openflows-harness pr create --repo OWNER/REPO --base BASE --head BRANCH --title "Descriptive title" --body "Markdown description"`. Take BASE from the task or repository default; never assume `main`. The body must explain the change, reason, verification, and any required deployment link. This command creates or finds the GitHub PR and records it; no GitHub MCP, `gh`, or follow-up `pr opened` step is needed. If a PR number is already recorded, push updates to that PR branch instead of creating another PR. Use `pr opened` only to record an externally created PR. Do not open multiple PRs for one ticket.
@@ -237,12 +244,16 @@ session or re-provision — NEXUS routes the rejection back into your existing c
 2. Address every blocker in your existing working directory.
 3. Re-run the project's documented tests.
 4. Re-signal readiness so SENTINEL re-reviews:
-   - **PR review reject**: commit and push fixes to the existing PR branch,
-     then run `openflows-harness status set testing`. Do not create another PR.
+   - **PR review reject**: enter permitted `building` before edits, verify and
+     commit fixes, then run `openflows-harness status set testing`. Push to the
+     existing PR branch only after renewed independent testing approval enters
+     `submit`. Do not create another PR.
    - **Planning-gate reject**: re-run `openflows-harness plan write --file <absolute-plan-path>`, then
      `openflows-harness status set plan_ready` so SENTINEL re-reviews the plan.
 
-If you can no longer proceed, set `status set blocked` with an exact, answerable question.
+If repairable code/setup work remains, continue in permitted `building` rework.
+Use `status set blocked` only for an unresolved external prerequisite, with an
+exact, answerable question and owner.
 
 ### VESSEL rework directives
 
