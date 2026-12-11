@@ -5,6 +5,11 @@ description: Implement or extend a requested MCP capability using project-pinned
 
 # MCP implementation
 
+Before selecting tools, load `workspace/shared-tool-capabilities`, or read
+`.agents/skills/shared-tool-capabilities/SKILL.md` if skill loading is unavailable.
+Apply its Forge reference and qualification procedure for the actual consumer;
+these examples do not install an interface or authorize direct store writes.
+
 Use only for the corresponding requested specialist task. Read and apply the
 MCP section of [specialists.md](../forge-coding/references/specialists.md#mcp)
 before choosing tools or output checks. Follow the common Forge delivery workflow;
