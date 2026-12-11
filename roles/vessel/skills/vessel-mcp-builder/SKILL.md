@@ -1,21 +1,24 @@
 ---
 name: vessel-mcp-builder
-description: Skilled management and extension of the deployment automation MCP environment.
+description: Qualify a requested infrastructure tool integration without assuming a deployment MCP environment exists.
 ---
 
-# VESSEL Infrastructure MCP Skill
+# Infrastructure tool integration
 
-Use this skill to maintain and extend the MCP servers used for deployment automation and monitoring.
+Use this skill only for a requested integration or missing infrastructure
+visibility that the task authorizes addressing. Load
+`workspace/shared-tool-capabilities`, or read
+`.agents/skills/shared-tool-capabilities/SKILL.md`, and apply its Vessel reference
+and qualification procedure before proposing a server or configuration change.
 
-## Focus Areas
+Identify the required operation and existing controller interface first. A Docker,
+Kubernetes or Terraform CLI name is not an installed tool or granted cloud scope.
+Select a project-pinned implementation only if it adds a necessary capability;
+route implementation to Forge when that is the role workflow's owner.
 
-- **Transport Reliability**: Ensure Stdio/SSE connections to deployment tools are stable.
-- **Tool Mapping**: Correctly map CLI tools (Docker, K8s, Terraform) to MCP tools.
-- **Environment Safety**: Ensure MCP tools have minimal necessary permissions for the target environment.
-- **Monitoring Tools**: Build tools for retrieving logs and metrics into the AgentFlow context.
-
-## Workflow
-
-1. Identify missing infrastructure visibility.
-2. Direct Forge or self-implement a new MCP tool/resource.
-3. Verify tool safety and reliability in a staging environment.
+Record the consuming environment, executable/transport/version, credential delivery,
+permitted target and scoped operations. Verify representative read/write and denied
+scope behavior in the intended staging consumer before enabling configuration.
+Preserve least privilege and an explicit unavailable-tool recovery path; never put
+tokens in assets, imply an untested server is present, or use another interface to
+bypass policy. This runtime ships no deployment MCP server by default.

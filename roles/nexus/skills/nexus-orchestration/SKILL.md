@@ -5,6 +5,11 @@ description: Route and track OpenFlows tickets, prepared rework, reviews, merge 
 
 # Nexus orchestration
 
+Before selecting tools, load `workspace/shared-tool-capabilities`, or read
+`.agents/skills/shared-tool-capabilities/SKILL.md` if skill loading is unavailable.
+Apply its Nexus reference and qualification procedure for the actual consumer;
+these examples do not install an interface or authorize direct store writes.
+
 Use for the next controller decision, worker monitoring or recovery. Intake and
 decomposition belong to `nexus-triage`; this skill does not implement changes,
 grant a review verdict or perform a merge.
