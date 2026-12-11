@@ -7,6 +7,22 @@
 - Correct skill metadata names for all five roles and shared skills so packaged skills match their installed directories.
 - Install role personas in Coder's home instructions and define precedence over conflicting project instructions.
 
+## 3.0.0 (2026-12-11)
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Other Changes
+* feat(runtime)!: expose role commands as Coder skills by @Christiantyemele in https://github.com/The-AgenticFlow/workspace-runtime/pull/52
+* fix(runtime): make role persona precedence explicit by @Christiantyemele in https://github.com/The-AgenticFlow/workspace-runtime/pull/54
+* docs: define role capability matrix and asset quality contract (#57) by @Ngha-Boris in https://github.com/The-AgenticFlow/workspace-runtime/pull/66
+* feat(agents): validate role tool capabilities and fallbacks (#64) by @Ngha-Boris in https://github.com/The-AgenticFlow/workspace-runtime/pull/68
+
+## New Contributors
+* @Ngha-Boris made their first contribution in https://github.com/The-AgenticFlow/workspace-runtime/pull/66
+
+**Full Changelog**: https://github.com/The-AgenticFlow/workspace-runtime/compare/v2.0.0...v3.0.0
+
 ## 2.0.0 (2026-12-08)
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
