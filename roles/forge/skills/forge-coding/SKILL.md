@@ -5,6 +5,12 @@ description: Use when FORGE implements an approved ticket or addresses review an
 
 # FORGE Coding Skill
 
+Before classifying failures or changing phase, read and apply
+`.agents/skills/shared-harness-protocol/references/lifecycle.md`. Repairable code,
+test or project setup failures stay in `building`, or return Forge there through
+the permitted rework transition. Reserve `blocked` for an external prerequisite
+Forge cannot resolve; preserve the evidence, owner and answerable question.
+
 ## Before implementing
 
 Read `openflows-harness status get`, `openflows-harness dispatch read`, and
@@ -77,8 +83,9 @@ editing frozen source. If that transition is denied, report it and stop.
 Resolve conflicts by integrating both sides deliberately. Match failed checks
 to the repository workflows, reproduce failures, and fix all relevant errors.
 Address feedback without unrelated refactors. Run the relevant verification,
-commit, push, and repeat `testing`, both testing approvals, then `submit` and
-both PR approvals for the new head. Never jump directly from rework to submit.
+commit, and repeat `testing` and independent testing approval for the new head.
+After approval enters `submit`, push the existing branch and repeat required PR
+approvals and current-head CI checks. Never jump directly from rework to submit.
 
 ## Blockers and continuity
 
