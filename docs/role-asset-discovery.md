@@ -53,11 +53,12 @@ CLI plugin manifest, or `SPRINTLESS_*` MCP template are packaged.
 | Nexus | `roles/nexus/agent.md` | 7 | 3 | Controller bootstrap installs artifacts and, after a successful repository checkout, writes persona, skills, commands, standards, and MCP config to the Coder working directory. A failed checkout leaves command discovery unavailable. |
 
 Nexus also packages `roles/nexus/registry.json` as `agent/registry.json`. This
-is orchestration metadata, not a Coder discovery file. OpenFlows' older
-`Provisioner` is another writer for worker persona, skills, commands, and
-role-specific `.mcp.json` from registry data; its existence does not prove that
-it runs in the pinned hosted startup. Writer ownership remains in #30 and
-[OpenFlows #510](https://github.com/The-AgenticFlow/openflows/issues/510).
+is orchestration metadata, not a Coder discovery file. OpenFlows' delayed
+`Provisioner` verifies that runtime startup installed the persona and registry-
+required skills. It never copies static role assets; its embedded bundle carries
+only OpenFlows client hooks. Registry MCP servers are merged into `.mcp.json`
+without replacing existing workspace entries. See [OpenFlows #625](https://github.com/The-AgenticFlow/openflows/issues/625)
+for the writer contract and bundle cleanup.
 
 ## Engine behavior and verification
 
@@ -113,4 +114,4 @@ validation record. Never copy token-bearing MCP configuration into the record.
 - [#34](https://github.com/The-AgenticFlow/workspace-runtime/issues/34): command aliases are packaged as native Coder skills; live invocation remains to be checked under #49.
 - [#35](https://github.com/The-AgenticFlow/workspace-runtime/issues/35): verify Coder lifecycle webhook and add only MCP servers that can actually start in the workspace.
 - [#49](https://github.com/The-AgenticFlow/workspace-runtime/issues/49): capture live Coder discovery evidence for all five roles, including Nexus after controller checkout.
-- [#30](https://github.com/The-AgenticFlow/workspace-runtime/issues/30) and [OpenFlows #510](https://github.com/The-AgenticFlow/openflows/issues/510): reconcile active bootstrap and legacy Provisioner writers.
+- [#30](https://github.com/The-AgenticFlow/workspace-runtime/issues/30) and [OpenFlows #625](https://github.com/The-AgenticFlow/openflows/issues/625): finish live startup and rollback evidence for the runtime/Provisioner writer contract.
